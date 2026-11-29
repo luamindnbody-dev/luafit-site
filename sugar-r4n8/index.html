@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당뇨전단계 체크리스트 · 루아핏</title>
+<meta property="og:title" content="당뇨전단계 체크리스트 · 루아핏">
+<meta property="og:description" content="증상이 없어서 더 모르는 당뇨전단계, 3분 만에 내 위험 신호 확인하기">
+<meta property="og:image" content="https://luafit.kr/sugar-r4n8/luafit-sugar-check.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&family=Gaegu:wght@700&display=swap">
+<style>
+:root{--olive:#6F7F5E;--deep:#36412B;--butter:#F4E890;--ivory:#F3F1E9;--muted:#6f7466;--line:#d6d3c4;--red:#A9472F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--deep);font-family:"Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all}
+header{background:var(--olive);color:var(--ivory);padding:22px 18px 26px;text-align:center}
+header a{color:var(--butter);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:13px}
+header a.home{display:inline-block;padding:8px 14px;margin:-8px 0;border:1px solid rgba(244,232,144,.55)}
+header a.home:active{background:rgba(244,232,144,.15)}
+@media (min-width:761px){header a.home{font-size:17px;padding:10px 20px}header a.home svg{width:19px;height:19px}}
+header .hand{font-family:Gaegu,cursive;color:var(--butter);font-size:20px;margin-top:10px}
+header h1{font-family:"Gowun Batang",serif;font-size:28px;margin:2px 0 4px}
+header p{margin:0;font-size:14px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.how{background:#fff;border-left:4px solid var(--olive);padding:12px 14px;font-size:14px;margin-bottom:18px}
+.how b{color:var(--olive)}
+.sec{background:#fff;border:1px solid var(--line);padding:16px 16px 10px;margin-bottom:14px}
+.sec .ey{font-size:12px;font-weight:700;color:var(--olive);letter-spacing:.04em}
+.sec h2{font-family:"Gowun Batang",serif;font-size:20px;line-height:1.4;margin:2px 0 4px}
+.sec .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #eceadf;cursor:pointer;font-size:15px}
+.ck input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--deep);background:#fff;cursor:pointer;position:relative}
+.ck input:checked{background:var(--olive);border-color:var(--olive)}
+.ck input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck small{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.warn{border:1.5px solid var(--red)}
+.warn .ey{color:var(--red)}
+.warn .ck input:checked{background:var(--red);border-color:var(--red)}
+.ref{background:#faf9f4;border-style:dashed}
+.ref .ey{color:var(--muted)}
+.num{padding:10px 0 12px;border-top:1px solid #eceadf}
+.num h3{font-size:15px;margin:0 0 2px}
+.num h3 small{font-weight:400;font-size:12px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.opts label{display:block}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;text-align:center;font-size:13px;padding:9px 2px;border:1.5px solid var(--line);background:#fff;cursor:pointer;line-height:1.3}
+.opts input:checked+span{border-color:var(--olive);background:var(--olive);color:#fff;font-weight:700}
+.opts input:focus-visible+span,.ck input:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts span small{font-size:11px;font-weight:400;opacity:.85}
+.pt{font-style:normal;font-size:11px;font-weight:700;color:var(--olive);border:1px solid var(--olive);padding:0 5px;margin-left:4px;white-space:nowrap}
+.hw{display:flex;gap:10px;margin-top:8px;font-size:14px}
+.hw label{flex:1;display:flex;align-items:center;gap:6px}
+.hw input{width:100%;min-width:0;font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);background:#fff;border-radius:0}
+.hw input:focus{outline:none;border-color:var(--olive)}
+.bmi{font-size:12px;color:var(--muted);margin:6px 0 0}
+.bmi b{color:var(--deep)}
+.score{margin-top:12px;background:var(--ivory);border:1.5px solid var(--olive);padding:10px 14px;font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.score b{font-size:26px;color:var(--olive);font-family:"Gowun Batang",serif}
+.score small{font-weight:400;font-size:12px;color:var(--muted);margin-left:auto}
+.score.hi{border-color:var(--red)}.score.hi b{color:var(--red)}
+.btn{display:block;width:100%;border:0;font:inherit;cursor:pointer;text-align:center;background:var(--olive);color:var(--ivory);text-decoration:none;font-weight:700;padding:14px;font-size:16px}
+.btn.alt{background:var(--butter);color:var(--deep);margin-top:10px}
+#res{margin:14px 0 22px;padding:18px 16px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--olive)}
+#res[hidden]{display:none}
+#res .ey{font-size:12px;font-weight:700;color:var(--olive)}
+#res h2{font-family:"Gowun Batang",serif;font-size:21px;line-height:1.4;margin:4px 0 8px}
+#res p{font-size:14px;margin:0 0 8px}
+#res ul{font-size:14px;margin:4px 0 8px;padding-left:20px}
+#res mark{background:var(--butter);color:inherit}
+#res.lv-red{border-top-color:var(--red)}#res.lv-red .ey{color:var(--red)}
+#res.lv-mid{border-top-color:#C9A227}
+#res .disc{font-size:12px;color:var(--muted);border-top:1px solid #eceadf;padding-top:10px;margin-top:10px}
+.save{margin-top:26px}
+.save h2{font-family:"Gowun Batang",serif;font-size:20px;margin:0 0 4px}
+.save p{font-size:13px;color:var(--muted);margin:0 0 10px}
+figure{margin:0 0 14px}
+figure img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.flash{outline:3px solid var(--butter);outline-offset:3px}
+.steps{background:#fff;border:1px solid var(--line);padding:14px 16px;margin-top:16px;font-size:14px}.steps h3{font-family:"Gowun Batang",serif;font-size:17px;margin:0 0 8px;color:var(--olive)}.steps ol{margin:4px 0 12px;padding-left:20px}.steps li{margin:2px 0}
+.dls{display:grid;gap:8px}.btn.bw{background:#fff;color:#111;border:1.5px solid #111}.btn.ph{background:var(--butter);color:var(--deep)}.btn small{font-weight:400;font-size:13px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.src{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.55}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="https://luafit.kr/" aria-label="루아핏 홈으로">← <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M12 21V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 15C7 15 4.5 11.5 5 8c4.5 0 7 3 7 7z" fill="currentColor" opacity=".75"/><path d="M12 12c0-5 3-8 7.5-8 0 5-3 8-7.5 8z" fill="currentColor"/></svg>LUAFIT 홈</a>
+  <div class="hand">루아쌤의 무료 체크리스트</div>
+  <h1>당뇨전단계 체크리스트</h1>
+  <p>증상이 없어서 더 모르는 혈당 신호, 3분이면 확인해요</p>
+</header>
+<main>
+  <div class="how"><b>먼저 알아 두기</b> 당뇨전단계는 대부분 <b>아무 증상이 없어요.</b> 그래서 느낌이 아니라 <b>위험 요인과 검진 수치</b>로 확인해요. 해당되는 칸을 누르고 맨 아래 <b>결과 보기</b>를 눌러 주세요.</div>
+
+  <section class="sec" id="s1">
+    <div class="ey">STEP 1 · 위험 점수</div>
+    <h2>나의 당뇨전단계 위험 점수</h2>
+    <p class="sub">미국당뇨병협회(ADA)·CDC 위험 점수 방식이에요. 체중 칸만 한국인(아시아인) 기준으로 바꿨어요.</p>
+    <div class="num">
+      <h3>나이</h3>
+      <div class="opts" role="radiogroup" aria-label="나이">
+        <label><input type="radio" name="age" value="0" checked><span>40세 미만<br><small>0점</small></span></label>
+        <label><input type="radio" name="age" value="1"><span>40~49세<br><small>1점</small></span></label>
+        <label><input type="radio" name="age" value="2"><span>50~59세<br><small>2점</small></span></label>
+        <label><input type="radio" name="age" value="3"><span>60세 이상<br><small>3점</small></span></label>
+      </div>
+    </div>
+    <div class="num">
+      <h3>성별</h3>
+      <div class="opts two" role="radiogroup" aria-label="성별">
+        <label><input type="radio" name="sex" value="0" checked><span>여자 <small>0점</small></span></label>
+        <label><input type="radio" name="sex" value="1"><span>남자 <small>1점</small></span></label>
+      </div>
+    </div>
+    <label class="ck" id="gdmRow"><input type="checkbox" name="r"><span>임신성 당뇨 진단을 받은 적 있어요 <em class="pt">1점</em></span></label>
+    <label class="ck"><input type="checkbox" name="r"><span>부모·형제자매 중 당뇨가 있어요 <em class="pt">1점</em></span></label>
+    <label class="ck"><input type="checkbox" name="r"><span>고혈압 진단을 받은 적 있어요 <em class="pt">1점</em></span></label>
+    <label class="ck"><input type="checkbox" name="r"><span>규칙적으로 운동하지 않아요 <em class="pt">1점</em><small>빠르게 걷기 이상으로 일주일 150분이 안 돼요</small></span></label>
+    <div class="num">
+      <h3>키·몸무게 <small>· 체질량지수(BMI)로 0~3점</small></h3>
+      <div class="hw"><label>키 <input type="number" id="ht" inputmode="decimal" placeholder="160"> cm</label><label>몸무게 <input type="number" id="wt" inputmode="decimal" placeholder="55"> kg</label></div>
+      <p class="bmi" id="bmiOut">BMI 23 미만 0점 · 23~27.4 1점 · 27.5~37.4 2점 · 37.5 이상 3점</p>
+    </div>
+    <div class="score">내 점수 <b id="scoreNow">0</b> / 10<small>5점 이상이면 고위험</small></div>
+    <p class="sub" style="margin-top:14px"><b>점수 밖 위험 요인</b> · 점수에는 안 들어가지만, 해당되면 검사를 더 챙겨야 해요.</p>
+    <label class="ck"><input type="checkbox" name="x"><span>허리둘레가 여 85cm·남 90cm 이상이에요</span></label>
+    <label class="ck"><input type="checkbox" name="x"><span>이상지질혈증이 있어요<small>콜레스테롤·중성지방으로 진단받았거나 약을 먹고 있어요</small></span></label>
+    <label class="ck"><input type="checkbox" name="x"><span>다낭성난소증후군 진단을 받은 적 있어요</span></label>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="ey">STEP 2 · 내 수치</div>
+    <h2>건강검진 결과지 보기</h2>
+    <p class="sub">결과지의 '공복혈당'과 '당화혈색소(HbA1c)' 칸을 찾아보세요.</p>
+    <div class="num">
+      <h3>공복혈당 <small>mg/dL</small></h3>
+      <div class="opts" role="radiogroup" aria-label="공복혈당">
+        <label><input type="radio" name="fpg" value="0" checked><span>모름</span></label>
+        <label><input type="radio" name="fpg" value="1"><span>100 미만</span></label>
+        <label><input type="radio" name="fpg" value="2"><span>100~125</span></label>
+        <label><input type="radio" name="fpg" value="3"><span>126 이상</span></label>
+      </div>
+    </div>
+    <div class="num">
+      <h3>당화혈색소 <small>% · 검사 안 했으면 모름</small></h3>
+      <div class="opts" role="radiogroup" aria-label="당화혈색소">
+        <label><input type="radio" name="a1c" value="0" checked><span>모름</span></label>
+        <label><input type="radio" name="a1c" value="1"><span>5.7 미만</span></label>
+        <label><input type="radio" name="a1c" value="2"><span>5.7~6.4</span></label>
+        <label><input type="radio" name="a1c" value="3"><span>6.5 이상</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec warn" id="s3">
+    <div class="ey">🚨 STEP 3 · 경고 증상</div>
+    <h2>이게 있다면 전단계가 아니라<br>바로 검사하세요</h2>
+    <p class="sub">아래 증상은 당뇨전단계가 아니라 <b>당뇨일 때</b> 나타날 수 있는 신호예요.</p>
+    <label class="ck"><input type="checkbox" name="w"><span>갈증이 심해졌어요</span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>소변을 자주 봐요 <small>특히 밤에 자다 깨서</small></span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>이유 없이 심하게 피곤해요</span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>눈이 침침하고 시야가 흐려졌어요</span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>먹는데도 배가 자주 고파요</span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>노력하지 않았는데 살이 빠져요</span></label>
+    <label class="ck"><input type="checkbox" name="w"><span>상처가 잘 안 낫고, 염증·감염이 자주 생겨요</span></label>
+  </section>
+
+  <section class="sec ref" id="s4">
+    <div class="ey">STEP 4 · 참고만</div>
+    <h2>이런 느낌, 혈당 때문일 수도</h2>
+    <p class="sub">다른 원인도 많아서 결과 판단에는 넣지 않아요. 몸을 살펴보는 참고용이에요.</p>
+    <label class="ck"><input type="checkbox" name="f"><span>목 뒤·겨드랑이 피부가 거뭇하고 두꺼워졌어요<small>인슐린 저항성과 관련 있을 수 있어요</small></span></label>
+    <label class="ck"><input type="checkbox" name="f"><span>밥 먹고 나면 유독 졸려요</span></label>
+    <label class="ck"><input type="checkbox" name="f"><span>단 음식이나 빵·면이 자꾸 당겨요</span></label>
+    <label class="ck"><input type="checkbox" name="f"><span>식사 2~3시간 뒤 손이 떨리거나 급하게 허기져요</span></label>
+  </section>
+
+  <button class="btn" id="go">결과 보기</button>
+  <div id="res" hidden aria-live="polite"></div>
+
+  <div class="save" id="pdf">
+    <h2>체크리스트 저장하기</h2>
+    <p>검진 결과지 옆에 두고 직접 써 볼 수 있어요. 저장 버튼을 한 번 누르면 끝이에요.</p>
+    <figure><img src="luafit-sugar-check.jpg" alt="당뇨전단계 체크리스트 한 장"><figcaption>한 장 · 당뇨전단계 체크리스트</figcaption></figure>
+    <div class="dls">
+      <button class="btn dl ph" data-f="luafit-sugar-check.jpg">📷 사진으로 저장 <small>(노트 앱용)</small></button>
+      <a class="btn dl bw" href="/files/luafit-sugar-check.pdf" data-f="/files/luafit-sugar-check.pdf" download>컬러 PDF 저장</a>
+      <a class="btn dl bw" href="/files/luafit-sugar-check-bw.pdf" data-f="/files/luafit-sugar-check-bw.pdf" download>흑백 PDF 저장 <small>(프린트용)</small></a>
+    </div>
+    <p class="note" id="pdfnote"></p>
+    <div class="steps">
+      <h3>저장하는 법</h3>
+      <ol>
+        <li>원하는 버튼을 <b>한 번</b> 눌러요. 아래에서 저장 메뉴가 올라와요.</li>
+        <li><b>사진</b> → "이미지 저장"을 누르면 사진 앱에 저장돼요.</li>
+        <li><b>PDF</b> → "파일에 저장"을 누르거나, 노트+·굿노트를 고르면 바로 열려요.</li>
+      </ol>
+      <p class="note">안드로이드는 메뉴에서 <b>저장</b>이나 <b>다운로드</b>를 누르면 돼요. 메뉴 대신 다른 브라우저가 열리면, 거기서 버튼을 한 번 더 눌러 주세요.</p>
+    </div>
+  </div>
+
+  <a class="btn alt" href="https://luafit.kr/#program">혈당 관리, 혼자 말고 루틴으로 · 루틴성형 함께하기 →</a>
+
+  <p class="src">이 체크리스트는 진단이 아니에요. 당뇨병과 당뇨전단계는 병원 혈액검사로만 진단할 수 있어요.<br>수치 기준: 대한당뇨병학회 진료지침(공복혈당 100~125mg/dL, 당화혈색소 5.7~6.4% = 당뇨전단계 / 공복혈당 126mg/dL 이상, 당화혈색소 6.5% 이상 = 당뇨병 진단 기준). 위험 점수: 미국당뇨병협회(ADA)·CDC 당뇨전단계 위험 점수(Bang 등, 2009)를 바탕으로, 체중 점수만 WHO 아시아인 BMI 기준(23·27.5·37.5)으로 바꿨어요. 그래서 원래 점수와 똑같지는 않아요. 증상 목록: 미국당뇨병협회(ADA)·미국심장협회(AHA).</p>
+</main>
+<footer>luafit.kr · <a href="https://www.instagram.com/luafit_healthylife/">@luafit_healthylife</a> · 만든이 루아쌤</footer>
+<script>
+(function(){
+  function n(name){return document.querySelectorAll('input[name="'+name+'"]:checked').length}
+  function v(name){return +document.querySelector('input[name="'+name+'"]:checked').value}
+  var res=document.getElementById('res'), ht=document.getElementById('ht'), wt=document.getElementById('wt'),
+      bmiOut=document.getElementById('bmiOut'), gdm=document.getElementById('gdmRow'), sc=document.getElementById('scoreNow');
+  function bmiPts(){
+    var h=parseFloat(ht.value)/100, kg=parseFloat(wt.value);
+    if(!(h>1&&h<2.3&&kg>25&&kg<300)) return {p:0,b:null};
+    var b=kg/(h*h); return {b:b,p:b>=37.5?3:b>=27.5?2:b>=23?1:0};
+  }
+  function score(){
+    var male=v('sex')===1, gi=gdm.querySelector('input');
+    gdm.style.display=male?'none':''; if(male) gi.checked=false;
+    var bp=bmiPts();
+    bmiOut.innerHTML=bp.b?'내 BMI <b>'+bp.b.toFixed(1)+'</b> → <b>'+bp.p+'점</b>':'BMI 23 미만 0점 · 23~27.4 1점 · 27.5~37.4 2점 · 37.5 이상 3점';
+    var s=v('age')+v('sex')+n('r')+bp.p;
+    sc.textContent=s; sc.parentNode.classList.toggle('hi',s>=5);
+    return {s:s,bmiKnown:!!bp.b};
+  }
+  document.getElementById('s1').addEventListener('input',score);
+  document.getElementById('s1').addEventListener('change',score);
+  document.getElementById('go').addEventListener('click',function(){
+    var S=score(), r=S.s, x=n('x'), w=n('w'), f=n('f'), fpg=v('fpg'), a1c=v('a1c');
+    var known=fpg>0||a1c>0, high=fpg===3||a1c===3, pre=fpg===2||a1c===2;
+    var lv='', ey='', h='', body='';
+    if(w>0||high){
+      lv='lv-red'; ey='결과 · 바로 검사';
+      h='전단계보다 먼저,<br>병원 검사가 필요해요';
+      body=(high?'<p>체크한 수치가 <mark>당뇨병 진단 기준 범위</mark>예요. 진단은 한 번의 수치로 하지 않고 다시 검사해서 확인하니, 가까운 병원(내과·가정의학과)에서 확인해 주세요.</p>':'')
+        +(w>0?'<p>경고 증상이 <b>'+w+'개</b> 있어요. 이런 증상은 혈당이 이미 높을 때 나타날 수 있어요. 미루지 말고 병원에서 혈당 검사를 받아 보세요.</p>':'')
+        +'<p>검사 결과가 정상이어도 다른 원인이 있을 수 있으니, 증상은 꼭 진료 때 말해 주세요.</p>';
+    } else if(pre){
+      lv='lv-mid'; ey='결과 · 당뇨전단계 범위';
+      h='지금이 되돌릴 수 있는<br>골든타임이에요';
+      body='<p>체크한 수치가 <mark>당뇨전단계 범위</mark>예요. 당뇨는 아니지만, 지금 습관 그대로면 혈당이 더 오를 수 있어요.</p>'
+        +'<ul><li>체중이 많다면 <b>몸무게의 5~7%</b> 줄이기</li><li>빠르게 걷기 이상으로 <b>주 150분</b> 움직이기</li><li>1년에 한 번 공복혈당·당화혈색소 다시 확인하기</li></ul>'
+        +'<p>전단계에서는 생활습관만 바꿔도 당뇨로 넘어가는 걸 늦추거나 막을 수 있어요.</p>';
+    } else if(r>=5){
+      lv='lv-mid'; ey='결과 · 위험 점수 '+r+'점 / 10';
+      h='당뇨전단계 고위험이에요.<br>수치부터 확인해요';
+      body=(known?'<p>지금 수치는 정상 범위예요. 하지만 위험 점수가 높아서 앞으로 오를 가능성이 커요. 건강검진 때마다 공복혈당·당화혈색소를 꼭 다시 확인해 주세요.</p>':'<p>5점 이상은 <mark>당뇨전단계일 가능성이 높은 점수</mark>예요. 당뇨전단계는 증상이 없어서 검사해야만 알 수 있어요. 최근 검진 결과지가 없다면 가까운 시일 안에 공복혈당·당화혈색소 검사를 받아 보세요.</p>')
+        +'<ul><li>바꿀 수 있는 것부터: 주 150분 움직이기</li><li>체중이 많다면 몸무게의 5~7% 줄이기</li></ul>'
+        +(x>0?'<p>점수 밖 위험 요인도 <b>'+x+'개</b> 있어요. 검사를 더 미루지 마세요.</p>':'');
+    } else {
+      ey='결과 · 위험 점수 '+r+'점 / 10';
+      h=x>0?'점수는 낮지만,<br>챙겨 볼 신호가 있어요':'지금은 위험 점수가 낮아요';
+      body='<p>5점 미만이라 지금은 당뇨전단계 고위험은 아니에요.'+(known?'':' 그래도 당뇨전단계는 증상이 없으니, 건강검진 때 <mark>공복혈당·당화혈색소</mark>는 꼭 확인해 주세요.')+'</p>'
+        +(x>0?'<p>점수 밖 위험 요인이 <b>'+x+'개</b> 있어요. 이 요인들도 당뇨 위험을 높이니 검사를 미루지 마세요.</p>':'')
+        +(S.bmiKnown?'':'<p style="color:var(--muted);font-size:13px">키·몸무게를 넣지 않으면 체중 점수가 0점으로 계산돼요.</p>');
+    }
+    if(f>0&&lv!=='lv-red') body+='<p style="color:var(--muted);font-size:13px">참고 칸에 '+f+'개 체크했어요. 결과 판단에는 넣지 않았지만, 신경 쓰인다면 검진 때 같이 물어보세요.</p>';
+    res.className=lv;
+    res.innerHTML='<div class="ey">'+ey+'</div><h2>'+h+'</h2>'+body+'<p class="disc">이 결과는 진단이 아니에요. 진단은 병원 혈액검사로만 할 수 있어요.</p>';
+    res.hidden=false; res.scrollIntoView({behavior:'smooth',block:'start'});
+    var g=window.goatcounter; if(g&&g.count){try{g.count({path:'결과 · 당뇨전단계 체크 · '+ey,title:ey,event:true})}catch(x){}}
+  });
+})();
+(function(){
+  var ua=navigator.userAgent||'', note=document.getElementById('pdfnote');
+  var inapp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(ua), kakao=/KAKAOTALK/i.test(ua);
+  var cache={};
+  function mime(n){return /\.pdf$/i.test(n)?'application/pdf':'image/jpeg'}
+  function load(list){return Promise.all(list.map(function(u){
+    if(cache[u]) return cache[u];
+    return fetch(u).then(function(r){return r.blob()}).then(function(b){
+      cache[u]=new File([b],u.split('/').pop(),{type:mime(u)}); return cache[u];});
+  }))}
+  var canFiles=false;
+  try{canFiles=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'t.pdf',{type:'application/pdf'})]}))}catch(e){}
+  var btns=document.querySelectorAll('.dl');
+  if(canFiles) btns.forEach(function(b){load(b.dataset.f.split(','))});
+  btns.forEach(function(b){
+    b.addEventListener('click',function(e){
+      var list=b.dataset.f.split(',');
+      if(canFiles){
+        e.preventDefault();
+        var files=list.map(function(u){return cache[u]}).filter(Boolean);
+        if(files.length===list.length){navigator.share({files:files}).catch(function(){});}
+        else load(list).then(function(fs){navigator.share({files:fs}).catch(function(){})});
+        return;
+      }
+      if(kakao){e.preventDefault();location.href='kakaotalk://web/openExternal?url='+encodeURIComponent('https://luafit.kr/sugar-r4n8/?u=1#pdf');return;}
+      if(inapp){e.preventDefault();note.textContent='지금 앱 안에서 보고 있어요. 오른쪽 위 ⋯ → "외부 브라우저에서 열기"를 누른 뒤 다시 눌러 주세요.';note.scrollIntoView({block:'center'});return;}
+      if(b.tagName==='BUTTON'){list.forEach(function(u){var a=document.createElement('a');a.href=u;a.download=u.split('/').pop();document.body.appendChild(a);a.click();a.remove();});}
+    });
+  });
+  if(location.hash==='#pdf'){var d=document.getElementById('pdf');d.scrollIntoView({block:'center'});d.classList.add('flash')}
+})();
+</script>
+<script>
+(function(){
+  var PG='당뇨전단계 체크리스트';
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.dl');if(!b)return;
+    var g=window.goatcounter;if(!g||!g.count)return;
+    var t=b.classList.contains('ph')?'사진':(/흑백/.test(b.textContent)?'흑백 PDF':'컬러 PDF');
+    var p='다운로드 · '+PG+' · '+t;
+    try{g.count({path:p,title:p,event:true})}catch(x){}
+  },true);
+})();
+</script>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
