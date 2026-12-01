@@ -1444,6 +1444,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     $('mAdj').textContent=(adj>0?'+':adj<0?'−':'')+fmt(Math.abs(adj))+' kcal';
     const warn=[];
     if(dir<0&&target<bmr*0.8) warn.push('주의: 감량 페이스가 너무 빨라 섭취 권장량이 기초대사량보다 지나치게 낮아집니다. 근손실 예방을 위해 한 달 감량 목표를 조금 낮추는 것을 권장합니다.');
+    else if(dir<0&&target<bmr) warn.push(`목표 섭취량(${fmt(target)}kcal)이 기초대사량(${fmt(bmr)}kcal)보다 낮아요. 기초대사량 이상은 먹고, 모자란 만큼은 활동으로 채우는 걸 추천해요.`);
     if(c<130) warn.push(`탄수화물이 하루 최소 권장량(130g)보다 적어요. 한 달 감량 목표를 낮추거나 활동량을 늘려 보세요.`);
     if(f*9/target>0.35) warn.push('칼로리가 낮아 지방 최소량(체중 1kg당 0.7g)이 총 칼로리의 35%를 넘었어요. 한 달 감량 목표를 낮추는 걸 추천해요.');
     if(c*4+p*4+f*9>target*1.03) warn.push(`목표 칼로리가 너무 낮아서 단백질·지방 최소량만으로 하루 ${fmt(c*4+p*4+f*9)}kcal가 돼요. 목표 칼로리를 지키려면 단백질·지방을 줄여야 해서 근손실 위험이 커요. 한 달 감량 목표를 꼭 낮춰 주세요.`);
@@ -1482,26 +1483,32 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       let defLo=kgLo*KCAL_PER_KG/7, defHi=kgHi*KCAL_PER_KG/7;
       if(bf){coachLimit=fm*48.5; if(defHi>coachLimit){defHi=coachLimit;capNote=`체지방량 기준으로 하루 적자는 ${fmt(coachLimit)}kcal를 넘기지 않는 게 좋아서 권장 상한을 낮췄어요.`} defLo=Math.min(defLo,defHi);}
       const defMid=(defLo+defHi)/2, mLo=defLo*30/KCAL_PER_KG, mHi=defHi*30/KCAL_PER_KG;
-      recMon=Math.round(defMid*30/KCAL_PER_KG*10)/10; recT=tdee-defMid;
+      // 루아쌤 권장: 내 목표보다 빠르지 않게. 너무 빠를 때만 구간 중간 속도로 낮춰요
+      const tooFast=myDef>defHi*1.02, recDef=tooFast?defMid:myDef;
+      // 안전장치: 식단으로는 TDEE의 20%까지만, 기초대사량 아래로는 내려가지 않게. 나머지는 활동으로
+      const recFood=Math.min(recDef,tdee*0.2); recT=Math.max(tdee-recFood,bmr);
+      const recAct=Math.max(recDef-(tdee-recT),0);
+      recMon=Math.round(recDef*30/KCAL_PER_KG*10)/10;
       const pctTxt=rate[0]===rate[1]?`${rate[0]}%`:`${rate[0]}~${rate[1]}%`;
-      $('weeklyPct').textContent=bf?`체지방 구간에 따라 주당 체중의 ${pctTxt}${w*rate[1]/100>1?' (주 1kg 상한)':''}를 권장해요.`:`체지방률을 모를 때는 주당 체중의 0.5~1%${w*rate[1]/100>1?' (주 1kg 상한)':''}를 권장해요.`;
+      $('weeklyPct').textContent=bf?`체지방 구간 기준 안전 상한은 주당 체중의 ${pctTxt}${w*rate[1]/100>1?' (주 1kg 상한)':''}예요. 이보다 천천히 빼는 건 언제나 괜찮아요.`:`체지방률을 모를 때 안전 상한은 주당 체중의 0.5~1%${w*rate[1]/100>1?' (주 1kg 상한)':''}예요. 이보다 천천히 빼는 건 언제나 괜찮아요.`;
       $('mCmpRows').innerHTML=[
-        ['한 달 감량',`${fmt(mon,1)}kg`,`${rng(mLo,mHi,1)}kg`],
-        ['일주일 감량',`${fmt(mon*7/30,2)}kg`,`${rng(defLo*7/KCAL_PER_KG,defHi*7/KCAL_PER_KG,2)}kg`],
-        ['하루 줄일 칼로리',`${fmt(myDef)}kcal`,`${rng(defLo,defHi)}kcal`],
-        ['하루 섭취 칼로리',`${fmt(target)}kcal`,`${fmt(tdee-defMid)}kcal`],
+        ['한 달 감량',`${fmt(mon,1)}kg`,`${fmt(recMon,1)}kg`],
+        ['일주일 감량',`${fmt(mon*7/30,2)}kg`,`${fmt(recDef*7/KCAL_PER_KG,2)}kg`],
+        ['하루 줄일 칼로리',`${fmt(myDef)}kcal`,`${fmt(recDef)}kcal`],
+        ['하루 섭취 칼로리',`${fmt(target)}kcal`,`${fmt(recT)}kcal`],
+        ['체지방 구간 안전 상한',`-`,`한 달 ${rng(mLo,mHi,1)}kg`],
         [`${tw}kg까지`,mths(mon),mths(recMon)]
       ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
       $('mSumTitle').textContent='내 목표 vs 루아쌤 권장';
       $('mSum').innerHTML=`<tr><th></th><th>내 목표</th><th>루아쌤 권장</th></tr>`+[
-        ['한 달 감량',`−${fmt(mon,1)}kg`,`−${rng(mLo,mHi,1)}kg`,''],
-        ['하루 섭취',`${fmt(target)}kcal`,`${fmt(tdee-defMid)}kcal`,'kc'],
-        ['탄·단·지',macTxt(target),macTxt(tdee-defMid),'mc'],
+        ['한 달 감량',`−${fmt(mon,1)}kg`,`−${fmt(recMon,1)}kg`,''],
+        ['하루 섭취',`${fmt(target)}kcal`,`${fmt(recT)}kcal`,'kc'],
+        ['탄·단·지',macTxt(target),macTxt(recT),'mc'],
         [`${tw}kg까지`,mths(mon),mths(recMon),'']].map(r=>`<tr class="${r[3]}"><td>${r[0]}</td><td>${r[1]}</td><td class="rec">${r[2]}</td></tr>`).join('');
       const cmp=[]; let inRange=true;
-      if(myDef>defHi*1.02){inRange=false;cmp.push(`내 목표가 권장보다 한 달 약 ${fmt(mon-mHi,1)}kg 빨라요. 이 속도면 지방보다 근육이 빠질 수 있어요.`)}
-      else if(myDef<defLo*0.98){inRange=false;cmp.push(`내 목표가 권장보다 한 달 약 ${fmt(mLo-mon,1)}kg 느려요. 근육을 지키기엔 안전하지만, 조금 더 속도를 내도 괜찮아요.`)}
-      else cmp.push('내 목표가 권장 속도 안에 있어요. 이대로 가도 좋아요.');
+      if(tooFast){inRange=false;cmp.push(`내 목표가 안전 상한보다 한 달 약 ${fmt(mon-mHi,1)}kg 빨라요. 이 속도면 지방보다 근육이 빠질 수 있어서, 루아쌤 권장은 한 달 ${fmt(recMon,1)}kg으로 낮췄어요.`)}
+      else cmp.push('내 목표가 안전한 속도 안에 있어요. 이대로 가도 좋아요.');
+      if(recAct>0) cmp.push(`루아쌤 권장은 식단으로 하루 ${fmt(tdee-recT)}kcal만 줄이고, 나머지 ${fmt(recAct)}kcal는 걷기·운동 등 활동으로 채워요. 기초대사량 아래로는 먹지 않게 했어요.`);
       if(capNote) cmp.push(capNote);
       $('mCompare').innerHTML=cmp.join('<br>');
     } else if(dir>0){
@@ -1557,7 +1564,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     else if(act<=1.2) dx='활동량이 적은 편이에요 → 굶기보다 걷기를 늘리면 탄수화물을 덜 줄여도 돼요';
     else if(ffmi&&ffmi>=(sex==='m'?20:17)) dx='근육량이 많은 편이에요 → 쓰는 에너지가 커서'+(gap>30?', 권장은 탄수화물을 넉넉히 먹어요':sfx);
     else if(ffmi&&ffmi<(sex==='m'?17.5:14)) dx='근육량이 적은 편이에요 → 근력운동과 단백질부터 챙겨요';
-    else if(bf) dx=(zI>=2?'체지방이 높은 편이에요 → 조금 빠르게 빼도 돼서':zI===0?'체지방이 낮은 편이에요 → 근육을 지키려면 천천히 빼야 해서':'체지방은 보통이에요 → 근육을 지키며 꾸준히 빼는 속도라서')+sfx;
+    else if(bf) dx=(zI>=2?'체지방이 높은 편이에요 → 상한은 넉넉하지만 근육을 지키려면 무리하지 않아도 돼서':zI===0?'체지방이 낮은 편이에요 → 근육을 지키려면 천천히 빼야 해서':'체지방은 보통이에요 → 근육을 지키며 꾸준히 빼는 속도라서')+sfx;
     else if(act>=1.725) dx='활동량이 많은 편이에요 → 움직인 만큼 탄수화물로 채워요';
     else dx='체지방률을 모를 때는 일반 기준(주당 체중의 0.5~1%)이라서'+sfx;
     $('mDx').textContent=dx; $('mDx').hidden=!dx;
