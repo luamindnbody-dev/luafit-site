@@ -231,6 +231,8 @@ input[type=number],select{font:inherit;font-size:16px;padding:10px 12px;border:1
 .tips ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;display:grid;gap:6px}
 .tips b{margin-right:6px}
 .meal-card .alt{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 0;font-size:14px;font-weight:700;cursor:pointer}.chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--olive)}
+.care{border:2px solid var(--olive);padding:12px 14px;font-size:14px;line-height:1.6;margin:0}.care ul{margin:6px 0 0;padding-left:18px}.care li{margin:3px 0}.care b.big{font-size:17px}
 .warn{background:var(--butter);color:var(--olive-deep);border-radius:0;padding:10px 12px;font-size:14px;margin:0}
 @media (max-width:420px){.rgrid{grid-template-columns:1fr 1fr}}
 
@@ -1008,13 +1010,18 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
           <div class="field"><label for="mFm">체지방량 (kg)</label><input type="number" id="mFm" inputmode="decimal" placeholder="예: 18.6"></div>
           <div class="field"><label for="mBmr">기초대사량</label><input type="number" id="mBmr" inputmode="numeric" placeholder="kcal"></div>
         </div>
-        <p class="ib-note">체지방률과 체지방량은 둘 중 하나만 넣어도 돼요. 기초대사량은 비워 두면 자동으로 계산해요.</p>
+        <div class="row2">
+            <div class="field"><label for="mSmm">골격근량 (kg)</label><input type="number" id="mSmm" inputmode="decimal" placeholder="예: 20.0"></div>
+            <div class="field"><label for="mSmmPrev">지난번 골격근량 (kg)</label><input type="number" id="mSmmPrev" inputmode="decimal" placeholder="예: 20.9"></div>
+          </div>
+          <p class="ib-note">체지방률과 체지방량은 둘 중 하나만 넣어도 돼요. 기초대사량은 비워 두면 자동으로 계산해요. 골격근량은 모르면 비워 두셔도 돼요. 지난번 것과 같이 넣으면 근육이 줄었는지 확인해 드려요.</p>
       </div>
       <h2 class="ph2">활동량과 운동</h2>
       <div class="field"><label for="mAct">평소 활동량 (활동대사량 기준)</label>
         <select id="mAct"><option value="1.2">거의 운동하지 않음 (사무직 등)</option><option value="1.375">가벼운 활동 (주 1~3회 운동)</option><option value="1.55" selected>보통 활동 (주 3~5회 운동)</option><option value="1.725">적극적인 활동 (주 6~7회 강도 높은 운동)</option><option value="1.9">매우 적극적인 활동 (전문 운동선수, 육체노동)</option></select></div>
       <div class="field"><label for="mPro">단백질 섭취 기준</label>
         <select id="mPro"><option value="0">운동 안함 (체중 1kg당 1.2g · 감량 중 1.6g)</option><option value="1" selected>주 3회 근력운동 (체중 1kg당 1.6g · 감량 중 2.0g)</option><option value="2">주 4회 이상 고강도/웨이트 (체중 1kg당 2.0g · 감량 중 2.2g)</option></select></div>
+      <label class="chk" for="mMed"><input type="checkbox" id="mMed"><span>체중감량 주사나 약(마운자로, 위고비 등)을 쓰고 있어요</span></label>
       <p class="err" id="mErr" role="alert"></p>
       <button class="btn btn-olive wide" type="submit">결과 확인하기</button>
     </form>
@@ -1024,6 +1031,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       <table class="sum-tbl" id="mSum"></table>
       <p class="sum-diff" id="mCompare"></p>
       <p class="warn" id="mWarn" hidden></p>
+      <div class="care" id="mCare" hidden></div>
       <p class="nudge" id="mNudge" hidden><button type="button" id="mNudgeBtn">체지방률을 넣으면 내 몸에 맞게 더 정확해져요 → 입력하기</button></p>
       <p class="basis-hint" id="mBasisHint" hidden></p>
       <div class="sum-btns"><button class="btn sum-save" type="button" id="mSave">결과 이미지로 저장</button></div>
@@ -1062,7 +1070,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       <p>단백질: 운동량에 따라 체중 1kg당 1.2~2.0g (ACSM 2016 권고 1.2~2.0g, 근력운동 시 1.6g 이상 · Morton 2018). 감량 중에는 근손실을 막기 위해 1.6~2.2g으로 올리고 목표 체중을 기준으로 계산해요 (Helms 2014).</p>
       <p>지방: 총 칼로리의 여성 25%, 남성 20% (권장 범위 20~35% · ACSM 2016). 여성은 호르몬 건강을 위해 조금 높게 잡았고, 감량 중에도 체중 1kg당 0.7g 아래로는 내려가지 않게 했어요.</p>
       <p>탄수화물: 목표 칼로리에서 단백질과 지방을 뺀 나머지로 배정하고, 하루 130g보다 적으면 알려드려요.</p>
-      <p>증량 속도: 한 달 체중의 1~2% (주당 0.25~0.5% · Iraki 2019)를 권장해요.</p>
+      <p>체중감량 약을 쓰거나 지난번보다 골격근량이 줄었을 때: 빠르게 빠질수록 근육도 같이 빠지기 쉬워서 안전 상한을 한 구간 낮추고, 단백질은 감량 중 체중 1kg당 최소 2.0g으로 잡아요.</p> <p>증량 속도: 한 달 체중의 1~2% (주당 0.25~0.5% · Iraki 2019)를 권장해요.</p>
     </div>
       </div>
     </details>
@@ -1416,6 +1424,9 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     const sex=document.querySelector('input[name=msex]:checked').value;
     const age=+$('mAge').value,h=+$('mH').value,w=+$('mW').value,act=+$('mAct').value,tw=+$('mTW').value,mon=Math.abs(+$('mMon').value);
     const bmrIn=+$('mBmr').value, bfIn=+$('mBf').value, fmIn=+$('mFm').value;
+    const med=$('mMed').checked, smm=+$('mSmm').value, smmPrev=+$('mSmmPrev').value;
+    if((smm&&(smm<5||smm>70))||(smmPrev&&(smmPrev<5||smmPrev>70))){$('mErr').textContent='골격근량은 5~70kg 사이로 입력해 주세요.';return}
+    const drop=(smm&&smmPrev&&smmPrev-smm>=0.2)?smmPrev-smm:0, slow=med||drop>0;
     if(!w||!tw||(!bmrIn&&(!age||!h))){$('mErr').textContent='빈 칸을 모두 숫자로 입력해 주세요.';return}
     if(w<30||w>250||(h&&(h<120||h>230))||(age&&(age<15||age>90))){$('mErr').textContent='나이·신장·체중이 일반적인 범위를 벗어났어요. 다시 확인해 주세요.';return}
     const bf=bfIn||(fmIn?fmIn/w*100:0);
@@ -1433,7 +1444,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     const target=tdee+adj;
     // 단백질: 감량은 목표 체중, 유지·증량은 현재 체중 기준
     const lv=+$('mPro').value, pkk=dir<0?[1.6,2.0,2.2][lv]:[1.2,1.6,2.0][lv];
-    const pw=dir<0?tw:w, p=pw*pkk;
+    const pw=dir<0?tw:w, p=pw*(slow?Math.max(pkk,dir<0?2.0:1.6):pkk);
     // 지방: 총 칼로리의 여 25% / 남 20%, 단 체중 1kg당 0.7g 아래로는 내려가지 않음
     const fPct=sex==='m'?0.20:0.25, fFloor=pw*0.7;
     const f=Math.max(target*fPct/9,fFloor);
@@ -1449,6 +1460,16 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     if(f*9/target>0.35) warn.push('칼로리가 낮아 지방 최소량(체중 1kg당 0.7g)이 총 칼로리의 35%를 넘었어요. 한 달 감량 목표를 낮추는 걸 추천해요.');
     if(c*4+p*4+f*9>target*1.03) warn.push(`목표 칼로리가 너무 낮아서 단백질·지방 최소량만으로 하루 ${fmt(c*4+p*4+f*9)}kcal가 돼요. 목표 칼로리를 지키려면 단백질·지방을 줄여야 해서 근손실 위험이 커요. 한 달 감량 목표를 꼭 낮춰 주세요.`);
     $('mWarn').hidden=!warn.length;$('mWarn').innerHTML=warn.join('<br>');
+    const care=[];
+    if(drop) care.push(`지난번보다 골격근량이 <b>${fmt(drop,1)}kg 줄었어요.</b> 지금은 체중보다 근육을 먼저 지켜야 해요.`);
+    if(med) care.push('체중감량 약을 쓰면 빨리 빠지는 만큼 근육도 같이 빠지기 쉬워요.');
+    if(care.length){
+      const tips=[`<li><b class="big">하루 단백질 ${fmt(p)}g부터 챙겨요.</b> ${med?'식욕이 없어도 단백질을 먼저 먹고, ':'끼니마다 단백질을 먼저 먹고, '}단백질 음료처럼 마시는 것도 괜찮아요.</li>`,'<li><b>근력운동은 주 2회 이상</b> 해야 근육이 덜 빠져요.</li>'];
+      if(dir<0) tips.push('<li>그래서 루아쌤 권장 감량 속도를 한 단계 낮췄어요.</li>');
+      if(med) tips.push('<li>머리 빠짐, 무기력, 너무 적게 먹게 될 때는 <b>처방 병원에 꼭 알리세요.</b></li>');
+      $('mCare').innerHTML=care.join(' ')+'<ul>'+tips.join('')+'</ul>';
+    }
+    $('mCare').hidden=!care.length;
     let est='';
     if(dir<0&&mon>0) est=`<b>[감량 모드]</b> 현재 식단을 유지하시면 목표 체중(${tw}kg)까지 약 <b>${((w-tw)/mon).toFixed(1)}개월</b>이 걸려요.`;
     else if(dir>0&&mon>0) est=`<b>[증량 모드]</b> 현재 식단을 유지하시면 목표 체중(${tw}kg)까지 약 <b>${((tw-w)/mon).toFixed(1)}개월</b>이 걸려요.`;
@@ -1471,14 +1492,14 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     if(dir<0){
       let rate,kgLo,kgHi,capNote='';
       if(bf){
-        const zi=zoneIndex(sex,bf),z=ZONE_INFO[zi]; rate=z.rate;
+        const zi=zoneIndex(sex,bf),z=ZONE_INFO[zi]; rate=slow?ZONE_INFO[Math.max(zi-1,0)].rate:z.rate;
         $('zoneName').innerHTML=`${z.name}<small>${z.desc}</small>`;
         const Z=ZONES[sex],span=Z.max-Z.min,edges=[Z.min,...Z.cuts,Z.max];
         $('track').innerHTML=ZONE_INFO.map((zz,i)=>`<div style="width:${(edges[i+1]-edges[i])/span*100}%;background:${zz.color}"></div>`).join('');
         $('zoneLabels').innerHTML=Z.labels.map((l,i)=>`<span style="width:${(edges[i+1]-edges[i])/span*100}%">${l}</span>`).join('');
         const pos=Math.min(Math.max((bf-Z.min)/span*100,2),98);
         $('marker').textContent=`${fmt(bf,1)}%`;$('marker').style.left=pos+'%';
-      } else rate=[0.5,1.0];
+      } else rate=slow?[0.25,0.5]:[0.5,1.0];
       kgLo=w*rate[0]/100; kgHi=Math.min(w*rate[1]/100,1.0); if(kgLo>kgHi)kgLo=kgHi;
       let defLo=kgLo*KCAL_PER_KG/7, defHi=kgHi*KCAL_PER_KG/7;
       if(bf){coachLimit=fm*48.5; if(defHi>coachLimit){defHi=coachLimit;capNote=`체지방량 기준으로 하루 적자는 ${fmt(coachLimit)}kcal를 넘기지 않는 게 좋아서 권장 상한을 낮췄어요.`} defLo=Math.min(defLo,defHi);}
@@ -1509,6 +1530,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       if(tooFast){inRange=false;cmp.push(`내 목표가 안전 상한보다 한 달 약 ${fmt(mon-mHi,1)}kg 빨라요. 이 속도면 지방보다 근육이 빠질 수 있어서, 루아쌤 권장은 한 달 ${fmt(recMon,1)}kg으로 낮췄어요.`)}
       else cmp.push('내 목표가 안전한 속도 안에 있어요. 이대로 가도 좋아요.');
       if(recAct>0) cmp.push(`루아쌤 권장은 식단으로 하루 ${fmt(tdee-recT)}kcal만 줄이고, 나머지 ${fmt(recAct)}kcal는 걷기·운동 등 활동으로 채워요. 기초대사량 아래로는 먹지 않게 했어요.`);
+      if(slow) cmp.push(`${med?'체중감량 약을 쓰고 있어서':'최근 근육이 줄어서'} 안전 상한을 한 단계 낮췄어요.`);
       if(capNote) cmp.push(capNote);
       $('mCompare').innerHTML=cmp.join('<br>');
     } else if(dir>0){
