@@ -463,6 +463,7 @@ details.coach summary p b{color:var(--fg)}
 .gets li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-ink);font-weight:700}
 .gets b{display:block;color:var(--fg);font-size:15px}
 .plans .plan{align-content:start}
+.plan .paybtn{margin-top:10px;justify-content:center;text-align:center}
 .plan .off{font-style:normal;font-size:12px;font-weight:700;color:var(--olive);background:var(--butter);border-radius:0;padding:1px 6px;margin-top:4px;display:block;width:max-content;white-space:nowrap}
 .plan .zm.rt{border-top:0;margin-top:0;padding-top:2px;color:var(--olive)}
 .plan .zm{font-size:12px;font-weight:700;color:var(--accent-ink);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
@@ -1149,23 +1150,22 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
             <li><b>(선택) 1:1 줌 상담 30분</b> PDF를 같이 보면서 궁금한 점을 풀고, 내 상황에 맞게 다듬어요.</li>
           </ol>
           <div class="plans two">
-            <div class="plan"><span class="pl">가이드 PDF</span><b>35,000원</b><span class="pm">1회</span></div>
-            <div class="plan best"><span class="tagb">추천</span><span class="pl">가이드 PDF + 줌 상담 30분</span><b>70,000원</b><span class="pm">1회</span></div>
+            <div class="plan"><span class="pl">가이드 PDF</span><b>35,000원</b><span class="pm">1회</span><a class="btn btn-olive paybtn" href="/pay/?item=pdf">결제하기</a></div>
+            <div class="plan best"><span class="tagb">추천</span><span class="pl">가이드 PDF + 줌 상담 30분</span><b>70,000원</b><span class="pm">1회</span><a class="btn btn-olive paybtn" href="/pay/?item=zoom">결제하기</a></div>
           </div>
           <ul class="incl">
             <li><b>최대 서비스 제공기간</b> 가이드 PDF: 결제일부터 14일 / PDF + 줌 상담: 결제일부터 30일 (설문 제출 후 3~5일 안에 PDF 발송, 줌 상담은 이 기간 안에서 날짜를 맞춰 진행)</li>
           </ul>
           <h4>신청 방법</h4>
           <ol class="steps apply">
-            <li><b>카카오톡 채널로 신청</b> 원하는 상품(PDF / PDF + 줌 상담)을 알려 주세요.</li>
-            <li><b>입금</b> 안내받은 계좌로 입금해 주세요.</li>
-            <li><b>설문지 받기</b> 입금이 확인되면 카카오톡 채널로 설문지 링크를 보내 드려요.</li>
+            <li><b>결제하기</b> 위에서 원하는 상품(PDF / PDF + 줌 상담)의 결제하기 버튼을 눌러 결제해 주세요. 카드, 간편결제, 계좌이체를 쓸 수 있어요.</li>
+            <li><b>설문지 받기</b> 결제 후 카카오톡 채널에 "결제 완료 + 이름"을 남겨 주시면 설문지 링크를 보내 드려요.</li>
             <li><b>체형 사진 (선택)</b> 설문 제출 후 12시간 안에 카카오톡 채널로 앞·옆·뒤 사진 3장을 보내 주세요. 보내 주시면 체형 맞춤 교정 운동까지 넣어 드려요. 12시간이 지나면 프로그램에 반영되지 않아요.</li>
             <li><b>가이드 받기</b> 3~5일 안에 맞춤 가이드 PDF를 이메일로 받아요.</li>
             <li><b>줌 상담 (선택)</b> 상담을 신청하셨다면 가이드를 받은 뒤 카카오톡 채널에서 날짜를 정해요.</li>
           </ol>
           <div class="refund"><h4>환불 규정</h4><ul><li>PDF 발송 전: 전액 환불</li><li>PDF 발송 후: 맞춤 제작이 끝나 환불이 어려워요.</li><li>PDF + 줌 상담 상품은 줌 상담 전이면 줌 금액 35,000원을 환불해요.</li><li>줌 상담 일정 변경은 상담 하루 전까지 가능해요.</li></ul></div>
-          <p class="next">신청은 카카오톡 채널에서 받아요. <a href="https://pf.kakao.com/_tTWxeX/friend" target="_blank" rel="noopener"><b>카카오톡 채널 친구 추가하고 신청하기 ↗</b></a></p>
+          <p class="next">결제 후 안내는 카카오톡 채널에서 드려요. <a href="https://pf.kakao.com/_tTWxeX/friend" target="_blank" rel="noopener"><b>카카오톡 채널 친구 추가하기 ↗</b></a></p>
         </div>
       </details>
 
