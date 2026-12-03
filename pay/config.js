@@ -3,5 +3,5 @@
 var LUAFIT_PAY = {
   clientKey: "test_gck_c19Cen2gp2cHTtM28leBFoO4WYQDVXhPa8",
   // Cloudflare Worker 주소 (만든 뒤 채우기)
-  confirmUrl: "https://luafit-pay.REPLACE.workers.dev/confirm"
+  confirmUrl: "https://luafit-pay.jjjjcccx.workers.dev/confirm"
 };
