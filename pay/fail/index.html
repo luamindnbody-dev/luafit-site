@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 실패 · 루아핏</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="/pay/pay.css">
+</head>
+<body>
+<header><a class="home" href="https://luafit.kr/">LUAFIT</a><h1>결제 실패</h1></header>
+<main><div class="sec ok"><h2>결제가 완료되지 않았어요</h2><p id="m">결제가 취소되었거나 문제가 생겼어요.</p><a class="kakao" href="https://luafit.kr/#guide">상품으로 돌아가기</a></div></main>
+<script>
+const m = new URLSearchParams(location.search).get("message");
+if(m) document.getElementById("m").textContent = m;
+</script>
+</body>
+</html>

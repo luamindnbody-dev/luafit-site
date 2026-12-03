@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결제 확인 중 · 루아핏</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="/pay/pay.css">
+</head>
+<body>
+<header><a class="home" href="https://luafit.kr/">LUAFIT</a><h1>결제 확인</h1></header>
+<main><div class="sec ok" id="box"><h2>결제를 확인하고 있어요…</h2><p>창을 닫지 말고 잠시만 기다려 주세요.</p></div></main>
+<script src="/pay/config.js"></script>
+<script>
+(async function(){
+  const q = new URLSearchParams(location.search);
+  const body = {paymentKey:q.get("paymentKey"), orderId:q.get("orderId"), amount:Number(q.get("amount"))};
+  const box = document.getElementById("box");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  try{
+    const r = await fetch(LUAFIT_PAY.confirmUrl, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.message || "결제 승인에 실패했어요.");
+    box.innerHTML = '<h2>결제가 완료됐어요 🌱</h2>'
+      + '<p><b>'+esc(d.orderName||"")+'</b><br>'+Number(d.totalAmount||body.amount).toLocaleString("ko-KR")+'원</p>'
+      + '<p>주문번호 '+esc(body.orderId)+'</p>'
+      + '<p>카카오톡 채널에 <b>"결제 완료 + 이름"</b>을 남겨 주시면<br>사전 설문 링크를 보내 드려요.</p>'
+      + '<a class="kakao" href="https://pf.kakao.com/_tTWxeX/chat" target="_blank" rel="noopener">카카오톡 채널로 알리기 ↗</a>';
+  }catch(e){
+    box.innerHTML = '<h2>결제를 완료하지 못했어요</h2><p>'+esc(e.message)+'</p><p>카드 승인은 취소되거나 이뤄지지 않아요. 다시 시도하거나 카카오톡 채널로 문의해 주세요.</p><a class="kakao" href="https://luafit.kr/#guide">상품으로 돌아가기</a>';
+  }
+})();
+</script>
+</body>
+</html>
