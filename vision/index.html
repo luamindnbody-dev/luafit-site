@@ -313,7 +313,7 @@ function vVision(){
   const list=S.dreams.filter(d=>!d.done&&d.text.trim());
   let h=`<h2>이루고 싶은 꿈 <small>${list.length}개</small></h2>`;
   if(!list.length)return h+emptyGo("리스트에 꿈을 적으면 여기에 카드가 생겨요.","list","리스트에 꿈 적으러 가기");
-  h+=viewBar();
+  h+=viewBar()+wpBtn();
   if(UI.view==="grid")return h+grid(list,"vision")+`<p class="hint" style="margin-top:8px">사진을 누르면 뒤집혀요. 뒷면의 '고치기'에서 사진, 이름, 행동을 고칠 수 있어요.</p>`;
   h+=`<div class="scroller">`+list.map(d=>{const a=actsOf(d).filter(x=>x.text.trim());
     return `<div class="vc" id="card-${d.id}"><label class="ph">${d.photo?`<img src="${esc(src(d.photo))}" alt="${esc(d.text)}" style="${op(d.pos)}"><span class="chg">사진 바꾸기</span>`:`<span style="font-size:26px">＋</span>꿈 사진 넣기`}<input type="file" accept="image/*" data-photo="${d.id}|photo"></label>
@@ -532,6 +532,80 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-gclose]")||(e.target.matches&&e.target.matches("[data-gbg]"))){try{localStorage.setItem(GKEY,"1")}catch(er){}guide(false)}
 });
 setTimeout(()=>{let seen=false;try{seen=localStorage.getItem(GKEY)==="1"}catch(e){}if(!seen)guide(true)},400);
+
+/* ---------- 배경화면으로 저장 ---------- */
+var WP={lock:true,slogan:true,blob:null,url:"",busy:false};
+function wpList(){return S.dreams.filter(d=>!d.done&&String(d.text||"").trim()&&d.photo&&src(d.photo))}
+function wpBtn(){return wpList().length?`<div style="margin:-2px 0 10px"><button class="btn y sm" data-wp="open">📱 배경화면으로 저장</button></div>`:""}
+function wpLoad(u){return new Promise(res=>{const im=new Image();let ob="";
+  const done=ok=>{res(ok?{im,ob}:null)};
+  im.onload=()=>done(true);im.onerror=()=>{if(ob){URL.revokeObjectURL(ob);ob=""}done(false)};
+  if(/^data:|^blob:/.test(u)){im.src=u;return}
+  fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ob=URL.createObjectURL(b);im.src=ob}).catch(()=>{im.crossOrigin="anonymous";im.src=u})})}
+function wpLayout(n,aw,ah,gap){let best=null;
+  for(let c=1;c<=8;c++){const r=Math.ceil(n/c);let w=(aw-gap*(c-1))/c,h=w*1.25;const th=r*h+gap*(r-1);
+    if(th>ah){const k=(ah-gap*(r-1))/(r*h);w*=k;h*=k}
+    if(w>0&&(!best||w>best.w+.5))best={c,r,w,h}}
+  return best}
+function wpWrap(ctx,text,maxW,maxLines){const out=[];let line="";
+  for(const ch of Array.from(text)){if(ctx.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:"";if(out.length===maxLines)break}else line+=ch}
+  if(out.length<maxLines&&line)out.push(line);
+  if(out.length===maxLines&&Array.from(out.join("")).length<Array.from(text.replace(/\s+/g," ")).length-2)out[maxLines-1]=out[maxLines-1].replace(/.$/,"…");
+  return out}
+async function wpMake(){
+  const list=wpList();if(!list.length)return null;
+  const sw=Math.min(screen.width,screen.height)||390,sh=Math.max(screen.width,screen.height)||844;
+  const ratio=Math.min(2.4,Math.max(1.6,sh/sw)),W=1170,H=Math.round(W*ratio);
+  const cs=getComputedStyle(document.documentElement),cv=n=>(cs.getPropertyValue(n)||"").trim();
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle=cv("--bg")||"#F3F1E9";x.fillRect(0,0,W,H);
+  const slogan=WP.slogan?String(S.slogan||"").trim():"";
+  const pad=Math.round(W*.06),gap=Math.round(W*.02);
+  const top=Math.round(H*(WP.lock?.31:.09)),sloH=slogan?Math.round(H*.085):0,bot=Math.round(H*(WP.lock?.11:.07));
+  const aw=W-pad*2,ah=H-top-bot-sloH;
+  const L=wpLayout(list.length,aw,ah,gap);
+  const gh=L.r*L.h+gap*(L.r-1),y0=top+Math.round((ah-gh)/2);
+  const imgs=await Promise.all(list.map(d=>wpLoad(src(d.photo))));
+  list.forEach((d,i)=>{const row=Math.floor(i/L.c),col=i%L.c,inRow=row===L.r-1?list.length-row*L.c:L.c;
+    const rw=inRow*L.w+gap*(inRow-1),tx=Math.round((W-rw)/2+col*(L.w+gap)),ty=Math.round(y0+row*(L.h+gap)),rad=Math.max(10,L.w*.07);
+    x.save();x.beginPath();
+    if(x.roundRect)x.roundRect(tx,ty,L.w,L.h,rad);else x.rect(tx,ty,L.w,L.h);
+    x.clip();x.fillStyle=cv("--mist")||"#DCE3C9";x.fillRect(tx,ty,L.w,L.h);
+    const g=imgs[i];
+    if(g){const im=g.im,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(L.w/iw,L.h/ih),dw=iw*s,dh=ih*s,p=d.pos||{x:50,y:50};
+      x.drawImage(im,tx-(dw-L.w)*(p.x==null?50:p.x)/100,ty-(dh-L.h)*(p.y==null?50:p.y)/100,dw,dh)}
+    x.restore()});
+  imgs.forEach(g=>{if(g&&g.ob)URL.revokeObjectURL(g.ob)});
+  if(slogan){const fs=Math.round(W*.043);try{await document.fonts.load(`700 ${fs}px "Gowun Batang"`)}catch(e){}
+    x.font=`700 ${fs}px ${cv("--f-title")||"serif"}`;x.fillStyle=cv("--olive")||"#6F7F5E";x.textAlign="center";x.textBaseline="middle";
+    const lines=wpWrap(x,slogan,aw,2),lh=fs*1.4,cy=y0+gh+Math.round((sloH+ (ah-gh)/2)/2)+Math.round(fs*.2);
+    lines.forEach((t,i)=>x.fillText(t,W/2,cy+(i-(lines.length-1)/2)*lh))}
+  return await new Promise((res,rej)=>{try{c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.92)}catch(e){rej(e)}})}
+function wpClose(){const el=document.getElementById("wp");if(el)el.remove();if(WP.url){URL.revokeObjectURL(WP.url);WP.url=""}WP.blob=null;document.body.style.overflow=sheet?"hidden":""}
+function wpDraw(){let el=document.getElementById("wp");if(!el){el=document.createElement("div");el.id="wp";document.body.appendChild(el)}
+  const hasSlo=!!String(S.slogan||"").trim();
+  el.innerHTML=`<div class="shw" data-wp="bg"><div class="sh" role="dialog" aria-label="배경화면으로 저장"><div class="shh"><b>배경화면으로 저장</b><button class="btn sub sm" data-wp="close">닫기</button></div>
+   <div style="display:flex;justify-content:center;margin:10px 0"><div style="width:46%;max-width:210px;border-radius:14px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--line)">${WP.url?`<img src="${WP.url}" alt="배경화면 미리 보기" style="display:block;width:100%">`:`<div style="aspect-ratio:9/19;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px">${WP.busy?"만드는 중이에요…":"만들지 못했어요"}</div>`}</div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
+    <button class="btn sm ${WP.lock?"":"sub"}" data-wp="lock" aria-pressed="${WP.lock}">${WP.lock?"✓ ":""}잠금화면용 (위쪽 비우기)</button>
+    ${hasSlo?`<button class="btn sm ${WP.slogan?"":"sub"}" data-wp="slogan" aria-pressed="${WP.slogan}">${WP.slogan?"✓ ":""}슬로건 넣기</button>`:""}
+   </div>
+   <button class="btn" data-wp="save" style="width:100%" ${WP.blob?"":"disabled"}>사진첩에 저장하기</button>
+   <p class="hint" style="margin:10px 0 0;line-height:1.6">저장이 안 되면 위 미리 보기 사진을 길게 눌러 저장해 주세요.<br><b>아이폰</b> 사진 앱에서 이 사진 열기 → 공유 → 배경화면으로 지정<br><b>안드로이드</b> 갤러리에서 이 사진 열기 → 더보기(⋮) → 배경화면으로 설정</p>
+  </div></div>`;document.body.style.overflow="hidden"}
+async function wpRefresh(){WP.busy=true;WP.blob=null;if(WP.url){URL.revokeObjectURL(WP.url);WP.url=""}wpDraw();
+  try{const b=await wpMake();if(!document.getElementById("wp"))return;WP.blob=b;WP.url=b?URL.createObjectURL(b):""}catch(e){WP.blob=null}
+  WP.busy=false;if(document.getElementById("wp")){wpDraw();if(!WP.blob)toast("배경화면을 만들지 못했어요. 잠시 후 다시 해 주세요")}}
+async function wpSave(){if(!WP.blob)return;const name="vision-board-2027.jpg",file=new File([WP.blob],name,{type:"image/jpeg"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{const a=document.createElement("a");a.href=WP.url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast("저장했어요. 사진첩이나 다운로드 폴더를 확인해 주세요")}catch(e){toast("미리 보기 사진을 길게 눌러 저장해 주세요")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wp]");if(!b)return;const k=b.dataset.wp;
+  if(k==="open"){wpRefresh();return}
+  if(k==="close"||(k==="bg"&&e.target===b)){wpClose();return}
+  if(k==="lock"){WP.lock=!WP.lock;wpRefresh();return}
+  if(k==="slogan"){WP.slogan=!WP.slogan;wpRefresh();return}
+  if(k==="save"){wpSave();return}
+});
 
 </script>
 <script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="window.__vbFlush&&window.__vbFlush()"></script>
