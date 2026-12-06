@@ -209,9 +209,26 @@ function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}}
 let focusCard=null;
 let S=blank(),tab="vision",week=monday(today()),db=null,assets=null,ready=false,failed=false,dirty=false,saving=false,again=false,pendingRender=false,slow=false;
 
+/* ---------- 사용 신호: 횟수만 세요. 적은 내용·사진은 보내지 않아요 ---------- */
+const TKEY="luafit-vision-track";
+let TR={};try{TR=JSON.parse(localStorage.getItem(TKEY)||"{}")||{}}catch(e){TR={}}
+let tq=[];
+function tsend(name){const g=window.goatcounter;if(g&&g.count){try{g.count({path:"비전보드 · "+name,title:"비전보드 · "+name,event:true})}catch(e){}}else tq.push(name)}
+window.__vbFlush=()=>{const q=tq;tq=[];const g=window.goatcounter;if(g&&g.count)q.forEach(tsend)};
+function track(k,name){if(MODE!=="share"||TR[k])return;TR[k]=1;if(k==="dream"&&!TR.first)TR.first=today();try{localStorage.setItem(TKEY,JSON.stringify(TR))}catch(e){return}tsend(name)}
+function trackState(){if(MODE!=="share")return;try{
+  if(S.dreams.some(d=>String(d.text||"").trim()))track("dream","첫 꿈 적음");
+  if(S.dreams.some(d=>d.photo||d.real))track("photo","사진 넣음");
+  if(S.actions.concat(S.be).some(a=>a.stars&&Object.keys(a.stars).length))track("star","별점 매김");
+}catch(e){}}
+function trackOpen(){if(MODE!=="share")return;try{
+  if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)track("home","홈 화면 앱으로 엶");
+  if(TR.first){const n=Math.round((pd(today())-pd(TR.first))/864e5);if(n>=7)track("d7","7일 뒤에도 씀");if(n>=30)track("d30","30일 뒤에도 씀")}
+}catch(e){}}
+
 /* ---------- storage ---------- */
 let timer=null,warned=false;
-function save(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,500)}
+function save(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,500);trackState()}
 async function flush(){
   if(MODE==="share"){const js=JSON.stringify(S);try{localStorage.setItem(LSKEY,js);dirty=false;if(js.length>4000000&&!warned){warned=true;toast("저장 공간이 거의 찼어요. 안 쓰는 사진을 정리해 주세요")}}catch(e){toast("저장 공간이 꽉 찼어요. 사진을 몇 장 지워 주세요")}return}
   if(!db){return}
@@ -224,7 +241,7 @@ async function boot(){
   renderAll();
   if(MODE==="share"){
     try{S=norm(JSON.parse(localStorage.getItem(LSKEY)||"null"))}catch(e){S=blank()}
-    ready=true;renderAll();return;
+    ready=true;renderAll();trackOpen();trackState();return;
   }
   const t=setTimeout(()=>{slow=true;if(!ready)renderAll()},10000);
   try{db=await claude.use("db")}catch(e){db=null}
@@ -517,6 +534,6 @@ document.addEventListener("click",e=>{
 setTimeout(()=>{let seen=false;try{seen=localStorage.getItem(GKEY)==="1"}catch(e){}if(!seen)guide(true)},400);
 
 </script>
-<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="window.__vbFlush&&window.__vbFlush()"></script>
 </body>
 </html>
