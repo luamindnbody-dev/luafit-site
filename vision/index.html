@@ -538,7 +538,7 @@ var WP={lock:true,slogan:true,blob:null,url:"",busy:false};
 function wpList(){return S.dreams.filter(d=>!d.done&&String(d.text||"").trim()&&d.photo&&src(d.photo))}
 function wpBtn(){return wpList().length?`<div style="margin:-2px 0 10px"><button class="btn y sm" data-wp="open">📱 배경화면으로 저장</button></div>`:""}
 function wpLoad(u){return new Promise(res=>{const im=new Image();let ob="";
-  const done=ok=>{res(ok?{im,ob}:null)};
+  let fin=false;const done=ok=>{if(fin)return;fin=true;res(ok?{im,ob}:null)};setTimeout(()=>done(false),8000);
   im.onload=()=>done(true);im.onerror=()=>{if(ob){URL.revokeObjectURL(ob);ob=""}done(false)};
   if(/^data:|^blob:/.test(u)){im.src=u;return}
   fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ob=URL.createObjectURL(b);im.src=ob}).catch(()=>{im.crossOrigin="anonymous";im.src=u})})}
@@ -576,7 +576,7 @@ async function wpMake(){
       x.drawImage(im,tx-(dw-L.w)*(p.x==null?50:p.x)/100,ty-(dh-L.h)*(p.y==null?50:p.y)/100,dw,dh)}
     x.restore()});
   imgs.forEach(g=>{if(g&&g.ob)URL.revokeObjectURL(g.ob)});
-  if(slogan){const fs=Math.round(W*.043);try{await document.fonts.load(`700 ${fs}px "Gowun Batang"`)}catch(e){}
+  if(slogan){const fs=Math.round(W*.043);try{await Promise.race([document.fonts.load(`700 ${fs}px "Gowun Batang"`),new Promise(r=>setTimeout(r,700))])}catch(e){}
     x.font=`700 ${fs}px ${cv("--f-title")||"serif"}`;x.fillStyle=cv("--olive")||"#6F7F5E";x.textAlign="center";x.textBaseline="middle";
     const lines=wpWrap(x,slogan,aw,2),lh=fs*1.4,cy=y0+gh+Math.round((sloH+ (ah-gh)/2)/2)+Math.round(fs*.2);
     lines.forEach((t,i)=>x.fillText(t,W/2,cy+(i-(lines.length-1)/2)*lh))}
