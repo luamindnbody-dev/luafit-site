@@ -214,7 +214,7 @@ list.innerHTML=T.map(t=>`<section class="type" id="${t.id}"><div class="thead"><
 <label class="dl">힘든 날엔<input type="text" maxlength="30" data-dt="${t.id}" data-di="2" placeholder="예: 5분 걷기">만이라도 한다</label>
 <button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div></div></div>
 ${t.d.map((d,k)=>day(t,d,k)).join('')}
-<div class="cta"><b>7일 해냈어요. 혼자 이어가기 어렵다면, 1월 4일부터 루틴성형에서 4주 같이 해요.</b><p>매일 체크받으며 같이 하는 한 달 루틴이에요.</p><a href="https://luafit.kr" target="_blank" rel="noopener">루틴성형 보러 가기</a></div></section>`).join('');
+<div class="cta"><b>7일 해냈어요. 혼자 이어가기 어렵다면, 1월 4일부터 루틴성형에서 4주 같이 해요.</b><p>매일 체크받으며 같이 하는 한 달 루틴이에요.</p><a href="/routine-m3x7/" target="_blank" rel="noopener">루틴성형 보러 가기</a></div></section>`).join('');
 const paint=()=>{T.forEach(t=>{const s=st(t.id);let n=0;
  document.querySelectorAll(`.day[data-t="${t.id}"]`).forEach(r=>{const on=!!s.done[+r.dataset.k];if(on)n++;r.classList.toggle('done',on);r.querySelector('.ck').setAttribute('aria-pressed',on)});
  document.getElementById('p-'+t.id).style.width=(n/7*100)+'%';document.getElementById('pt-'+t.id).textContent=n?`7일 중 ${n}일 했어요`:'시작 전 체크부터 해요';
