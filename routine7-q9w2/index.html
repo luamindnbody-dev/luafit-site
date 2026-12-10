@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>내 유형 7일 루틴 · 루아핏</title>
+<meta property="og:title" content="내 유형 7일 루틴 · 루아핏">
+<meta property="og:description" content="루아핏 카톡 채널 친구에게 드리는 7일 루틴 선물">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 따뜻하고 차분한 코치의 워크북
+   IDEA: 냉장고에 붙여두고 하루씩 넘기는 7일 워크북
+   PICTURE: 하루씩 펼치는 체크 카드와 시작 전·후 점수 비교
+   COLOUR and TYPE: 아이보리 바탕, 세이지 + 버터 노랑, Gowun Batang 제목 + Noto Sans KR 본문
+   LAYOUT: 한 열, 위에 유형 버튼, 유형마다 시작 전 1장 + 7일 펼침 카드, 모서리 직각 */
+:root{color-scheme:light dark;--bg:light-dark(#F3F1E9,#1D2119);--card:light-dark(#FFFFFF,#272C22);--ink:light-dark(#36412B,#ECEADF);--muted:light-dark(#6E7463,#A7AC98);--line:light-dark(#DEDACB,#3A4033);--sage:light-dark(#8C9C79,#A9B896);--sagebg:light-dark(#E4EADB,#2F3628);--butter:#F4E890;--on-butter:#36412B;--warm:light-dark(#F7EDE3,#3A3026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",Pretendard,-apple-system,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 64px}
+.kick{font-size:13px;color:var(--muted)}
+h1{font-family:"Gowun Batang",serif;font-size:clamp(28px,7vw,38px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+.lead{color:var(--muted);font-size:15px;margin:0 0 14px}
+.draft{font-size:13px;color:var(--muted);border:1px dashed var(--line);padding:8px 12px;margin-bottom:14px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.types a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid var(--sage);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;text-align:center}
+.types a.on{background:var(--butter);border-color:var(--butter);color:var(--on-butter)}
+.type{margin-top:36px;scroll-margin-top:70px}
+.thead{background:var(--sage);color:#fff;padding:20px 18px 16px}
+.thead h2{font-family:"Gowun Batang",serif;font-size:28px;margin:0;line-height:1.25}
+.thead p{margin:2px 0 12px;font-size:15px;opacity:.95}
+.prog{height:8px;background:rgba(255,255,255,.3);overflow:hidden}.prog i{display:block;height:100%;background:var(--butter);transition:width .25s}
+.pt{font-size:13px;margin-top:6px}
+.intro{background:var(--card);padding:18px;border-bottom:1px solid var(--line)}
+.lbl{font-size:13px;font-weight:700;color:var(--sage);margin:14px 0 4px}
+.lbl:first-child{margin-top:0}
+.intro p{margin:0;font-size:15.5px}
+.intro ul{margin:0;padding-left:18px;font-size:15px}
+.sc{background:var(--sagebg);padding:14px;margin-top:14px}
+.sc h3{font-size:15px;margin:0 0 2px}.sc .m{font-size:13px;color:var(--muted);margin-bottom:8px}
+.q{margin-top:10px;font-size:14.5px}
+.opt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:5px}
+.opt button{min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.opt button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+details.day{background:var(--card);border-bottom:1px solid var(--line)}
+details.day summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:14px;cursor:pointer}
+details.day summary::-webkit-details-marker{display:none}
+.dn{font-family:"Gowun Batang",serif;font-size:28px;font-weight:700;line-height:1;color:var(--sage);text-align:center}
+.dn small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:3px}
+.st{font-size:16.5px;font-weight:700;line-height:1.4}
+.st span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.ck{width:44px;height:44px;border:2px solid var(--sage);background:transparent;cursor:pointer;color:transparent;font-size:20px;font-weight:700}
+.day.done .ck{background:var(--sage);color:#fff}
+.day.done .st{text-decoration:line-through;text-decoration-color:var(--sage)}
+.body{padding:2px 18px 18px 18px}
+.tap{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--sage);margin-top:5px;border:1px solid var(--sage);padding:1px 8px}.tap .t2{display:none}details[open] .tap .t1{display:none}details[open] .tap .t2{display:inline}
+.keepl{display:flex;flex-direction:column;gap:6px}.kp{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:8px 10px;cursor:pointer}.kp::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--sage)}.kp.on{border-color:var(--sage)}.kp.on::before{background:var(--sage)}.kp:focus-visible{outline:3px solid var(--butter);outline-offset:2px}.st .kc{color:var(--sage);font-weight:700}.once{display:inline-block;font-size:12px;font-weight:700;background:var(--sagebg);color:var(--ink);padding:1px 7px;margin-left:6px;vertical-align:2px}
+.goal{background:var(--butter);color:var(--on-butter);padding:10px 12px;font-weight:700;font-size:15.5px}
+.body p{margin:0;font-size:15.5px}
+.how{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:4px 0;font-size:15.5px}
+.how li::before{content:counter(s);width:24px;height:24px;background:var(--sagebg);color:var(--ink);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.mis{background:var(--warm);padding:9px 12px;font-size:14.5px}
+.say{font-family:"Gowun Batang",serif;font-size:17px;border-left:3px solid var(--sage);padding:2px 0 2px 12px;border-radius:0}
+.vid{display:inline-block;font-size:14px;font-weight:700;color:var(--ink);border:1.5px solid var(--sage);padding:7px 12px;margin-top:10px;text-decoration:none}
+.rec input{width:100%;min-height:44px;font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px}
+.cmp{margin-top:10px;font-size:14.5px;background:var(--card);padding:10px 12px}
+.cmp b{color:var(--sage)}
+.cta{background:var(--butter);color:var(--on-butter);padding:18px}
+.cta b{font-family:"Gowun Batang",serif;font-size:19px;display:block;line-height:1.45}
+.cta p{margin:6px 0 0;font-size:14.5px}
+.cta a{display:block;text-align:center;margin-top:12px;background:var(--on-butter);color:var(--butter);text-decoration:none;font-weight:700;padding:13px}
+.ck:focus-visible,.types a:focus-visible,summary:focus-visible,.opt button:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.foot{font-size:13px;color:var(--muted);margin-top:36px;line-height:1.7}
+.decl{background:var(--warm);padding:14px;margin-top:14px}
+.decl h3{font-family:"Gowun Batang",serif;font-size:19px;margin:0 0 2px}
+.decl .dm{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.dl{display:block;font-size:15px;margin-top:10px}
+.dl input{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;margin:4px 0 2px}
+.dsave{width:100%;min-height:48px;margin-top:14px;border:0;background:var(--butter);color:var(--on-butter);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.dout img{display:block;width:100%;margin-top:12px;border:1px solid var(--line)}
+.dout .dm{margin-top:8px}
+.dsave:focus-visible,.dl input:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+
+.types{display:none}
+.gate{background:var(--card);border:1.5px solid var(--line);padding:22px 18px;margin-top:18px}
+.gate h2{font-family:"Gowun Batang",serif;font-size:23px;line-height:1.4;margin:0 0 8px}
+.gate p{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.gate .sm{font-size:13px;color:var(--muted);margin:10px 0 0}
+.gate .kbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:14px;border:0;background:#FEE500;color:rgba(0,0,0,.85);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.gate .kbtn svg{width:20px;height:20px}
+.gate .sbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border:1.5px solid var(--sage);background:var(--card);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.gate .bbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;background:var(--butter);color:var(--on-butter);font:700 16px "Noto Sans KR",sans-serif;text-decoration:none}
+.gate ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.again{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">루아핏 바디 체크 · 카톡 친구 전용</div>
+  <h1>내 유형 7일 루틴</h1>
+  <p class="lead" id="lead">카톡 채널 친구에게 드리는 2026년 마지막 선물이에요.</p>
+  <nav class="types" id="nav"></nav>
+  <div id="gate" aria-live="polite"><div class="gate"><p>확인하고 있어요…</p></div></div>
+  <div id="list"></div>
+  <a class="again" id="again" href="/bodycheck-k7p3/" hidden>내 유형이 아닌 것 같다면? 바디 체크 다시 하기</a>
+  <p class="foot">이 루틴은 생활 습관을 바꾸는 도구이고 의학적 처방이 아니에요. 하다가 아프거나 어지러우면 바로 멈추세요. 질환이 있거나 약을 드시는 분은 식단·운동을 바꾸기 전에 전문의와 상의하세요.<br>만든이 루아쌤 정지혜 · @luafit_healthylife</p>
+</div>
+<script>
+(function(){
+const W='https://luafit-kakao.jjjcccx.workers.dev';
+const SELF='/routine7-q9w2/', BODYCHECK='/bodycheck-k7p3/', CH='https://pf.kakao.com/_tTWxeX/friend';
+const TYPES=['eat','move','rest','keep','good'];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const gate=document.getElementById('gate');
+const ev=p=>{const g=window.goatcounter;if(g&&g.count){try{g.count({path:p,title:p,event:true})}catch(e){}}};
+
+let type=new URLSearchParams(location.search).get('type');
+if(TYPES.includes(type))ls.set('luafit_type',type);else type=ls.get('luafit_type');
+if(!TYPES.includes(type))type=null;
+
+const KBTN='<button type="button" class="kbtn" id="klogin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58l-.95 3.48c-.08.3.26.54.52.37l4.15-2.75c.53.07 1.07.1 1.62.1 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 로그인하고 열기</button>';
+function login(){ev('7일 루틴 · 카카오 로그인 누름');location.href=W+'/login?ret='+encodeURIComponent(SELF+'?type='+type)}
+function show(html){gate.innerHTML='<div class="gate">'+html+'</div>';const k=document.getElementById('klogin');if(k)k.onclick=login}
+
+function needType(){
+  show('<h2>먼저 내 유형을 찾아 주세요</h2><p>7일 루틴은 바디 체크로 나온 내 유형에 맞춰 드려요. 3분이면 끝나요.</p><a class="bbtn" href="'+BODYCHECK+'">바디 체크 하러 가기</a><p class="sm">이미 했는데 이 화면이 보인다면, 바디 체크를 한 폰·브라우저와 다른 곳에서 열었을 수 있어요. 한 번 더 하면 바로 이어져요.</p>');
+}
+function needLogin(){
+  show('<h2>카톡 채널 친구에게 드리는 선물이에요</h2><p>카카오로 로그인하면 루아핏 채널 친구인지 확인하고 바로 열려요.</p><ol><li>아래 노란 버튼 누르기</li><li>로그인 화면에서 <b>루아핏 채널 추가</b>에 체크</li><li>동의하고 계속하기</li></ol>'+KBTN+'<p class="sm">이름·전화번호·이메일은 받지 않아요. 채널 친구인지만 확인하고, 한 번 확인되면 이 폰에서는 30일 동안 다시 로그인하지 않아도 돼요.</p>');
+}
+function notFriend(){
+  show('<h2>아직 루아핏 채널 친구가 아니에요</h2><p>로그인할 때 채널 추가 체크를 빼셨나 봐요. 채널을 추가하고 다시 확인하면 바로 열려요.</p><a class="sbtn" href="'+CH+'" target="_blank" rel="noopener">1. 루아핏 채널 추가하기</a>'+KBTN.replace('카카오로 로그인하고 열기','2. 추가했어요, 다시 확인하기')+'<p class="sm">채널 추가는 언제든 차단·해제할 수 있어요.</p>');
+}
+function failed(){
+  show('<h2>잠시 연결이 안 돼요</h2><p>인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 카톡 채널로 알려 주세요.</p><button type="button" class="sbtn" onclick="location.reload()">다시 시도</button>');
+}
+
+async function start(){
+  if(!type)return needType();
+  document.getElementById('again').hidden=false;
+  if(location.hash==='#notfriend'){history.replaceState(null,'',location.pathname+location.search);ev('7일 루틴 · 채널 친구 아님');return notFriend()}
+  const tok=ls.get('luafit_kakao');
+  if(!tok)return needLogin();
+  let r;
+  try{r=await fetch(W+'/routine?type='+type,{headers:{Authorization:'Bearer '+tok}})}catch(e){return failed()}
+  if(r.status===401){ls.del('luafit_kakao');return needLogin()}
+  if(!r.ok)return failed();
+  let data;try{data=await r.json()}catch(e){return failed()}
+  gate.innerHTML='';
+  document.getElementById('lead').textContent='시작 전 체크부터 해요. 하루에 하나씩 펼쳐서 읽고, 다 했으면 오른쪽 칸을 눌러요. 적은 기록과 체크는 이 폰에 남아요.';
+  ev('7일 루틴 · 열림 · '+data.t.name);
+  render(data);
+}
+
+function render(data){
+const T=[data.t];
+const KP={[data.t.id]:data.kp};
+const ONCE={[data.t.id]:data.once};
+
+const Y=id=>'https://www.youtube.com/watch?v='+id;
+const SCALE=[1,2,3,4,5];
+const KEY='luafit7v2';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const st=t=>{const s=S[t]||(S[t]={done:[],rec:{},pre:[],post:[]});s.kp=s.kp||{};s.decl=s.decl||['','','',''];return s};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const chkBox=(t,kind,title,note)=>`<div class="sc"><h3>${title}</h3><div class="m">${note}</div>${t.chk.map((q,k)=>`<div class="q">${q}<div class="opt" data-t="${t.id}" data-kind="${kind}" data-k="${k}">${SCALE.map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('')}</div><div class="ends"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>`).join('')}${kind==='post'?`<div class="cmp" id="cmp-${t.id}"></div>`:''}</div>`;
+const day=(t,d,k)=>`<details class="day" data-t="${t.id}" data-k="${k}"><summary><div class="dn">${k+1}<small>${k+1}일차</small></div><div class="st">${d[0]}<span>${d[1]}${ONCE[t.id].includes(k)?'<b class="once">오늘만</b>':''}</span>${(KP[t.id][k]||[]).length?`<span class="kc">+ 계속하기 ${KP[t.id][k].length}개</span>`:''}<i class="tap"><b class="t1">눌러서 보기 ▾</b><b class="t2">접기 ▴</b></i></div><button class="ck" type="button" aria-label="${k+1}일차 했어요">✓</button></summary><div class="body">
+<div class="lbl">${k===6?'오늘의 목표':ONCE[t.id].includes(k)?'오늘만 해보는 것':'오늘 새로 하는 것'}</div><div class="goal">${d[1]}</div>${(KP[t.id][k]||[]).length?`<div class="lbl">계속하기 · 어제까지 한 것도 오늘 같이</div><div class="keepl">${KP[t.id][k].map((x,j)=>`<button type="button" class="kp" data-t="${t.id}" data-k="${k}" data-j="${j}">${x}</button>`).join('')}</div>`:''}
+<div class="lbl">왜 하나요</div><p>${d[2]}</p>
+<div class="lbl">하는 방법</div><ol class="how">${d[3].map(x=>`<li>${x}</li>`).join('')}</ol>
+${d[9]?`<a class="vid" href="${Y(d[9][1])}" target="_blank" rel="noopener">▶ ${d[9][0]}</a>`:''}
+${d[4]?`<div class="lbl">못 하는 상황이라면</div><p>${d[4]}</p>`:''}
+<div class="lbl">오늘의 성공 기준</div><p>${d[5]}</p>
+<div class="lbl">흔한 실수</div><div class="mis">${d[6]}</div>
+<div class="lbl">루아쌤 한마디</div><p class="say">${d[7]}</p>
+<div class="lbl">기록</div><label class="rec"><span class="sr" style="position:absolute;left:-9999px">${d[8]}</span><input type="text" data-t="${t.id}" data-k="${k}" placeholder="${d[8]}"></label>
+${k===6?chkBox(t,'post','7일 뒤 체크','시작 전과 같은 질문이에요. 지금의 나를 떠올리며 골라요.'):''}
+</div></details>`;
+const wrapT=(c,txt,x,y,w,lh)=>{let line='',yy=y;for(const ch of [...txt]){const tt=line+ch;if(c.measureText(tt).width>w&&line){c.fillText(line,x,yy);line=ch;yy+=lh}else line=tt}if(line)c.fillText(line,x,yy);return yy+lh};
+const makeCard=async t=>{const s=st(t.id),v=s.decl.map(x=>(x||'').trim()),out=document.getElementById('dout-'+t.id);
+ if(!v[0]){out.innerHTML='<p class="dm">첫 줄(7일 동안 할 것)을 먼저 적어 주세요.</p>';return}
+ try{await Promise.all([document.fonts.load('700 70px "Gowun Batang"'),document.fonts.load('400 50px "Gowun Batang"'),document.fonts.load('700 34px "Noto Sans KR"'),document.fonts.load('500 30px "Noto Sans KR"')])}catch(e){}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ c.fillStyle='#F3F1E9';c.fillRect(0,0,W,H);
+ c.fillStyle='#8C9C79';c.fillRect(0,0,W,330);
+ c.fillStyle='#F4E890';c.fillRect(80,96,120,10);
+ c.fillStyle='#FFFFFF';c.font='700 80px "Gowun Batang", serif';c.textBaseline='alphabetic';c.fillText('나의 7일 선언',80,200);
+ c.fillStyle='#F4E890';c.font='700 36px "Noto Sans KR", sans-serif';c.fillText('12.25 – 12.31  ·  '+t.name,80,268);
+ const rows=[['7일 동안 할 것',v[0]+(v[0]?' 하기':'')],['이걸 하는 이유',v[1]||'______'],['힘든 날엔 이것만이라도',v[2]||'______']];
+ const nm=((s.decl[3])||'').trim();let y=430;
+ if(nm){c.fillStyle='#36412B';c.font='700 56px "Gowun Batang", serif';c.fillText('나, '+nm+'은(는)',80,420);y=520}
+ rows.forEach(r=>{c.fillStyle='#F4E890';c.fillRect(80,y-30,12,38);c.fillStyle='#6F7F5E';c.font='700 34px "Noto Sans KR", sans-serif';c.fillText(r[0],108,y);
+  c.fillStyle='#36412B';c.font='400 50px "Gowun Batang", serif';y=wrapT(c,r[1],80,y+80,920,64);
+  c.fillStyle='#DEDACB';c.fillRect(80,y-30,920,3);y+=70});
+ c.fillStyle='#6E7463';c.font='500 30px "Noto Sans KR", sans-serif';c.fillText('2026년 마지막, 루아샘과 함께하는 7일 루틴',80,H-110);
+ c.fillStyle='#8C9C79';c.font='700 30px "Noto Sans KR", sans-serif';c.fillText('@luafit_healthylife',80,H-62);
+ const url=cv.toDataURL('image/png');
+ out.innerHTML=`<img src="${url}" alt="나의 7일 선언 카드"><p class="dm">저장이 안 되면 위 이미지를 길게 눌러 저장하거나, 이 페이지를 사파리·크롬으로 열어 주세요.</p>`;
+ cv.toBlob(async b=>{if(!b)return;const f=new File([b],'luafit-7day-declaration.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='luafit-7day-declaration.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+ },'image/png')};
+const nav=document.getElementById('nav'),list=document.getElementById('list');
+nav.innerHTML=T.map(t=>`<a href="#${t.id}" data-t="${t.id}">${t.name}</a>`).join('');
+list.innerHTML=T.map(t=>`<section class="type" id="${t.id}"><div class="thead"><h2>${t.name}</h2><p>${t.sub}</p><div class="prog"><i id="p-${t.id}"></i></div><div class="pt" id="pt-${t.id}"></div></div>
+<div class="intro"><div class="lbl">왜 자꾸 무너질까</div><p>${t.why}</p><div class="lbl">7일 뒤 기대할 수 있는 것</div><p>${t.exp}</p><div class="lbl">준비물</div><ul>${t.prep.map(x=>`<li>${x}</li>`).join('')}</ul>${chkBox(t,'pre','시작 전 체크','지금의 나를 떠올리며 1~5 중에 골라요. 7일차에 다시 해서 비교해요.')}
+<div class="decl"><h3>나만의 7일 선언</h3><p class="dm">세 줄을 적고 선언 카드를 이미지로 저장해요. 1일차에 오픈채팅방에 올리고 다 같이 시작해요.</p>
+<label class="dl">나<input type="text" maxlength="12" data-dt="${t.id}" data-di="3" placeholder="이름이나 닉네임">은(는)</label>
+<label class="dl">7일 동안<input type="text" maxlength="30" data-dt="${t.id}" data-di="0" placeholder="예: 밥 먹고 10분 걷기">을(를) 하겠다</label>
+<label class="dl">이걸 하는 이유는<input type="text" maxlength="30" data-dt="${t.id}" data-di="1" placeholder="예: 올해는 내 몸을 챙기고 싶어서"></label>
+<label class="dl">힘든 날엔<input type="text" maxlength="30" data-dt="${t.id}" data-di="2" placeholder="예: 5분 걷기">만이라도 한다</label>
+<button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div></div></div>
+${t.d.map((d,k)=>day(t,d,k)).join('')}
+<div class="cta"><b>7일 해냈어요. 혼자 이어가기 어렵다면, 1월 4일부터 루틴성형에서 4주 같이 해요.</b><p>매일 체크받으며 같이 하는 한 달 루틴이에요.</p><a href="https://luafit.kr" target="_blank" rel="noopener">루틴성형 보러 가기</a></div></section>`).join('');
+const paint=()=>{T.forEach(t=>{const s=st(t.id);let n=0;
+ document.querySelectorAll(`.day[data-t="${t.id}"]`).forEach(r=>{const on=!!s.done[+r.dataset.k];if(on)n++;r.classList.toggle('done',on);r.querySelector('.ck').setAttribute('aria-pressed',on)});
+ document.getElementById('p-'+t.id).style.width=(n/7*100)+'%';document.getElementById('pt-'+t.id).textContent=n?`7일 중 ${n}일 했어요`:'시작 전 체크부터 해요';
+ document.querySelectorAll(`.kp[data-t="${t.id}"]`).forEach(p=>p.classList.toggle('on',!!s.kp[p.dataset.k+'-'+p.dataset.j]));
+ document.querySelectorAll(`.opt[data-t="${t.id}"]`).forEach(o=>{const v=s[o.dataset.kind][+o.dataset.k];o.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))});
+ const c=document.getElementById('cmp-'+t.id),pre=s.pre.filter(Boolean),post=s.post.filter(Boolean);
+ if(c){if(pre.length===3&&post.length===3){const a=pre.reduce((x,y)=>x+y,0),b=post.reduce((x,y)=>x+y,0),d=a-b;c.innerHTML=`시작 전 <b>${a}점</b> → 7일 뒤 <b>${b}점</b> (15점 만점, 낮을수록 좋아요)<br>${d>0?`${d}점 줄었어요. 몸이 답하고 있어요.`:d===0?'점수는 같아도 7일을 해본 경험은 남아요.':'점수가 올랐다면 요즘 더 힘든 시기일 수 있어요. 쉬운 것 하나만 이어가요.'}`}else{c.textContent='시작 전 체크와 7일 뒤 체크를 모두 하면 여기서 비교해요.'}}
+ document.querySelectorAll(`.rec input[data-t="${t.id}"]`).forEach(i=>{if(document.activeElement!==i)i.value=s.rec[i.dataset.k]||''});
+ document.querySelectorAll(`.dl input[data-dt="${t.id}"]`).forEach(i=>{if(document.activeElement!==i)i.value=s.decl[+i.dataset.di]||''});
+})};
+list.addEventListener('click',e=>{
+ const ds=e.target.closest('.dsave');if(ds){const t=T.find(x=>x.id===ds.dataset.t);if(t)makeCard(t);return}
+ const b=e.target.closest('.ck');if(b){e.preventDefault();const r=b.closest('.day'),s=st(r.dataset.t),k=+r.dataset.k;s.done[k]=!s.done[k];save();paint();return}
+ const p=e.target.closest('.kp');if(p){const s=st(p.dataset.t),id=p.dataset.k+'-'+p.dataset.j;s.kp[id]=!s.kp[id];save();paint();return}
+ const o=e.target.closest('.opt button');if(o){const w=o.parentElement,s=st(w.dataset.t);s[w.dataset.kind][+w.dataset.k]=+o.dataset.v;save();paint()}
+});
+list.addEventListener('input',e=>{const di=e.target.closest('.dl input');if(di){st(di.dataset.dt).decl[+di.dataset.di]=di.value;save();return}const i=e.target.closest('.rec input');if(!i)return;st(i.dataset.t).rec[i.dataset.k]=i.value;save()});
+const mark=()=>{const h=location.hash.slice(1);nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===h))};
+window.addEventListener('hashchange',mark);mark();paint();
+
+}
+start();
+})();
+</script>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

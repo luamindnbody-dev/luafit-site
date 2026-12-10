@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027년엔 진짜 바꿔요 · 루아핏 바디 체크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#6F7F5E;--sage:#8C9C79;--sagebg:#E4EADB;--deep:#36412B;--olive2:#4C5841;--butter:#F4E890;--ivory:#F3F1E9;--ink:#36412B;--muted:#7A7F70;--line:#DEDACB;--paper:#FBFCF8;--clay:#B5655A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF2E7;color:var(--ink);font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Gowun Batang",serif}
+.hide{display:none!important}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh}
+button{font-family:inherit}
+
+/* ---------- 시작 ---------- */
+#start{background:var(--sagebg);color:var(--deep);min-height:100vh;padding:26px 24px 30px;display:flex;flex-direction:column}
+.brand{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;opacity:.8}
+.mark{margin:34px 0 26px}
+.kicker{font-size:13px;color:#5E6B4F;letter-spacing:.06em;margin-bottom:8px}
+#start h1{font-family:"Gowun Batang",serif;font-size:30px;line-height:1.32;font-weight:700;color:var(--deep)}
+#start .lead{font-size:15px;line-height:1.7;margin:16px 0 12px;color:#4E5A40}
+.gets{list-style:none;margin:0 0 20px;padding:0}
+.gets li{font-size:14px;color:#4E5A40;padding:5px 0 5px 16px;position:relative;line-height:1.5}
+.gets li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:#8C9C79}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.meta span{font-size:12px;border:1px solid var(--sage);color:#4E5A40;background:rgba(255,255,255,.4);border-radius:20px;padding:4px 11px}
+.go{display:block;width:100%;border:none;border-radius:16px;padding:17px;font-size:16.5px;font-weight:700;background:var(--butter);color:#36412B;cursor:pointer;margin-top:6px}
+.toprow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:26px 0 18px}
+.toprow .me{width:112px;height:150px;object-fit:cover;border-radius:56px 56px 14px 14px;flex:none;border:3px solid #FBFCF8}
+.check{background:#FBFCF8;border-radius:16px;padding:16px 14px 8px;margin-bottom:18px}
+.ck-h{font-size:13.5px;color:#4E5A40;margin-bottom:8px;font-weight:700}
+.ck{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;border-top:1px solid #ECEFE4;padding:12px 2px;font-size:15px;color:#36412B;cursor:pointer;text-align:left}
+.ck:first-of-type{border-top:none}
+.ck i{flex:none;width:20px;height:20px;border:2px solid #8C9C79;border-radius:5px;display:grid;place-items:center}
+.ck.on i{background:#6F7F5E;border-color:#6F7F5E}
+.ck.on i::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.gometa{text-align:center;font-size:12.5px;color:#6E7A60;margin-top:8px}
+.sign{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:12.5px;opacity:.8}
+.sign i{width:28px;height:28px;border-radius:50%;background:var(--sage);color:#FBFAF2;display:grid;place-items:center;font-style:normal;font-weight:700;font-family:"Gowun Batang",serif}
+
+/* ---------- 질문 ---------- */
+#quiz{padding:22px 22px 36px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.qtop button{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer}
+.steps{display:flex;gap:4px;margin:12px 0 26px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--olive)}
+.part{font-size:11.5px;letter-spacing:.14em;color:var(--olive);font-weight:700;margin-bottom:10px}
+.q{font-family:"Gowun Batang",serif;font-size:22px;font-weight:700;line-height:1.45;margin-bottom:8px;word-break:keep-all}
+.qsub{font-size:13px;color:var(--muted);margin-bottom:24px}
+/* 가로 4단계 */
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--ink);word-break:keep-all;text-align:center;line-height:1.3;transition:.15s}
+.lv .bars{display:flex;gap:3px;align-items:flex-end;height:22px}
+.lv .bars b{width:5px;border-radius:2px;background:var(--line)}
+.lv.on{border-color:var(--olive);background:var(--olive);color:#FBFAF2}
+.lv.on .bars b.f{background:#FBFAF2}
+.lv .bars b.f{background:var(--olive)}
+.scale-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+/* 세로 4단계 */
+.rows .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:15px 14px;margin-bottom:9px;font-size:15px;color:var(--ink);cursor:pointer}
+.rows .row .dots{display:flex;gap:3px;flex:none}
+.rows .row .dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.rows .row .dots b.f{background:var(--olive)}
+.rows .row.on{border-color:var(--olive);background:#EEF0E4}
+/* 복수선택 */
+.grp{font-size:12px;font-weight:700;color:var(--olive);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:22px;padding:8px 13px;font-size:14px;color:var(--ink);cursor:pointer}
+.chip.on{border-color:var(--olive);background:var(--olive);color:#FBFAF2}
+.next{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;background:var(--olive);color:#FBFAF2;margin-top:22px;cursor:pointer}
+.next:disabled{opacity:.3;cursor:default}
+.coachline{display:flex;gap:9px;align-items:center;margin-top:24px;font-size:13px;color:#5a604f}
+.coachline i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sage);color:#FBFAF2;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;font-family:"Gowun Batang",serif}
+
+/* ---------- 결과: 바디 리포트 ---------- */
+#result{padding:18px 16px 36px}
+.report{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 20px;position:relative;box-shadow:0 1px 0 #e7e3d4,0 10px 24px -18px rgba(42,49,35,.4)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.rhead .t{font-size:11px;letter-spacing:.2em;font-weight:700}
+.rhead .t b{display:block;font-family:"Gowun Batang",serif;font-size:21px;letter-spacing:0;margin-top:2px}
+.rhead .d{font-size:11px;color:var(--muted);text-align:right}
+.stamp{position:absolute;right:16px;top:74px;width:92px;height:92px;border:2.5px solid var(--clay);border-radius:50%;color:var(--clay);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);font-family:"Gowun Batang",serif;font-weight:700;font-size:15px;line-height:1.2;opacity:.85;background:rgba(252,251,246,.6)}
+.stamp small{display:block;font-size:9px;letter-spacing:.12em;font-family:Pretendard,"Noto Sans KR",sans-serif}
+.sec{padding:16px 0;border-bottom:1px dashed var(--line)}
+.sec:last-child{border-bottom:none}
+.lbl{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.dx{font-family:"Gowun Batang",serif;font-size:21px;font-weight:700;line-height:1.45;padding-right:90px;word-break:keep-all}
+.dx em{font-style:normal;background:linear-gradient(transparent 60%,var(--butter) 60%)}
+.quote{font-family:Gaegu,cursive;font-size:21px;color:var(--olive);margin-top:8px}
+.txt{font-size:14.5px;color:#3d4336;word-break:keep-all}
+.txt b{color:var(--olive)}
+.meter{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.meter .n{width:92px;font-weight:700}
+.meter .tr{flex:1;height:8px;background:#ECE9DC;border-radius:8px;overflow:hidden}
+.meter .tr i{display:block;height:100%;background:var(--olive);border-radius:8px}
+.meter.top .tr i{background:var(--clay)}
+.meter .p{width:36px;text-align:right;color:var(--muted)}
+.radar{display:block;margin:4px auto 0;width:100%;max-width:290px}
+.acts li{list-style:none;display:flex;gap:10px;padding:8px 0;font-size:14.5px}
+.acts b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font-size:12px}
+.warn{background:#F7EDE3;border-left:3px solid var(--clay);padding:11px 13px;font-size:13px;color:#6b4a2b;margin-bottom:10px;line-height:1.6}
+.vid{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;text-decoration:none;color:var(--ink);border-top:1px solid #EEEBDF}
+.vid:first-child{border-top:none}
+.vid .k{font-size:11.5px;color:var(--muted)}
+.vid .t{font-size:14.5px;font-weight:700}
+.vid .go2{flex:none;font-size:12px;font-weight:700;color:var(--olive);border:1px solid var(--olive);border-radius:16px;padding:4px 10px}
+.small{font-size:11.5px;color:var(--muted);margin-top:6px}
+.cta{background:var(--sagebg);color:var(--deep);border-radius:16px;padding:22px 20px;margin-top:16px}
+.cta h3{font-family:"Gowun Batang",serif;font-size:20px;line-height:1.45;color:var(--deep);margin-bottom:8px}
+.cta p{font-size:13.5px;opacity:.85}
+.cta a{display:block;text-align:center;text-decoration:none;background:var(--sage);color:#FBFAF2;font-weight:700;border-radius:13px;padding:15px;margin-top:16px}
+.cta .cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cta .cta2 a{margin-top:0;background:#fff;color:var(--deep);border:1px solid var(--sage);padding:13px;font-size:14.5px}
+.prod{background:#FBFCF8;border:1.5px solid transparent;border-radius:14px;padding:14px 14px 12px;margin-top:10px;position:relative}
+.prod.rec{border-color:#6F7F5E}
+.prod .badge{position:absolute;top:-10px;left:12px;background:#6F7F5E;color:#FBFAF2;font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px}
+.prod b{display:block;font-size:16px;color:#36412B}
+.prod p{font-size:13px;color:#4E5A40;opacity:1;margin:3px 0 10px;line-height:1.55}
+.cta .prod a{margin-top:0;padding:11px;font-size:14px;background:#E4EADB;color:#36412B}
+.cta .prod a+a{margin-top:6px}
+.cta .prod.rec a{background:var(--butter)}
+.ghost{display:block;width:100%;background:transparent;border:1px solid var(--line);border-radius:13px;padding:14px;font-size:15px;font-weight:700;color:var(--ink);margin-top:10px;cursor:pointer}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.7}
+.foot a{color:var(--olive)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--ivory);padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.gift{background:var(--butter);color:#36412B;border-radius:16px;padding:20px 18px;margin:14px 0}
+.report .gift{margin:16px -6px}
+.gift .gtag{display:inline-block;font-size:11.5px;font-weight:700;background:#36412B;color:var(--butter);border-radius:10px;padding:2px 10px;margin-bottom:8px}
+.gift b{display:block;font-family:"Gowun Batang",serif;font-size:21px;line-height:1.4}
+.gift p{font-size:14px;margin:6px 0 0;line-height:1.6}
+.gift a{display:block;text-align:center;text-decoration:none;background:#36412B;color:var(--butter);font-weight:700;border-radius:13px;padding:15px;margin-top:14px;font-size:15.5px}
+.gift small{display:block;text-align:center;font-size:12px;margin-top:8px;opacity:.85}
+.gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(440px,calc(100% - 24px));background:var(--butter);color:#36412B;font-weight:700;font-size:15px;text-align:center;padding:14px;text-decoration:none;border-radius:14px;border:1.5px solid #36412B;display:none;z-index:20}
+.gbar.show{display:block}
+.gopromo{text-align:center;font-size:13.5px;font-weight:700;color:#36412B;background:var(--butter);border-radius:10px;padding:7px 10px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 시작 -->
+<section id="start">
+  <div class="brand"><span>LUAFIT</span><span>BODY CHECK</span></div>
+  <div class="toprow">
+    <div class="tt">
+      <div class="kicker">루아핏 바디 체크 · 2027</div>
+      <h1>2027년엔<br>진짜 바꿔요</h1>
+    </div>
+    <img class="me" src="data:image/jpeg;base64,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" alt="루아코치 정지혜">
+  </div>
+  <div class="check">
+    <div class="ck-h">하나라도 해당되면 지금 체크해 보세요</div>
+    <button class="ck" onclick="this.classList.toggle('on')"><i></i>올해는 진짜 달라지고 싶다</button>
+    <button class="ck" onclick="this.classList.toggle('on')"><i></i>다이어트가 매번 힘들다</button>
+    <button class="ck" onclick="this.classList.toggle('on')"><i></i>요즘 몸이 예전 같지 않다</button>
+    <button class="ck" onclick="this.classList.toggle('on')"><i></i>무엇부터 해야 할지 모르겠다</button>
+  </div>
+  <button class="go" onclick="begin()">내 몸 체크 시작</button>
+  <p class="gometa">15문항 · 4분 · 바디 리포트</p>
+  <p class="gopromo">끝까지 하면 내 유형 7일 루틴을 드려요</p>
+  <div class="sign"><i>L</i><span>루아코치 정지혜</span></div>
+</section>
+
+<!-- 질문 -->
+<section id="quiz" class="hide">
+  <div class="qtop"><button onclick="back()">← 이전</button><span id="count"></span></div>
+  <div class="steps" id="steps"></div>
+  <div class="part" id="part"></div>
+  <div class="q" id="qtext"></div>
+  <div class="qsub" id="qsub"></div>
+  <div id="opts"></div>
+  <button class="next hide" id="nextBtn" onclick="nextMulti()" disabled>다음</button>
+  <div class="coachline"><i>L</i><span id="qsay"></span></div>
+</section>
+
+<!-- 결과 -->
+<section id="result" class="hide">
+  <div class="report">
+    <div class="rhead"><div class="t">LUAFIT<b>바디 리포트</b></div><div class="d" id="rDate"></div></div>
+    <div class="stamp" id="stamp"></div>
+    <div class="sec">
+      <div class="lbl">진단</div>
+      <div class="dx" id="rDx"></div>
+      <div class="quote" id="rQuote"></div>
+    </div>
+    <div class="sec">
+      <div class="lbl">왜 무너질까</div>
+      <p class="txt" id="rWhy"></p>
+    </div>
+    <div class="gift" id="gift1"></div>
+    <div class="sec">
+      <div class="lbl">나를 무너뜨리는 정도</div>
+      <div id="meters"></div>
+    </div>
+    <div class="sec">
+      <div class="lbl">지금 나는</div>
+      <p class="txt" id="rMe"></p>
+    </div>
+    <div class="sec">
+      <div class="lbl">내 몸의 6가지 힘 · 4점 만점</div>
+      <svg class="radar" id="radar" viewBox="0 0 300 270"></svg>
+      <p class="txt" id="rWeak"></p>
+    </div>
+    <div class="sec">
+      <div class="lbl" id="actLbl"></div>
+      <ul class="acts" id="acts"></ul>
+    </div>
+    <div class="sec">
+      <div class="lbl">부위별 처방 영상</div>
+      <div id="warn"></div>
+      <div id="vids"></div>
+      <p class="small">유튜브에 공개된 영상 중에서 골랐어요. 따라 하다 아프면 바로 멈추세요.</p>
+    </div>
+  </div>
+
+  <div class="gift" id="gift2"></div>
+  <div class="cta">
+    <h3>리포트대로 혼자 하기 어렵다면,<br>루아핏이 같이 할게요</h3>
+    <div id="prods"></div>
+    <div class="cta2"><a href="https://pf.kakao.com/_tTWxeX/friend" target="_blank" rel="noopener">카카오채널 상담</a><a href="https://www.instagram.com/luafit_healthylife/" target="_blank" rel="noopener">인스타그램</a></div>
+  </div>
+  <button class="ghost" onclick="copyResult()">리포트 문구 복사하기</button>
+  <button class="ghost" onclick="restart()">다시 체크하기</button>
+  <p class="foot">이 체크는 스스로를 돌아보는 도구예요. 의학적 검사나 진단이 아니에요.<br>질환이 있거나 약을 드시는 분은 식단·운동을 바꾸기 전에 전문의와 상의하세요.<br><br>만든이 정지혜 · <a href="https://www.instagram.com/luafit_healthylife/" target="_blank" rel="noopener">@luafit_healthylife</a></p>
+</section>
+
+</div>
+<a class="gbar" id="gbar" href="/routine7-q9w2/"></a>
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+const TYPES={
+  eat:{name:'끼니 불균형형',short:'끼니\n불균형형',
+    dx:'당신의 다이어트를 무너뜨리는 건 <em>불규칙한 끼니</em>예요.',quote:'"오늘만 먹고, 내일부터 하자"',
+    why:'의지가 약해서가 아니에요. 낮에 굶고 버티면 밤에 몸이 보상을 요구해요. 몰아 먹고, 후회하고, 다시 굶는 고리가 반복되는 거예요. 덜 먹는 것보다 <b>제때 먹는 것</b>부터 바로잡으면 몸이 생각보다 빨리 반응해요.'},
+  move:{name:'움직임 부족형',short:'움직임\n부족형',
+    dx:'당신의 다이어트를 무너뜨리는 건 <em>너무 적은 움직임</em>이에요.',quote:'"운동할 시간이 없어"',
+    why:'먹는 걸 줄여도 움직임이 적으면 근육이 빠지고 대사가 떨어져요. 그래서 빼도 금방 돌아와요. 하루 1시간을 만들려고 애쓰지 말고 <b>10분부터</b> 시작하세요. 쌓인 10분이 1년 뒤 라인을 바꿔요.'},
+  rest:{name:'회복 부족형',short:'회복\n부족형',
+    dx:'당신의 다이어트를 무너뜨리는 건 <em>바닥난 회복</em>이에요.',quote:'"너무 피곤해서 아무것도 못 하겠어"',
+    why:'잠이 부족하고 스트레스가 쌓이면 식욕은 커지고 의지는 바닥나요. 지금 필요한 건 더 강한 다짐이 아니라 <b>회복</b>이에요. 잘 자는 것만으로도 다이어트가 한결 쉬워져요.'},
+  keep:{name:'리셋 반복형',short:'리셋\n반복형',
+    dx:'당신의 다이어트를 무너뜨리는 건 <em>계속되는 리셋</em>이에요.',quote:'"이번엔 진짜 끝까지 해야지"',
+    why:'방법을 몰라서가 아니라 한 번 무너지면 처음으로 돌아가서 지친 거예요. 완벽하게 하려는 대신 <b>무너진 다음 날 돌아오는 연습</b>을 하세요. 꾸준함은 성격이 아니라 연습으로 느는 기술이에요.'},
+  good:{name:'기초 탄탄형',short:'기초\n탄탄형',
+    dx:'당신은 <em>기본 습관이 잘 잡힌</em> 상태예요.',quote:'"이제 뭘 더 하면 될까?"',
+    why:'끼니, 움직임, 회복, 꾸준함 모두 크게 무너진 곳이 없어요. 이제는 <b>고민 부위를 집중해서 다듬을</b> 차례예요. 아래 처방 영상부터 시작해 보세요.'}
+};
+const NOUN={eat:'불규칙한 끼니',move:'너무 적은 움직임',rest:'바닥난 회복',keep:'계속되는 리셋'};
+const BASE={eat:'끼니',move:'움직임',rest:'회복',keep:'리셋'};
+const FIX={eat:'끼니',move:'움직임',rest:'회복',keep:'꾸준함'};
+const WHY2={eat:'굶다가 몰아 먹는 고리가 함께 돌고 있어요.',move:'움직임이 적어 근육과 대사도 같이 떨어져 있어요.',rest:'잠과 회복이 부족해서 식욕은 커지고 의지는 바닥나 있어요.',keep:'한 번 무너지면 처음으로 돌아가는 일도 반복되고 있어요.'};
+const jong=w=>((w.charCodeAt(w.length-1)-0xAC00)%28)>0;
+function comboType(a,b){const A=TYPES[a];
+ return {name:`${BASE[a]}+${BASE[b]} 복합형`,short:`${BASE[a]}+${BASE[b]}\n복합형`,
+  dx:`당신의 다이어트를 무너뜨리는 건 <em>${NOUN[a]}</em>${jong(NOUN[a])?'과':'와'} <em>${NOUN[b]}</em>, 두 가지예요.`,
+  quote:A.quote,
+  why:`${A.why}<br><br>여기에 <b>${FIX[b]}</b>도 거의 같은 만큼 흔들리고 있어요. ${WHY2[b]} 둘을 한 번에 바꾸려 하면 둘 다 놓치기 쉬워요. <b>${FIX[a]}부터</b> 잡으세요. ${FIX[a]}${jong(FIX[a])?'이':'가'} 잡히면 ${FIX[b]}도 훨씬 쉽게 따라와요.`};}
+const FORCES={
+  meal:{name:'식사 리듬',acts:['매일 비슷한 시간에 첫 끼 먹기','끼니마다 단백질 반찬 하나 먼저 챙기기','저녁 먹은 뒤엔 주방 불 끄기']},
+  fit:{name:'활동·체력',acts:['점심 먹고 10분 걷기','엘리베이터 대신 계단 한두 층','주 3회, 숨이 살짝 찰 정도로 20분 움직이기']},
+  str:{name:'근력',acts:['주 2회, 스쿼트·푸시업 10분','운동한 날은 달력에 표시하기','2주마다 횟수를 조금씩 늘리기']},
+  sleep:{name:'수면',acts:['매일 같은 시간에 일어나기','잠들기 30분 전 휴대폰 내려놓기','오후 늦게는 커피 줄이기']},
+  stress:{name:'스트레스 대처',acts:['당길 때 5분만 미뤄 보고 물 한 잔 마시기','스트레스 받은 날 10분 산책하기','하루 끝에 기분 한 줄 적기']},
+  cons:{name:'꾸준함',acts:['목표를 "매일 완벽" 대신 "주 4일"로 잡기','무너진 다음 날엔 첫 끼만 제대로 먹기','매일 체크 하나라도 표시하기']}
+};
+const Y=id=>'https://www.youtube.com/watch?v='+id;
+const BODY=[
+ {g:'라인',items:[
+  ['fat','전체 체지방','전신 칼로리 태우는 15분 유산소','Thankyou BUBU','swRNeYw1JkY'],
+  ['belly','뱃살·옆구리','뱃살 빠지는 운동 5가지','Thankyou BUBU','iOSYLKBk894'],
+  ['glute','처진 엉덩이','8분 힙업 운동','힙으뜸','Z_9WKzbQdyw'],
+  ['arm','팔뚝·등 군살','팔뚝살·등살 상체 루틴','Thankyou BUBU','54tTYO-vU2E'],
+  ['trap','솟은 승모근','승모근 줄이고 일자 어깨 만들기','자세요정','Ne2e0TwG5ww'],
+  ['swell','하체 붓기','붓기 빼는 전신 스트레칭','Thankyou BUBU','nOGT4lXlSHw']]},
+ {g:'체형',items:[
+  ['pelvis','틀어진 골반','골반 균형 잡는 교정 루틴','SomiFit','nQlbDogfCpE'],
+  ['tilt','골반 앞쪽 기울어짐','골반 전방경사 10분 루틴','자세요정','I9QDzf8-1Ns'],
+  ['round','말린 어깨','어깨 정렬 리셋 스트레칭','SomiFit','kvE_1FIJusM'],
+  ['kypho','굽은 등','굽은 등 펴는 상체 교정 운동','SomiFit','5kjKYj7Dyh0'],
+  ['neck','거북목·일자목','거북목 10분 교정 운동','자세요정','kgCj8UUEWjU'],
+  ['uneven','어깨 높이가 다름','어깨·골반 불균형 10분 루틴','자세요정','2vnjQZ19k5I'],
+  ['legs','O·X다리','O다리·X다리 원인과 교정 운동','자세요정','vmnGUxQcvvo']]},
+ {g:'통증',pain:true,items:[
+  ['pShoulder','목·어깨 통증','목·어깨 통증 10분 스트레칭','하이닥','mUnSpfItRf0'],
+  ['pBack','허리 통증','허리 통증을 줄이는 허리운동','연세사랑병원','f-mgnsrDWHg'],
+  ['pKnee','무릎 통증','무릎 편해지는 초보 하체 루틴','관절사용설명서','YIaJWBmGSoc'],
+  ['pWrist','손목 통증','손목·손가락 통증 10분 루틴','물리치료사 PT재석','mtg5Z3eZPE8']]},
+ {g:'체력',items:[
+  ['breath','금방 지치고 숨이 참','기초체력 기르는 20분 유산소','빵느','OoytN1a8Klc'],
+  ['weak','무거운 걸 못 든다','10분 기본 전신 근력운동','빵느','21iOcDfoOGg']]},
+ {g:'마음',items:[
+  ['anger','짜증이 자주 난다','화를 비워내는 명상','숨쉬는고래','JzPDVLdjLsg'],
+  ['tired','자도 피곤하고 무기력하다','피로를 푸는 데일리 전신 스트레칭','SomiFit','X2s3RZR8lPI'],
+  ['insom','잠들기 어렵다','꿀잠을 위한 수면 명상','에일린 mind yoga','K_LEbhHLCbk']]}
+];
+const BODYMAP={};BODY.forEach(g=>g.items.forEach(it=>BODYMAP[it[0]]={name:it[1],vt:it[2],ch:it[3],id:it[4],pain:!!g.pain}));
+
+const FREQ=['거의 항상','자주','가끔','거의 없다'];
+const P1='PART 1 · 나의 몸', P2='PART 2 · 요즘 나의 하루', P3='PART 3 · 숫자로 보는 내 몸';
+// p: 보기 index 0이 가장 문제(3점) / good:true 이면 index 0이 가장 좋음(0점)
+const Q=[
+ {part:P1,multi:true,q:'바꾸고 싶은 곳을 모두 골라 주세요',sub:'여러 개 골라도 돼요. 고른 곳마다 처방 영상을 드려요.',say:'신경 쓰이는 곳은 다 골라 주세요.'},
+ {part:P1,key:'exp',q:'지금까지 다이어트는?',o:['처음이다','1~2번 해 봤다','빼고 다시 찐 적이 있다','요요를 3번 이상 겪었다'],say:'경험에 따라 맞는 방법이 달라요.'},
+ {part:P1,key:'life',q:'평일 하루는 보통?',o:['대부분 앉아서 보낸다','서서 움직이는 일이다','육아·살림을 한다','시간이 불규칙하다'],say:'생활에 맞아야 오래 가요.'},
+ {part:P2,likert:true,a:'eat',f:'meal',q:'점심을 대충 넘기고, 저녁이나 밤에 한꺼번에 많이 먹는다',say:'요즘의 나를 떠올리며 골라 주세요.'},
+ {part:P2,likert:true,a:'eat',f:'meal',q:'배가 고프지 않은데도 휴대폰이나 TV를 보며 뭔가 집어 먹는다',say:'요즘의 나를 떠올리며 골라 주세요.'},
+ {part:P2,likert:true,a:'move',f:'fit',q:'일이나 집안일을 마치면 그대로 눕고 싶어서 운동을 건너뛴다',say:'솔직할수록 리포트가 정확해져요.'},
+ {part:P2,likert:true,a:'move',f:'fit',q:'숨이 찰 만큼 움직이는 시간이 하루 10분도 안 된다',say:'솔직할수록 리포트가 정확해져요.'},
+ {part:P2,likert:true,a:'rest',f:'sleep',q:'알람을 끄고도 한참 동안 몸이 무겁다',say:'절반 왔어요.'},
+ {part:P2,likert:true,a:'rest',f:'stress',q:'피곤하거나 스트레스 받은 날엔 달거나 짠 음식이 당긴다',say:'절반 넘게 왔어요.'},
+ {part:P2,likert:true,a:'keep',f:'cons',q:'잘하다가 하루 무너지면 "이번 주는 망했다" 하고 손을 놓는다',say:'거의 다 왔어요.'},
+ {part:P2,likert:true,a:'keep',f:'cons',q:'다이어트를 "월요일부터", "다음 달부터"로 미룬다',say:'거의 다 왔어요.'},
+ {part:P3,good:true,a:'eat',f:'meal',q:'지난 일주일, 끼니를 거른 날은?',o:['0일','1~2일','3~4일','5일 이상'],say:'이제 숫자로 볼게요.'},
+ {part:P3,good:true,a:'move',f:'fit',q:'계단으로 4층까지 오르면?',o:['거뜬하다','숨이 조금 찬다','중간에 쉬고 싶다','엘리베이터만 탄다'],say:'이제 숫자로 볼게요.'},
+ {part:P3,good:true,a:'move',f:'str',q:'지난 2주 동안 근력운동을 한 날은?',o:['5일 이상','3~4일','1~2일','0일'],say:'마지막 두 개 남았어요.'},
+ {part:P3,good:true,a:'rest',f:'sleep',q:'평일 평균 수면 시간은?',o:['7시간 이상','6~7시간','5~6시간','5시간 미만'],say:'마지막 질문이에요.'}
+];
+const EXP=['다이어트가 처음이에요. 습관만 잘 잡으면 변화가 빨리 보일 수 있어요.',
+ '몇 번 해 봤어요. 이번엔 기간보다 "끝나고도 유지되는 방식"에 집중하세요.',
+ '요요를 겪어 봤어요. 급하게 빼는 방식은 몸이 이미 알고 있어요. 이번엔 천천히, 근력과 함께 가야 돌아오지 않아요.',
+ '요요를 여러 번 겪었어요. 당신 잘못이 아니라 방식의 문제였을 가능성이 커요. 굶는 다이어트는 그만, 먹으면서 빼는 쪽으로 바꿔야 해요.'];
+const LIFE=['하루 대부분을 앉아서 보내요. 1시간에 한 번 일어나는 것만으로도 차이가 나요.',
+ '서서 움직이는 일을 해요. 활동량은 있지만 근력과 회복이 빠지기 쉬워요.',
+ '육아·살림으로 내 시간이 쪼개져 있어요. 긴 운동보다 10분짜리를 여러 번 하는 게 맞아요.',
+ '생활 시간이 불규칙해요. 시간을 정하기보다 "일어나서 첫 끼", "자기 전 스트레칭"처럼 순서로 루틴을 잡으세요.'];
+
+let i=0,ans=[],picked=new Set();
+const $=id=>document.getElementById(id);
+function show(id){['start','quiz','result'].forEach(s=>$(s).classList.toggle('hide',s!==id));if(id!=='result')$('gbar').classList.remove('show');window.scrollTo(0,0)}
+function begin(){i=0;ans=[];picked=new Set();render();show('quiz')}
+function prob(k){const q=Q[k];return q.good?ans[k]:3-ans[k]} // 0~3, 클수록 문제
+function render(){
+  const q=Q[i];
+  $('count').textContent=`${i+1} / ${Q.length}`;
+  $('steps').innerHTML=Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  $('part').textContent=q.part;$('qtext').textContent=q.q;$('qsay').textContent=q.say;
+  $('qsub').textContent=q.sub||(q.likert?'요즘 나는 얼마나 그런가요?':'');
+  $('nextBtn').classList.toggle('hide',!q.multi);
+  if(q.multi){
+    $('opts').innerHTML=BODY.map(g=>`<div class="grp">${g.g}</div><div class="chips">${g.items.map(it=>`<button class="chip ${picked.has(it[0])?'on':''}" onclick="toggle('${it[0]}')">${it[1]}</button>`).join('')}</div>`).join('');
+    $('nextBtn').disabled=picked.size===0;return;
+  }
+  const opts=q.likert?FREQ:q.o;
+  const fill=k=>q.likert?4-k:(q.good?4-k:k+1); // 막대 채움: 빈도/정도
+  const short=opts.every(t=>t.length<=7);
+  if(short){
+    $('opts').innerHTML=`<div class="scale">${opts.map((t,k)=>`<button class="lv ${ans[i]===k?'on':''}" onclick="pick(${k})">${q.likert?`<span class="bars">${[1,2,3,4].map(n=>`<b class="${n<=fill(k)?'f':''}" style="height:${5+n*4}px"></b>`).join('')}</span>`:''}${t}</button>`).join('')}</div>`;
+  }else{
+    $('opts').innerHTML=`<div class="rows">${opts.map((t,k)=>`<button class="row ${ans[i]===k?'on':''}" onclick="pick(${k})">${t}</button>`).join('')}</div>`;
+  }
+}
+function toggle(k){picked.has(k)?picked.delete(k):picked.add(k);render()}
+function nextMulti(){if(picked.size){i++;render();window.scrollTo(0,0)}}
+function pick(k){ans[i]=k;render();setTimeout(()=>{if(i<Q.length-1){i++;render()}else{result()}},230)}
+function back(){if(i===0){show('start');return}i--;render()}
+function restart(){show('start')}
+function result(){
+  const sum={eat:0,move:0,rest:0,keep:0},max={eat:0,move:0,rest:0,keep:0};
+  const fs={},fm={};
+  Q.forEach((q,k)=>{if(q.a){sum[q.a]+=prob(k);max[q.a]+=3}if(q.f){fs[q.f]=(fs[q.f]||0)+prob(k);fm[q.f]=(fm[q.f]||0)+3}});
+  const pct={};Object.keys(sum).forEach(a=>pct[a]=Math.round(sum[a]/max[a]*100));
+  const sev={eat:0,move:0,rest:0,keep:0};Q.forEach((q,k)=>{if(q.a&&prob(k)===3)sev[q.a]++});
+  const rank=Object.keys(pct).sort((a,b)=>pct[b]-pct[a]||sev[b]-sev[a]);
+  let top=rank[0];const sec=rank[1];
+  if(pct[top]<30)top='good';
+  const combo=top!=='good'&&pct[sec]>=50&&pct[top]-pct[sec]<=10;
+  const T=combo?comboType(top,sec):TYPES[top];
+  const sc={};Object.keys(FORCES).forEach(f=>sc[f]=Math.round((4-3*fs[f]/fm[f])*10)/10);
+  const weak=Object.keys(FORCES).sort((a,b)=>sc[a]-sc[b])[0];
+  const d=new Date();$('rDate').innerHTML=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}<br>No. ${String(Math.floor(Math.random()*9000)+1000)}`;
+  $('stamp').innerHTML=`<div${combo?' style="font-size:12.5px"':''}><small>TYPE</small>${T.short.replace('\n','<br>')}</div>`;
+  $('rDx').innerHTML=T.dx;$('rQuote').textContent=T.quote;$('rWhy').innerHTML=T.why;
+  const nm={eat:'끼니',move:'움직임',rest:'회복',keep:'꾸준함'};
+  $('meters').innerHTML=Object.keys(pct).map(a=>`<div class="meter ${a===top||(combo&&a===sec)?'top':''}"><span class="n">${nm[a]}</span><span class="tr"><i style="width:${Math.max(pct[a],3)}%"></i></span><span class="p">${pct[a]}%</span></div>`).join('');
+  const names=[...picked].map(k=>BODYMAP[k].name);
+  $('rMe').innerHTML=`고민 부위 · <b>${names.join(', ')}</b><br><br>${EXP[ans[1]]}<br><br>${LIFE[ans[2]]}`;
+  radar(sc);
+  const wn=FORCES[weak].name,jo=((wn.charCodeAt(wn.length-1)-0xAC00)%28)?'을':'를';
+  $('rWeak').innerHTML=sc[weak]>=3.5?`6가지 힘이 고르게 채워져 있어요. 지금처럼 유지하면서 <b>${wn}</b>${jo} 조금 더 챙겨 보세요.`:`가장 비어 있는 힘은 <b>${wn}(${sc[weak]}점)</b>이에요. 여기부터 채우면 나머지가 따라오기 쉬워요.`;
+  $('actLbl').textContent=`첫 30일 · ${wn}${jo} 채우는 액션`;
+  $('acts').innerHTML=FORCES[weak].acts.map((t,k)=>`<li><b>${k+1}</b>${t}</li>`).join('');
+  const sel=[...picked].map(k=>BODYMAP[k]);
+  const pains=sel.filter(b=>b.pain).map(b=>b.name);
+  $('warn').innerHTML=pains.length?`<div class="warn"><b>${pains.join(', ')}</b>이 있다고 하셨어요. 통증이 심하거나, 저림·붓기가 있거나, 2주 넘게 계속되면 운동보다 병원 진료가 먼저예요. 영상은 아프지 않은 범위에서만 가볍게 따라 하세요.</div>`:'';
+  $('vids').innerHTML=sel.map(b=>`<a class="vid" href="${Y(b.id)}" target="_blank" rel="noopener"><div><div class="k">${b.name} · ${b.ch}</div><div class="t">${b.vt}</div></div><span class="go2">보기</span></a>`).join('');
+  window._copy=`[루아핏 바디 리포트]\n유형: ${T.name}\n${T.quote}\n고민 부위: ${names.join(', ')}\n가장 비어 있는 힘: ${wn}\n첫 30일 액션:\n${FORCES[weak].acts.map((t,k)=>`${k+1}. ${t}`).join('\n')}`;
+  const PRODS={
+    guide:{n:'루틴 가이드 PDF',d:'설문을 바탕으로 칼로리·식단·운동·습관을 담은 맞춤 가이드. 혼자 해 볼 수 있는 분께 맞아요.',b:'맞춤 가이드 보기',u:'https://luafit.kr/#guide'},
+    program:{n:'루틴성형 · 2027년 1월 오픈',d:'한 달 동안 매일 체크받으며 함께하는 루틴. 자꾸 처음으로 돌아가는 분께 맞아요.',b:'오픈 알림 받기',u:'https://pf.kakao.com/_tTWxeX/friend'},
+    coach:{n:'1:1 온라인 코칭',d:'설문·체형 사진·화상 미팅으로 시작해 운동·식단·습관을 1:1로 설계하고 다시 짜 드려요. 일정과 비용은 문의 주시면 안내해 드려요.',b:'카톡으로 문의하기',u:'https://pf.kakao.com/_tTWxeX/chat',b2:'인스타 DM으로 문의하기',u2:'https://ig.me/m/luafit_healthylife'}};
+  const hasPain=[...picked].some(k=>BODYMAP[k].pain);
+  let rec='guide';
+  if(hasPain||ans[1]===3||picked.size>=4)rec='coach';
+  else if(['keep','rest'].includes(top)||(combo&&['keep','rest'].includes(sec))||sc.cons<=2)rec='program';
+  const order=[rec,...['guide','program','coach'].filter(k=>k!==rec)];
+  $('prods').innerHTML=order.map(k=>{const P=PRODS[k];return `<div class="prod ${k===rec?'rec':''}">${k===rec?'<span class="badge">나에게 추천</span>':''}<b>${P.n}</b><p>${P.d}</p><a href="${P.u}" target="_blank" rel="noopener">${P.b}</a>${P.u2?`<a href="${P.u2}" target="_blank" rel="noopener">${P.b2}</a>`:''}</div>`}).join('');
+  const G=`<span class="gtag">카톡 친구 선물</span><b>${TYPES[top].name}을 위한 7일 루틴</b><p>${combo?`복합형은 먼저 잡아야 할 ${TYPES[top].name} 루틴부터 드려요. `:''}하루 하나씩, 계속하기까지 정리된 7일 워크북이에요. 시작 전·후 체크로 내 변화도 비교해요.</p><a href="/routine7-q9w2/?type=${top}">카톡 친구 확인하고 7일 루틴 보기</a><small>카카오 로그인 한 번이면 열려요 · 채널 친구가 아니면 그 자리에서 추가할 수 있어요</small>`;
+  $('gift1').innerHTML=G;$('gift2').innerHTML=G;
+  try{localStorage.setItem('luafit_type',top)}catch(e){}
+  $('gbar').href='/routine7-q9w2/?type='+top;
+  giftSetup(TYPES[top].name);
+  show('result');
+}
+let gio=null;
+function giftSetup(name){const gb=$('gbar');gb.textContent=name+' 7일 루틴 받기 →';if(gio)gio.disconnect();if(!('IntersectionObserver' in window))return;const vis=new Set();gio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));gb.classList.toggle('show',vis.size===0&&!$('result').classList.contains('hide'))});['gift1','gift2'].forEach(id=>gio.observe($(id)))}
+function radar(sc){
+  const keys=Object.keys(FORCES),cx=150,cy=135,R=88,n=keys.length;
+  const pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+  let s='';
+  for(let l=1;l<=4;l++)s+=`<polygon points="${keys.map((_,k)=>pt(k,R*l/4).join(',')).join(' ')}" fill="none" stroke="#DEDACB"/>`;
+  keys.forEach((_,k)=>{const[x,y]=pt(k,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#DEDACB"/>`});
+  const poly=keys.map((f,k)=>pt(k,R*sc[f]/4));
+  s+=`<polygon points="${poly.map(p=>p.join(',')).join(' ')}" fill="rgba(111,127,94,.18)" stroke="#6F7F5E" stroke-width="2"/>`;
+  poly.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#6F7F5E"/>`);
+  keys.forEach((f,k)=>{const[x,y]=pt(k,R+24);s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" fill="#36412B" font-weight="700">${FORCES[f].name} ${sc[f]}</text>`});
+  $('radar').innerHTML=s;
+}
+async function copyResult(){try{await navigator.clipboard.writeText(window._copy||'');toast('복사했어요')}catch(e){toast('복사가 막혀 있어요. 화면을 캡처해 주세요')}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+</script>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
