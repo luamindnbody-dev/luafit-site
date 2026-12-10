@@ -95,6 +95,7 @@ details.day summary::-webkit-details-marker{display:none}
 .gate .sbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border:1.5px solid var(--sage);background:var(--card);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
 .gate .bbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;background:var(--butter);color:var(--on-butter);font:700 16px "Noto Sans KR",sans-serif;text-decoration:none}
 .gate ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.ochat{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;background:#FEE500;color:rgba(0,0,0,.85);font:700 15px "Noto Sans KR",sans-serif;text-decoration:none}
 .again{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
 </style>
 </head>
@@ -212,7 +213,7 @@ list.innerHTML=T.map(t=>`<section class="type" id="${t.id}"><div class="thead"><
 <label class="dl">7일 동안<input type="text" maxlength="30" data-dt="${t.id}" data-di="0" placeholder="예: 밥 먹고 10분 걷기">을(를) 하겠다</label>
 <label class="dl">이걸 하는 이유는<input type="text" maxlength="30" data-dt="${t.id}" data-di="1" placeholder="예: 올해는 내 몸을 챙기고 싶어서"></label>
 <label class="dl">힘든 날엔<input type="text" maxlength="30" data-dt="${t.id}" data-di="2" placeholder="예: 5분 걷기">만이라도 한다</label>
-<button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div></div></div>
+<button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div><a class="ochat" href="https://open.kakao.com/o/gUx0AUZi" target="_blank" rel="noopener">12/25 같이 하는 오픈채팅방 들어가기 →</a><p class="dm">12/25(금)부터 7일, 다 같이 해요 (무료). 선언 카드는 1일차에 이 방에 올려요.</p></div></div>
 ${t.d.map((d,k)=>day(t,d,k)).join('')}
 <div class="cta"><b>7일 해냈어요. 혼자 이어가기 어렵다면, 1월 4일부터 루틴성형에서 4주 같이 해요.</b><p>매일 체크받으며 같이 하는 한 달 루틴이에요.</p><a href="/routine-m3x7/" target="_blank" rel="noopener">루틴성형 보러 가기</a></div></section>`).join('');
 const paint=()=>{T.forEach(t=>{const s=st(t.id);let n=0;
