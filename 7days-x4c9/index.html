@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>새해 습관 7일방 · 루아핏</title>
+<meta property="og:title" content="새해 습관 7일방 · 루아핏">
+<meta property="og:description" content="12/25~31 · 날짜를 누르면 그날 운동 영상으로 바로 가요">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 벽걸이 달력 한 장: 12월 넷째·다섯째 주 두 줄. 7일방 날짜만 큰 숫자 + 작은 썸네일, 누르면 영상. 모서리 직각 */
+:root{color-scheme:light;--bg:#F3F1E9;--paper:#FFFFFF;--ink:#36412B;--muted:#9A9F8E;--line:#E4E0D2;--sage:#6F7F5E;--butter:#F4E890}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",Pretendard,-apple-system,sans-serif;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:28px 14px 48px}
+.kick{font-size:13px;color:var(--sage);font-weight:700;text-align:center}
+h1{font-family:"Gowun Batang",serif;font-size:clamp(26px,7vw,32px);text-align:center;margin:4px 0 4px;line-height:1.25}
+.lead{color:#6E7463;font-size:14px;text-align:center;margin:0 0 18px}
+.calendar{background:var(--paper);box-shadow:0 1px 0 var(--line),0 10px 28px rgba(54,65,43,.08)}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;padding:16px 16px 12px;border-bottom:2px solid var(--ink)}
+.mhead b{font-family:"Gowun Batang",serif;font-size:40px;line-height:1}
+.mhead span{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--sage)}
+.wd,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd div{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:8px 0 6px}
+.wd div:nth-child(6){color:#6F8FA8}.wd div:nth-child(7){color:#C0705A}
+.wk{border-top:1px solid var(--line)}
+.c{min-height:112px;padding:6px 4px 6px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted)}
+.c:first-child{border-left:0}
+.c .n{font-family:"Gowun Batang",serif;font-size:18px;line-height:1;align-self:flex-start;padding-left:3px}
+.c.on{color:var(--ink);background:#FBFAF4}
+.c.on .n{font-size:24px;font-weight:700}
+.c .th{width:100%;aspect-ratio:1;margin-top:8px;overflow:hidden;background:var(--line);position:relative}
+.c .th img{width:100%;height:100%;object-fit:cover;display:block}
+.c .lb{font-size:11.5px;font-weight:700;margin-top:5px;color:var(--sage);text-align:center;line-height:1.2}
+.c.today{background:var(--butter)}
+.c.today .lb{color:var(--ink)}
+.c.past .th{opacity:.45}
+.c.past .n{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--sage)}
+.c.sat .n{color:#6F8FA8}.c.sun .n{color:#C0705A}
+.c.on.sat .n{color:#4E7393}.c.on.sun .n{color:#B05A43}
+.note{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:2px solid var(--ink);font-size:12.5px;color:#6E7463}
+.note i{font-style:normal;background:var(--butter);padding:0 6px;color:var(--ink);font-weight:700}
+.room{display:block;text-align:center;margin-top:18px;background:var(--sage);color:#fff;text-decoration:none;font-weight:700;padding:13px}
+.foot{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+a:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
+</style>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">루아쌤과 같이 하는 새해 습관</div>
+  <h1>7일방 운동 달력</h1>
+  <p class="lead">날짜를 누르면 그날 운동 영상으로 바로 가요</p>
+  <div class="calendar">
+    <div class="mhead"><b>12</b><span>DECEMBER 2026</span></div>
+    <div class="wd"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>
+    <div id="weeks"></div>
+    <div class="note"><span><i>노란 칸</i> 오늘</span><span>12/31까지 매일 한 칸씩</span></div>
+  </div>
+  <a class="room" href="https://open.kakao.com/o/gUx0AUZi">7일방 오픈채팅으로 가기</a>
+  <p class="foot">luafit · 루아쌤</p>
+</div>
+<script>
+const SQ="https://www.youtube.com/watch?v=9lRdQQoJlA4",ST="https://www.youtube.com/watch?v=_zUdgl16-hg",AB="https://www.youtube.com/watch?v=DS0P3uIcx88";
+const D=[
+ ["2026-12-25","금",ST,"스트레칭","잠이 솔솔 오는 스트레칭 · 11분"],
+ ["2026-12-26","토",SQ,"스쿼트","스쿼트 100개 같이하기 · 13분"],
+ ["2026-12-27","일",ST,"스트레칭","잠이 솔솔 오는 스트레칭 · 11분"],
+ ["2026-12-28","월",AB,"복근","복근운동 100개 같이하기 · 12분"],
+ ["2026-12-29","화",SQ,"스쿼트","스쿼트 100개 같이하기 · 13분"],
+ ["2026-12-30","수",AB,"복근","복근운동 100개 같이하기 · 12분"],
+ ["2026-12-31","목",SQ,"마지막 날 · 고르기","제일 좋았던 영상 하나 (누르면 스쿼트)"]
+];
+const p=n=>String(n).padStart(2,"0"),n=new Date(),t=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
+const id=u=>u.split("v=")[1],M={};D.forEach(d=>M[d[0]]=d);
+const lab={"스트레칭":"스트레칭","스쿼트":"스쿼트","복근":"복근","마지막 날 · 고르기":"골라서"};
+const days=[];for(let i=0;i<14;i++){const x=new Date(2026,11,21+i);days.push(x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate()))}
+let html="";for(let w=0;w<2;w++){html+='<div class="wk">';for(let k=0;k<7;k++){const ds=days[w*7+k],d=M[ds],cls=(k===5?" sat":k===6?" sun":"");const num=+ds.slice(8);
+ if(d){html+=`<a class="c on${cls}${ds===t?" today":ds<t?" past":""}" href="${d[2]}" aria-label="${num}일 ${d[3]} 영상 보기"><span class="n">${num}</span><span class="th"><img src="https://i.ytimg.com/vi/${id(d[2])}/mqdefault.jpg" alt="" loading="lazy"></span><span class="lb">${lab[d[3]]}</span></a>`}
+ else html+=`<div class="c${cls}"><span class="n">${ds.slice(5,7)==="01"&&num===1?"1/1":num}</span></div>`}
+ html+="</div>"}
+document.getElementById("weeks").innerHTML=html;
+</script>
+</body>
+</html>
