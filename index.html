@@ -1079,12 +1079,30 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       <div class="field"><label for="mPro">단백질 섭취 기준</label>
         <select id="mPro"><option value="0">운동 안함 (체중 1kg당 1.2g · 감량 중 1.6g)</option><option value="1" selected>주 3회 근력운동 (체중 1kg당 1.6g · 감량 중 2.0g)</option><option value="2">주 4회 이상 고강도/웨이트 (체중 1kg당 2.0g · 감량 중 2.2g)</option></select></div>
       <label class="chk" for="mMed"><input type="checkbox" id="mMed"><span>체중감량 주사나 약(마운자로, 위고비 등)을 쓰고 있어요</span></label>
+      <div class="ib-box" id="mLog">
+        <div class="ib-head"><span class="ib-badge">선택</span><b>먹은 양과 체중을 기록해 왔나요?</b></div>
+        <p class="ib-lead">최근 2~4주 기록이 있으면 공식이 아니라 내 실제 기록으로 유지 칼로리를 계산해요. 없으면 비워 두세요.</p>
+        <div class="row3">
+          <div class="field"><label for="mLogKcal">하루 평균 섭취 (kcal)</label><input type="number" id="mLogKcal" inputmode="numeric" placeholder="예: 1600"></div>
+          <div class="field"><label for="mLogDw">그동안 체중 변화 (kg)</label><input type="number" id="mLogDw" inputmode="decimal" step="0.1" placeholder="빠졌으면 −0.8"></div>
+          <div class="field"><label for="mLogWk">기록한 기간</label><select id="mLogWk"><option value="2">2주</option><option value="3" selected>3주</option><option value="4">4주</option></select></div>
+        </div>
+        <p class="ib-note">체중 변화는 하루 체중이 아니라 첫 주 평균과 마지막 주 평균의 차이로 넣으면 더 정확해요. 그대로면 0을 넣어 주세요.</p>
+      </div>
+      <div class="field"><span class="legend">요즘 이런 게 있나요? (해당하면 체크)</span>
+        <label class="chk" for="mR1"><input type="checkbox" id="mR1" class="mRisk" value="월경이 불규칙해지거나 끊김"><span>월경이 불규칙해지거나 끊겼어요</span></label>
+        <label class="chk" for="mR2"><input type="checkbox" id="mR2" class="mRisk" value="잦은 폭식"><span>폭식이 자주 있어요</span></label>
+        <label class="chk" for="mR3"><input type="checkbox" id="mR3" class="mRisk" value="심한 피로·어지럼증"><span>늘 피곤하거나 자주 어지러워요</span></label>
+        <label class="chk" for="mR4"><input type="checkbox" id="mR4" class="mRisk" value="반복되는 부상·피로골절"><span>부상이나 피로골절이 자꾸 생겨요</span></label>
+      </div>
       <p class="err" id="mErr" role="alert"></p>
       <button class="btn btn-olive wide" type="submit">결과 확인하기</button>
     </form>
     <div class="result sum" id="mRes" aria-live="polite">
       <div class="note" id="mSumTitle">내 목표 vs 루아쌤 권장</div>
       <div class="energy" id="mEnergy"></div>
+      <p class="muted small" id="mRange"></p>
+      <div class="care" id="mRiskBox" hidden></div>
       <table class="sum-tbl" id="mSum"></table>
       <p class="sum-diff" id="mCompare"></p>
       <p class="warn" id="mWarn" hidden></p>
@@ -1120,6 +1138,8 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
         <div class="refs">
       <h3>계산 근거</h3>
       <p>기초대사량: 직접 입력한 값이 있으면 그대로 쓰고, 없으면 Mifflin-St Jeor 공식으로 계산해요. 체지방률을 알면 제지방량 기반 Katch-McArdle 공식과의 평균을 써요.</p>
+      <p>하루 소모(TDEE): 기초대사량 × 활동계수로 계산하고, 공식 추정치는 사람마다 10% 정도 차이가 나서 범위로 보여 드려요. 최근 2~4주 평균 섭취량과 체중 변화를 넣으면 "평균 섭취 − 체중 변화 × 7,700 ÷ 기록 일수"로 내 실제 유지 칼로리를 계산해 써요. 기록이 공식과 25% 넘게 다르면 기록 누락 가능성이 커서 공식값을 써요.</p>
+      <p>몸 신호 체크: 월경 변화, 잦은 폭식, 심한 피로·어지럼증, 반복되는 부상은 먹는 양이 쓰는 양보다 많이 모자랄 때 나타날 수 있는 신호라(낮은 에너지 가용성) 체크하면 유지 칼로리를 먼저 권하고 권장 감량 속도를 한 단계 낮춰요.</p>
       <p>목표 칼로리: 체중 1kg 변화를 약 7,700kcal로 보고, 한 달 목표치만큼 하루 칼로리를 줄이거나 늘려요. 첫 1~2주는 수분 손실로 계산보다 더 빠지는 게 정상이에요.</p>
       <p>안전 감량 속도: 근육 보존을 위해 주당 체중의 0.5~1% 감량을 권고한 Helms, Aragon &amp; Fitschen (2014, JISSN)과 주당 0.7% vs 1.4% 감량을 비교한 Garthe 등 (2011)을 바탕으로, 체지방이 높을수록 빠르게·낮을수록 천천히 가도록 성별 체지방 구간을 나눴어요. 체중과 관계없이 주 1kg을 넘지 않게 제한해요. 체지방률을 모르면 주당 체중의 0.5~1%를 기준으로 해요.</p>
       <p>체지방 연소 한계: Alpert (2005) 기준 체지방 1kg당 하루 약 53.5~65.5kcal 동원 가능. 루아쌤 권장치(48.5kcal/kg)는 이를 실무에 맞게 보수적으로 낮춘 값이에요.</p>
@@ -1421,7 +1441,11 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     const bmrIn=+$('mBmr').value, bfIn=+$('mBf').value, fmIn=+$('mFm').value;
     const med=$('mMed').checked, smm=+$('mSmm').value, smmPrev=+$('mSmmPrev').value;
     if((smm&&(smm<5||smm>70))||(smmPrev&&(smmPrev<5||smmPrev>70))){$('mErr').textContent='골격근량은 5~70kg 사이로 입력해 주세요.';return}
-    const drop=(smm&&smmPrev&&smmPrev-smm>=0.2)?smmPrev-smm:0, slow=med||drop>0;
+    const risks=[...document.querySelectorAll('.mRisk:checked')].map(x=>x.value);
+    const logK=+$('mLogKcal').value, logDwRaw=$('mLogDw').value.trim(), logDw=+logDwRaw, logWk=+$('mLogWk').value;
+    if(logK&&(logK<500||logK>6000)){$('mErr').textContent='하루 평균 섭취는 500~6,000kcal 사이로 입력해 주세요.';return}
+    if(logDwRaw!==''&&(isNaN(logDw)||Math.abs(logDw)>10)){$('mErr').textContent='체중 변화는 −10~10kg 사이로 입력해 주세요.';return}
+    const drop=(smm&&smmPrev&&smmPrev-smm>=0.2)?smmPrev-smm:0, slow=med||drop>0||risks.length>0;
     if(!w||!tw||(!bmrIn&&(!age||!h))){$('mErr').textContent='빈 칸을 모두 숫자로 입력해 주세요.';return}
     if(w<30||w>250||(h&&(h<120||h>230))||(age&&(age<15||age>90))){$('mErr').textContent='나이·신장·체중이 일반적인 범위를 벗어났어요. 다시 확인해 주세요.';return}
     const bf=bfIn||(fmIn?fmIn/w*100:0);
@@ -1432,7 +1456,12 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     const mifflin=(age&&h)?10*w+6.25*h-5*age+(sex==='m'?5:-161):0;
     const katch=bf?370+21.6*lbm:0;
     const bmr=bmrIn?bmrIn:(bf&&mifflin)?(mifflin+katch)/2:mifflin;
-    const tdee=bmr*act;
+    const tdeeF=bmr*act;
+    // 실제 기록: 유지 칼로리 = 평균 섭취 − (체중 변화 × 7,700 ÷ 기록 일수)
+    const hasLog=logK>0&&logDwRaw!=='';
+    const tdeeLog=hasLog?logK-logDw*KCAL_PER_KG/(logWk*7):0;
+    const logOk=hasLog&&tdeeLog>=tdeeF*0.75&&tdeeLog<=tdeeF*1.25;
+    const tdee=logOk?tdeeLog:tdeeF;
     const dir=tw<w?-1:tw>w?1:0;
     const myDef=mon*KCAL_PER_KG/30;
     const adj=dir*myDef;
@@ -1473,7 +1502,14 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
 
     // ===== 내 목표 vs 루아쌤 권장 =====
     $('mNudge').hidden=!!bf;
-    $('mEnergy').innerHTML=`<div><span>기초대사량</span><b>${fmt(bmr)}</b><small>kcal</small></div><div><span>하루 소모 (TDEE)</span><b>${fmt(tdee)}</b><small>kcal</small></div>`;
+    const r50=n=>Math.round(n/50)*50, tLo=r50(tdee*(logOk?0.95:0.9)), tHi=r50(tdee*(logOk?1.05:1.1));
+    $('mEnergy').innerHTML=`<div><span>기초대사량</span><b>${fmt(bmr)}</b><small>kcal</small></div><div><span>하루 소모 (TDEE)${logOk?' · 내 기록':''}</span><b>${fmt(tLo)}~${fmt(tHi)}</b><small>kcal</small></div>`;
+    const rg=[logOk?`내 기록으로 계산한 유지 칼로리예요 (공식으로는 약 ${fmt(tdeeF)}kcal). 아래 계산은 기록값 ${fmt(tdee)}kcal를 기준으로 했어요.`:`하루 소모는 공식으로 낸 추정치라 사람마다 10% 정도 차이가 나요. 아래 계산은 가운데 값 ${fmt(tdee)}kcal를 기준으로 했어요.`];
+    if(hasLog&&!logOk) rg.push(`입력한 기록으로는 하루 약 ${fmt(tdeeLog)}kcal로 나와 공식(${fmt(tdeeF)}kcal)과 차이가 너무 커요. 빠뜨린 간식·음료·소스가 없는지 확인해 보세요. 그동안은 공식값으로 계산했어요.`);
+    rg.push(logOk?'이 칼로리로 2~4주 먹어 보고, 주간 평균 체중을 보며 다시 계산해 보세요.':'이 범위 안에서 2~4주 먹어 보고, 주간 평균 체중이 어떻게 변했는지 위 <b>"먹은 양과 체중을 기록해 왔나요?"</b> 칸에 넣어 다시 계산하면 내 몸에 더 맞아져요.');
+    $('mRange').innerHTML=rg.join('<br>');
+    $('mRiskBox').hidden=!risks.length;
+    if(risks.length) $('mRiskBox').innerHTML=`<b class="big">지금은 감량보다 유지 칼로리부터 권해요.</b> 체크한 신호(${risks.join(', ')})는 먹는 양이 몸이 쓰는 양보다 많이 모자라거나 몸이 지쳐 있다는 신호일 수 있어요. 아래 감량 칼로리도 그대로 보여 드리지만, 우선 하루 <b>${fmt(tLo)}~${fmt(tHi)}kcal</b>(유지)로 먹으면서 병원이나 전문가에게 먼저 확인받는 걸 추천해요.${dir<0?' 감량을 하더라도 루아쌤 권장 속도는 한 단계 낮췄어요.':''}`;
     $('mRec').hidden=dir===0; $('mZoneBox').hidden=!(bf&&dir<0); $('mNoBf').hidden=!!bf||dir>=0;
     recMon=null; let recT=target;
     const rng=(a,b,d=0)=>Math.abs(a-b)<(d?0.05:1)?fmt(b,d):`${fmt(a,d)}~${fmt(b,d)}`;
@@ -1525,7 +1561,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
       if(tooFast){inRange=false;cmp.push(`내 목표가 안전 상한보다 한 달 약 ${fmt(mon-mHi,1)}kg 빨라요. 이 속도면 지방보다 근육이 빠질 수 있어서, 루아쌤 권장은 한 달 ${fmt(recMon,1)}kg으로 낮췄어요.`)}
       else cmp.push('내 목표가 안전한 속도 안에 있어요. 이대로 가도 좋아요.');
       if(recAct>0) cmp.push(`루아쌤 권장은 식단으로 하루 ${fmt(tdee-recT)}kcal만 줄이고, 나머지 ${fmt(recAct)}kcal는 걷기·운동 등 활동으로 채워요. 기초대사량 아래로는 먹지 않게 했어요.`);
-      if(slow) cmp.push(`${med?'체중감량 약을 쓰고 있어서':'최근 근육이 줄어서'} 안전 상한을 한 단계 낮췄어요.`);
+      if(slow) cmp.push(`${med?'체중감량 약을 쓰고 있어서':drop>0?'최근 근육이 줄어서':'체크한 몸 신호가 있어서'} 안전 상한을 한 단계 낮췄어요.`);
       if(capNote) cmp.push(capNote);
       $('mCompare').innerHTML=cmp.join('<br>');
     } else if(dir>0){
@@ -1568,7 +1604,8 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     if(bmrIn) det.push(['기초대사량 (직접 입력)',`${fmt(bmrIn)} kcal`]);
     else if(bf&&mifflin) det.push(['기초대사량 (두 공식 범위)',`${fmt(Math.min(mifflin,katch))}~${fmt(Math.max(mifflin,katch))} kcal`]);
     else det.push(['기초대사량 (Mifflin-St Jeor)',`${fmt(bmr)} kcal`]);
-    det.push(['활동대사량 (TDEE)',`${fmt(tdee)} kcal`]);
+    det.push(['활동대사량 (공식)',`${fmt(tdeeF)} kcal`]);
+    if(hasLog) det.push(['유지 칼로리 (내 기록)',`${fmt(tdeeLog)} kcal${logOk?'':' · 공식과 차이가 커서 안 씀'}`]);
     if(bf){det.push(['체지방 동원 이론적 한계',`${fmt(fm*53.5)}~${fmt(fm*65.5)} kcal`],['루아쌤 권장 적자 상한',`${fmt(fm*48.5)} kcal`])}
     $('mDetailRows').innerHTML=rows(det);
 
