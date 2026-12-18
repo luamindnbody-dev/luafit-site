@@ -6,109 +6,251 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>루아쌤의 루틴성형 1기 · 루아핏</title>
 <meta property="og:title" content="루아쌤의 루틴성형 1기 · 루아핏">
-<meta property="og:description" content="한 달 동안 함께하는 자기관리 루틴 · 2027년 1월 4일 시작">
+<meta property="og:description" content="의지 말고 시스템으로. 4주 습관 만들기 · 2027년 1월 4일 시작">
+<meta property="og:image" content="https://luafit.kr/img/routine/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&family=Gaegu:wght@700&display=swap">
 <style>
-:root{--olive:#6F7F5E;--deep:#36412B;--butter:#F4E890;--ivory:#F3F1E9;--muted:#6f7466;--line:#d6d3c4}
+:root{--olive:#6F7F5E;--deep:#36412B;--butter:#F4E890;--ivory:#F3F1E9;--muted:#6f7466;--line:#d6d3c4;--coral:#C9654A}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ivory);color:var(--deep);font-family:"Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all}
-header{background:var(--olive);color:var(--ivory);padding:22px 18px 26px;text-align:center}
-header a.home{display:inline-block;color:var(--butter);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:13px;padding:8px 14px;margin:-8px 0;border:1px solid rgba(244,232,144,.55)}
-header .soon{display:inline-block;margin-top:14px;background:var(--butter);color:var(--deep);font-size:12px;font-weight:700;padding:3px 10px}
-header .hand{font-family:Gaegu,cursive;color:var(--butter);font-size:20px;margin-top:8px}
-header h1{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.35;margin:2px 0 6px}
-header p{margin:0 auto;font-size:14px;opacity:.9;max-width:460px}
-main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
-.sec{background:#fff;border:1px solid var(--line);padding:16px 16px 12px;margin-bottom:14px}
-.sec h2{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.4;margin:0 0 8px}
+body{margin:0;background:var(--ivory);color:var(--deep);font-family:"Noto Sans KR",sans-serif;line-height:1.7;word-break:keep-all;padding-bottom:76px}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--olive)}
+.top a{color:var(--butter);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:13px;padding:6px 12px;border:1px solid rgba(244,232,144,.55)}
+.top span{color:var(--ivory);font-size:12px;opacity:.9}
+.hero{position:relative;background:#e9e6dc}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.hero-txt{background:var(--olive);color:var(--ivory);padding:24px 20px 28px}
+.badge{display:inline-block;background:var(--butter);color:var(--deep);font-size:12px;font-weight:700;padding:3px 10px}
+.hand{font-family:Gaegu,cursive;color:var(--butter);font-size:21px;margin-top:10px;line-height:1.3}
+h1{font-family:"Gowun Batang",serif;font-size:28px;line-height:1.38;margin:4px 0 10px}
+h1 em{font-style:normal;color:var(--butter)}
+.hero-txt p{margin:0;font-size:15px;opacity:.92}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(243,241,233,.3);margin-top:18px}
+.facts div{background:var(--olive);padding:8px 0}
+.facts b{display:block;font-size:18px}
+.facts span{font-size:12px;opacity:.85}
+section{padding:34px 20px}
+section.alt{background:#fff}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--olive)}
+h2{font-family:"Gowun Batang",serif;font-size:23px;line-height:1.42;margin:4px 0 14px}
+h2 mark{background:linear-gradient(transparent 58%,var(--butter) 58%);color:inherit}
+p.lead{margin:0 0 14px;font-size:15px;color:#4a5340}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{background:#fff;border:1px solid var(--line);padding:12px 14px 12px 40px;position:relative;font-size:15px}
+.checks li::before{content:"";position:absolute;left:14px;top:16px;width:14px;height:14px;border:2px solid var(--olive)}
+.quote{background:var(--butter);padding:16px 18px;font-family:"Gowun Batang",serif;font-size:19px;line-height:1.5;margin:18px 0 0}
+.ph{margin:16px 0 6px;border:1px solid var(--line)}
+.ph-note{font-size:11px;color:var(--muted);margin:0 0 4px;text-align:right}
+.sys{display:grid;gap:12px;margin-top:6px}
+.sys div{border-left:4px solid var(--olive);background:var(--ivory);padding:12px 14px}
+.sys b{display:block;font-size:16px}
+.sys span{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.flow div{background:#fff;border:1px solid var(--line);padding:14px}
+.flow i{font-style:normal;font-size:12px;font-weight:700;color:var(--olive)}
+.flow b{display:block;font-size:15px;line-height:1.45;margin-top:2px}
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:14px 0}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip img.wide{object-position:30% 50%}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px;text-align:center}
+.days div{background:var(--olive);color:var(--ivory);padding:8px 2px;font-size:12px;line-height:1.35}
+.days b{display:block;font-size:14px;color:var(--butter)}
+.wk{border:1px solid var(--line);background:#fff;margin-bottom:8px}
+.wk summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.wk summary::after{content:"+";font-size:18px;color:var(--olive)}
+.wk[open] summary::after{content:"−"}
+.wk ul{margin:0;padding:0 14px 12px;list-style:none;font-size:14px}
+.wk li{display:flex;gap:10px;padding:5px 0;border-top:1px dashed #e4e1d4}
+.wk li span{flex:0 0 26px;font-weight:700;color:var(--olive)}
+.daily{font-size:14px;background:var(--butter);padding:10px 14px;margin:12px 0 0}
 .gives{list-style:none;margin:0;padding:0}
-.gives li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #eceadf;font-size:15px}
+.gives li{display:flex;gap:12px;padding:12px 0;border-top:1px solid #eceadf;font-size:15px}
 .gives li:first-child{border-top:0}
+.gives .ic{flex:0 0 30px;height:30px;background:var(--ivory);display:grid;place-items:center;font-size:16px}
 .gives em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.coach{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.coach img{width:120px;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+.coach b{font-size:17px}
+.coach p{margin:4px 0 0;font-size:14px;color:#4a5340}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tags i{font-style:normal;font-size:12px;background:var(--ivory);border:1px solid var(--line);padding:1px 8px}
+.coach-say{margin:16px 0 0;font-size:15px;background:var(--ivory);padding:14px 16px}
+.price{background:#fff;border:2px solid var(--olive);padding:20px;text-align:center}
+.price .pl{font-size:13px;font-weight:700;color:var(--olive)}
+.price s{color:var(--muted);font-size:15px}
+.price .won{display:block;font-family:"Gowun Batang",serif;font-size:36px;line-height:1.2;margin:2px 0}
+.price .won small{font-size:16px}
+.price .off{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.sched{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:14px;text-align:left;border-top:1px solid var(--line);padding-top:14px}
+.sched dt{font-weight:700;color:var(--olive)}
+.sched dd{margin:0}
 ol.steps{margin:0;padding-left:20px;font-size:15px}
 ol.steps li{padding:5px 0}
-.theme{background:var(--butter);padding:12px 14px;font-size:14px;margin:0 0 14px}
-.theme span{display:block;font-size:12px;font-weight:700;color:var(--olive)}
-.theme b{display:block;font-size:16px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.plan{background:#fff;border:1px solid var(--line);padding:12px;text-align:center}
-.plan.best{border:2px solid var(--olive)}
-.plan .pl{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.plan b{display:block;font-size:20px;margin:2px 0}
-.plan .pm,.plan .zm{display:block;font-size:12px;color:var(--muted)}
-.sec ul{margin:0;padding-left:18px;font-size:14px}
-.sec ul li{padding:3px 0}
+.fine ul{margin:0;padding-left:18px;font-size:14px;color:#4a5340}
+.fine li{padding:3px 0}
+.fine h3{font-size:15px;margin:16px 0 4px}
 .cta{display:block;text-align:center;background:var(--olive);color:var(--ivory);text-decoration:none;font-weight:700;padding:15px;font-size:16px;margin:18px 0 8px}
 .note{font-size:13px;color:var(--muted);text-align:center;margin:0}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 16px 30px;line-height:1.7}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(243,241,233,.96);border-top:1px solid var(--line);padding:10px 16px;z-index:5}
+.bar .wrap{display:flex;gap:12px;align-items:center}
+.bar .p{font-size:12px;line-height:1.35;flex:0 0 auto}
+.bar .p b{display:block;font-size:17px}
+.bar a{flex:1;text-align:center;background:var(--olive);color:var(--ivory);text-decoration:none;font-weight:700;padding:12px;font-size:15px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:22px 16px 30px;line-height:1.7}
 footer a{color:inherit}
 </style>
 </head>
 <body>
-<header>
-  <a class="home" href="https://luafit.kr/">LUAFIT</a><br>
-  <span class="soon">12/20부터 신청 · 2027년 1월 4일 시작</span>
-  <div class="hand">루아쌤의 루틴성형</div>
-  <h1>한 달 동안 함께하는<br>자기관리 루틴</h1>
-  <p>버릴 습관 하나, 채울 습관 하나. 운동, 독서, 수면, 식단까지 내가 바꾸고 싶은 습관을 정하고, 평일 20분 루아쌤 운동 영상과 함께 매일 인증해요.</p>
-</header>
-<main>
-  <div class="sec">
-    <h2>이만큼 드려요</h2>
-    <ul class="gives">
-      <li><span>🏋️</span><span><b>평일 20분 루아쌤 운동 영상 제공</b><em>달마다 새 테마로 바뀌어요</em></span></li>
-      <li><span>💬</span><span><b>매니저의 매일 확언 · 응원 메시지</b></span></li>
-      <li><span>✅</span><span><b>매니저의 매일 습관 · 운동 인증 체크</b></span></li>
-      <li><span>📍</span><span><b>2주 차 중간 점검 + 마지막 날 완주 축하</b></span></li>
-      <li><span>🎁</span><span><b>완주 혜택</b><em>인증 빠진 날이 4일 이하면 완주예요. 다음 달 이어서 신청하면 10,000원 할인, 두 달 연속 완주하면 맞춤 루틴 가이드 PDF를 무료로 드려요.</em></span></li>
-    </ul>
+<div class="top"><a href="https://luafit.kr/">LUAFIT</a><span>루아쌤의 루틴성형</span></div>
+<div class="wrap">
+
+<div class="hero">
+  <img src="../img/routine/hero.jpg" alt="두 팔을 위로 뻗어 스트레칭하는 루아쌤">
+</div>
+<div class="hero-txt">
+  <span class="badge">1기 모집 · 12/20부터 신청</span>
+  <div class="hand">루아쌤의 루틴성형 1기</div>
+  <h1>운동을 그만두는 이유 1위,<br>의지 부족.<br><em>의지 말고 시스템</em>으로<br>하게 만들어 드려요</h1>
+  <p>4주 동안 같이 인증하고, 같이 체크하고, 같이 끝까지 가요.</p>
+  <div class="facts">
+    <div><b>1/4(월)~1/29(금)</b><span>4주 · 카톡 단체방</span></div>
+    <div><b>39,000원</b><span>1기 특가 · 정가 50,000원</span></div>
   </div>
+</div>
 
-  <div class="sec">
-    <h2>이렇게 진행해요</h2>
-    <ol class="steps">
-      <li><b>간단한 신청서</b> 닉네임, 이번 달 목표, 버릴 습관과 채울 습관을 적어요. (1~2분)</li>
-      <li><b>오픈채팅방 입장</b> 20명 정도의 소규모 방에서 닉네임으로 함께해요. 전화번호는 공개되지 않아요.</li>
-      <li><b>첫날: 나의 한 달 선언</b> 내가 바꿀 습관을 함께 선언하며 시작해요.</li>
-      <li><b>매일 인증</b> 하루 두 번 습관 인증, 평일에는 루아쌤 운동 영상을 따라 하고 운동 인증을 해요.</li>
-      <li><b>앞 2주: 버릴 습관 줄이기 · 뒤 2주: 채울 습관 굳히기</b></li>
-      <li><b>매달 첫 월요일 시작</b> 이어서 신청하면 두 달, 세 달로 습관을 더 단단하게 만들 수 있어요.</li>
-    </ol>
+<section>
+  <span class="eyebrow">혹시 나도?</span>
+  <h2>이런 분들 생각하면서 만들었어요</h2>
+  <ul class="checks">
+    <li>새해마다 운동 결심, 근데 3일 가면 잘 간 거예요</li>
+    <li>혼자 하면 "오늘만 쉬자"가 일주일이 돼요</li>
+    <li>뭘 해야 할지 몰라서 유튜브만 보다 끝나요</li>
+    <li>운동 초보라 처음부터 같이 해 줄 사람이 필요해요</li>
+    <li>운동 말고도 바꾸고 싶은 습관이 있어요 (잠, 폰, 야식…)</li>
+  </ul>
+  <p class="quote">의지가 약해서가 아니에요.<br>매일 하게 만드는 장치가 없었던 거예요.</p>
+</section>
+
+<section class="alt">
+  <span class="eyebrow">루틴성형이 하는 일</span>
+  <h2><mark>습관을 들이면</mark><br>포기하지 않게 돼요</h2>
+  <p class="lead">한 번 크게 결심하는 것보다, 매일 작게 하는 걸 4주 이어 가는 게 훨씬 오래가요. 그래서 혼자 버티지 않게 판을 짜 드려요.</p>
+  <img class="ph" src="../img/routine/together.jpg" alt="각자 집에서 같은 스트레칭을 하는 여성 네 명" loading="lazy">
+  <p class="ph-note">연출 이미지예요</p>
+  <div class="sys">
+    <div><b>① 매일 인증</b><span>하루 두 번 습관 인증, 평일엔 운동 인증까지. 단체방에 올리는 것만으로 "오늘도 했다"가 쌓여요.</span></div>
+    <div><b>② 매니저가 체크</b><span>누가 했는지 매니저가 매일 기록하고, 안 올라오면 먼저 연락해요. 빠지기 어려운 구조예요.</span></div>
+    <div><b>③ 오늘 할 운동이 정해져 있어요</b><span>평일마다 루아쌤 운동 영상이 나가요. 뭘 할지 고민하는 시간이 없어요.</span></div>
   </div>
+</section>
 
-  <p class="theme"><span>1월 테마</span><b>새해 습관 굳히기: 작심삼일 탈출 30일</b>운동 초보, 작심삼일러를 위한 한 달이에요.</p>
-
-  <div class="plans">
-    <div class="plan best"><span class="pl">1기 특가</span><b>39,000원</b><span class="pm">정가 50,000원</span></div>
-    <div class="plan"><span class="pl">신청 기간</span><b>12/20~31</b><span class="pm">1/1~1/3 안내·입장</span><span class="zm">진행 1/4(월)~1/29(금)</span></div>
+<section>
+  <span class="eyebrow">4주 흐름</span>
+  <h2>앞 2주는 버릴 습관 줄이기,<br>뒤 2주는 채울 습관 굳히기</h2>
+  <div class="flow">
+    <div><i>첫날</i><b>나의 한 달 선언</b></div>
+    <div><i>1~2주</i><b>버릴 습관 하나 줄이기</b></div>
+    <div><i>2주 차</i><b>중간 점검</b></div>
+    <div><i>3~4주</i><b>채울 습관 굳히기 + 마지막 날 완주 축하</b></div>
   </div>
-
-  <div class="sec">
-    <h2>꼭 확인해 주세요</h2>
-    <ul>
-      <li><b>최대 서비스 제공기간:</b> 결제일부터 1기 종료일(2027년 1월 29일)까지</li>
-      <li><b>결제:</b> 카카오톡 채널로 신청하시면 결제 링크를 보내 드려요. 카드와 간편결제를 쓸 수 있어요.</li>
-      <li>질환, 통증이 있거나 임신 중이면 참여 전에 의사와 상의해 주세요. 운동은 무리하지 않는 범위에서 진행해 주세요.</li>
-    </ul>
+  <div class="strip">
+    <img src="../img/routine/w-hip.jpg" alt="하체 운동 동작" loading="lazy">
+    <img class="wide" src="../img/routine/w-core.jpg" alt="매트 위 상체 들기 동작" loading="lazy">
+    <img src="../img/routine/w-stretch.jpg" alt="옆구리 스트레칭" loading="lazy">
   </div>
-
-  <div class="sec">
-    <h2>환불 규정</h2>
-    <ul>
-      <li>시작일(1/4) 전: 전액 환불</li>
-      <li>시작 후: 남은 진행 일수만큼 일할 계산해 환불해요.</li>
-      <li>루아핏 사정으로 프로그램을 운영하지 못하면 전액 환불해요.</li>
-      <li>환불 요청: luamindnbody@gmail.com 또는 카카오톡 채널 · 요청받은 날부터 3영업일 안에 처리해요.</li>
-    </ul>
+  <h2 style="font-size:19px;margin-top:22px">요일마다 주제가 있고,<br>주마다 조금씩 어려워져요</h2>
+  <div class="days">
+    <div><b>월</b>힙</div><div><b>화</b>상체·자세</div><div><b>수</b>코어</div><div><b>목</b>전신</div><div><b>금</b>유산소 + 스트레칭</div>
   </div>
+  <details class="wk" open><summary><span>1주 <small>1/4~</small></span></summary><ul>
+    <li><span>월</span>힙 제대로 쓰는 법</li><li><span>화</span>견갑골 10가지 + 호흡법</li><li><span>수</span>목·허리 안 아픈 복근 운동</li><li><span>목</span>하체 순환</li><li><span>금</span>전신 유산소 + 꿀잠 스트레칭</li></ul></details>
+  <details class="wk"><summary><span>2주 <small>1/11~</small></span></summary><ul>
+    <li><span>월</span>매트에서 하는 힙</li><li><span>화</span>등·어깨</li><li><span>수</span>복근 기초</li><li><span>목</span>스쿼트 100개</li><li><span>금</span>전신 유산소 + 골반 교정 스트레칭</li></ul></details>
+  <details class="wk"><summary><span>3주 <small>1/18~</small></span></summary><ul>
+    <li><span>월</span>힙밴드 힙 운동</li><li><span>화</span>등·어깨 (복습)</li><li><span>수</span>플랭크의 정석</li><li><span>목</span>하체 순환 (복습)</li><li><span>금</span>전신 유산소 + 아침 스트레칭</li></ul></details>
+  <details class="wk"><summary><span>4주 <small>1/25~</small></span></summary><ul>
+    <li><span>월</span>스쿼트·런지 정석</li><li><span>화</span>상체 통합</li><li><span>수</span>상·하복부 심화</li><li><span>목</span>전신</li><li><span>금</span>전신 유산소 + 굽은 어깨 스트레칭</li></ul></details>
+  <p class="daily"><b>매일 습관</b> 4주 내내 아침 스트레칭이나 꿀잠 스트레칭 중 하나, 하루 한 번</p>
+</section>
 
-  <a class="cta" href="https://pf.kakao.com/_tTWxeX/friend" target="_blank" rel="noopener">카카오톡 채널 친구 추가하고 신청하기 ↗</a>
+<section class="alt">
+  <span class="eyebrow">이만큼 드려요</span>
+  <h2>4주 동안 받는 것</h2>
+  <img class="ph" src="../img/routine/checkin.jpg" alt="운동 후 휴대폰으로 인증하는 여성" loading="lazy">
+  <p class="ph-note">연출 이미지예요</p>
+  <ul class="gives">
+    <li><span class="ic">🏋️</span><span><b>평일 루아쌤 운동 영상</b><em>요일별 주제, 주마다 난이도 업</em></span></li>
+    <li><span class="ic">💬</span><span><b>매니저의 매일 확언 · 응원 메시지</b></span></li>
+    <li><span class="ic">✅</span><span><b>매니저의 매일 습관 · 운동 인증 체크</b></span></li>
+    <li><span class="ic">📍</span><span><b>2주 차 중간 점검 + 마지막 날 완주 축하</b></span></li>
+    <li><span class="ic">🎁</span><span><b>완주 혜택</b><em>인증 빠진 날이 4일 이하면 완주예요. 다음 달 이어서 신청하면 10,000원 할인, 두 달 연속 완주하면 맞춤 루틴 가이드 PDF를 무료로 드려요.</em></span></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">누가 하나요</span>
+  <h2>루아쌤이 직접 짜고 같이 가요</h2>
+  <div class="coach">
+    <img src="../img/routine/coach.jpg" alt="루아쌤 정지혜" loading="lazy">
+    <div>
+      <b>루아쌤 정지혜</b>
+      <p>한국무용 전공<br>2012년부터 필라테스·교정운동 지도<br>한체대 운동건강관리 석사과정</p>
+      <div class="tags"><i>필라테스</i><i>NASM</i><i>요가</i><i>바레</i><i>인지행동</i></div>
+    </div>
+  </div>
+  <p class="coach-say">14년 동안 회원님들 보면서 느낀 건 하나예요. 끝까지 가는 사람은 의지가 센 사람이 아니라, 매일 하게 되는 환경에 있던 사람이었어요.</p>
+</section>
+
+<section class="alt" id="price">
+  <span class="eyebrow">가격 · 일정</span>
+  <h2>루틴성형 1기</h2>
+  <div class="price">
+    <span class="pl">1기 특가</span>
+    <span class="won">39,000<small>원</small><span class="off">22% 할인</span></span>
+    <s>정가 50,000원</s>
+    <dl class="sched">
+      <dt>신청</dt><dd>12/20(일)~12/31(목)</dd>
+      <dt>안내·입장</dt><dd>1/1~1/3, 오픈채팅방 (닉네임으로 참여, 전화번호 비공개)</dd>
+      <dt>진행</dt><dd>1/4(월)~1/29(금), 4주</dd>
+      <dt>인원</dt><dd>방마다 20명 정도</dd>
+    </dl>
+  </div>
+  <a class="cta" href="https://pf.kakao.com/_tTWxeX/friend" target="_blank" rel="noopener">카카오톡 채널로 신청하기 ↗</a>
   <p class="note">채널에 "루틴성형 1기"라고 남겨 주세요.</p>
-</main>
+  <h3 style="font-size:16px;margin:26px 0 8px">신청 방법</h3>
+  <ol class="steps">
+    <li><b>카카오톡 채널로 신청</b> 채널 친구 추가 후 "루틴성형 1기"라고 남겨 주세요.</li>
+    <li><b>결제</b> 채널로 결제 링크를 보내 드려요. 카드와 간편결제를 쓸 수 있어요.</li>
+    <li><b>간단한 신청서</b> 닉네임, 이번 달 목표, 버릴 습관과 채울 습관을 적어요. (1~2분)</li>
+    <li><b>입장</b> 1/1~1/3에 단체방 입장 안내를 드려요.</li>
+  </ol>
+</section>
+
+<section class="fine">
+  <span class="eyebrow">꼭 확인해 주세요</span>
+  <h3>안내</h3>
+  <ul>
+    <li><b>최대 서비스 제공기간:</b> 결제일부터 1기 종료일(2027년 1월 29일)까지</li>
+    <li>질환, 통증이 있거나 임신 중이면 참여 전에 의사와 상의해 주세요. 운동은 무리하지 않는 범위에서 진행해 주세요.</li>
+  </ul>
+  <h3>환불 규정</h3>
+  <ul>
+    <li>시작일(1/4) 전: 전액 환불</li>
+    <li>시작 후: 남은 진행 일수만큼 일할 계산해 환불해요.</li>
+    <li>루아핏 사정으로 프로그램을 운영하지 못하면 전액 환불해요.</li>
+    <li>환불 요청: luamindnbody@gmail.com 또는 카카오톡 채널 · 요청받은 날부터 3영업일 안에 처리해요.</li>
+  </ul>
+</section>
+
+</div>
 <footer>
   상호 루아핏 · 대표자 정지혜 · 사업자등록번호 892-10-01713<br>
   주소 경기도 용인시 수지구 용구대로2790번길 7, 302-가86(죽전동, 프라임조명)<br>
   전화 <a href="tel:05055890505">0505-589-0505</a> · 이메일 luamindnbody@gmail.com
 </footer>
+<div class="bar"><div class="wrap"><div class="p">1기 특가<b>39,000원</b></div><a href="#price">신청하기</a></div></div>
 </body>
 </html>
