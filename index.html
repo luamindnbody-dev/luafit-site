@@ -51,6 +51,14 @@ summary h3 .nw{display:none}details.card:has(h3 .nw) summary .tag{position:relat
 #routine .rt-cbt b.nb{color:#fff}
 #routine .rt-now{display:inline-block;margin-top:4px;font-size:20px;font-weight:700;color:#fff}
 #routine summary .btn{display:table;margin:14px auto 2px;font-size:15px;padding:9px 20px}
+@media (min-width:761px){
+#routine summary{grid-template-columns:minmax(260px,40%) 1fr;column-gap:36px;padding:0 32px 0 0;align-items:center}
+#routine summary>*{grid-column:2}
+#routine .rt-cardph{grid-column:1;grid-row:1/span 7;align-self:stretch;height:auto;min-height:460px;margin:0;background-position:center 20%}
+#routine summary .soon{margin-top:28px}
+#routine summary .btn{margin-bottom:28px}
+}
+
 
 .rt-ban{display:grid;grid-template-columns:1fr 1fr;background:var(--olive);color:#F3F1E9;text-decoration:none;max-width:1040px;margin:0 auto}
 .rt-ph{background:url(img/routine/hero.jpg) center 20%/cover no-repeat;min-height:260px}
