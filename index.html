@@ -1427,6 +1427,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     window.__freeF=function(k){bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));rows.forEach(r=>r.dataset.off=(k==='all'||r.dataset.cat.split(' ').includes(k))?'':'1');const L=document.getElementById('freeList');L.dataset.open='';window.__lim(L)};
     bs.forEach(b=>b.addEventListener('click',()=>window.__freeF(b.dataset.k)));})();
   addEventListener('hashchange',route); route();
+  document.querySelectorAll('details.coach .more').forEach(b=>b.addEventListener('click',e=>{const d=b.closest('details');if(d.open){e.preventDefault();const t=d.querySelector('.plans')||d.querySelector('.coach-body');t&&t.scrollIntoView({behavior:'smooth',block:'center'})}}));
   document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.getAttribute('href').slice(1));if(d&&location.hash===a.getAttribute('href')){e.preventDefault();d.open=true;d.scrollIntoView({block:'start'})}}));
 
 
