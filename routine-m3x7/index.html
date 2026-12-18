@@ -25,6 +25,8 @@ img{display:block;max-width:100%}
 .hand{font-family:Gaegu,cursive;color:var(--butter);font-size:21px;margin-top:10px;line-height:1.3}
 h1{font-family:"Gowun Batang",serif;font-size:28px;line-height:1.38;margin:4px 0 10px}
 h1 em{font-style:normal;color:var(--butter)}
+.hero-txt p.sub{font-family:"Gowun Batang",serif;font-size:21px;opacity:1;margin:0 0 6px}
+.hero-txt p.sub em{font-style:normal;color:var(--butter)}
 .hero-txt p{margin:0;font-size:15px;opacity:.92}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(243,241,233,.3);margin-top:18px}
 .facts div{background:var(--olive);padding:8px 0}
@@ -50,6 +52,13 @@ p.lead{margin:0 0 14px;font-size:15px;color:#4a5340}
 .sys div{border-left:4px solid var(--olive);background:var(--ivory);padding:12px 14px}
 .sys b{display:block;font-size:16px}
 .sys span{font-size:14px;color:var(--muted)}
+.why{display:grid;gap:12px}
+.why>div{background:#fff;border:1px solid var(--line);padding:16px}
+.why i{font-style:normal;font-family:"Gowun Batang",serif;font-size:22px;color:var(--olive)}
+.why>div>b{display:block;font-size:17px;margin:2px 0 6px}
+.why p{margin:0;font-size:14px;color:#4a5340}
+.why small{display:block;font-size:11px;color:var(--muted);margin-top:8px}
+.why em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--olive);background:var(--butter);padding:6px 10px;margin-top:10px}
 .flow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .flow div{background:#fff;border:1px solid var(--line);padding:14px}
 .flow i{font-style:normal;font-size:12px;font-weight:700;color:var(--olive)}
@@ -117,8 +126,9 @@ footer a{color:inherit}
 <div class="hero-txt">
   <span class="badge">1기 모집 · 12/20부터 신청</span>
   <div class="hand">루아쌤의 루틴성형 1기</div>
-  <h1>운동을 그만두는 이유 1위,<br>의지 부족.<br><em>의지 말고 시스템</em>으로<br>하게 만들어 드려요</h1>
-  <p>4주 동안 같이 인증하고, 같이 체크하고, 같이 끝까지 가요.</p>
+  <h1>매번 실패?<br>또 의지 탓?</h1>
+  <p class="sub"><em>힘들지 않게</em> 습관을 만들어 드립니다</p>
+  <p>4주 뒤, 달라진 나를 만나요.</p>
   <div class="facts">
     <div><b>1/4(월)~1/29(금)</b><span>4주 · 카톡 단체방</span></div>
     <div><b>39,000원</b><span>1기 특가 · 정가 50,000원</span></div>
@@ -148,6 +158,16 @@ footer a{color:inherit}
     <div><b>① 매일 인증</b><span>하루 두 번 습관 인증<br>평일 운동 인증<br>단톡방에 올려서 동기부여</span></div>
     <div><b>② 매니저가 체크</b><span>매일 인증 기록<br>인증 안 올라오면 먼저 연락<br>빠지기 어려운 구조</span></div>
     <div><b>③ 오늘 할 운동이 정해져 있음</b><span>평일마다 루아쌤 운동 영상<br>뭘 할지 고민할 필요 없음</span></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">왜 같이 해야 할까</span>
+  <h2>혼자 할 때랑<br>이게 달라요</h2>
+  <div class="why">
+    <div><i>01</i><b>기록하고 보여 주면 더 잘 지켜요</b><p>목표를 향해 잘 가고 있는지 확인하게 한 실험 138개(약 2만 명)를 모아 봤더니, 확인을 자주 할수록 목표를 더 잘 이뤘대요. 특히 <b>종이·앱에 적을 때</b>, 그리고 <b>남에게 보여 줄 때</b> 효과가 더 컸습니다.</p><small>출처: Harkin 외, Psychological Bulletin 2016 (138개 실험 메타분석)</small><em>→ 루틴성형에서는 매일 단톡방 인증</em></div>
+    <div><i>02</i><b>같이 하면 끝까지 가요</b><p>감량 프로그램에 혼자 온 사람과 친구 3명이랑 같이 온 사람을 비교한 실험이에요. 혼자 온 그룹은 76%가 끝까지 했고, 같이 오고 서로 응원하는 법까지 배운 그룹은 <b>95%</b>가 끝까지 했어요. 뺀 체중을 6개월 뒤까지 지킨 사람도 24% → <b>66%</b>.</p><small>출처: Wing &amp; Jeffery, J Consult Clin Psychol 1999 (166명 무작위 실험)</small><em>→ 루틴성형에서는 20명이 같은 날 시작해서 같은 날 끝</em></div>
+    <div><i>03</i><b>4주 뒤에 남는 것</b><p>몸무게 숫자 말고, 매일 하는 행동 하나<br>요일별로 따라 할 운동 루틴 한 세트<br>"나도 하는 사람이네" 하는 감각</p></div>
   </div>
 </section>
 
@@ -203,7 +223,7 @@ footer a{color:inherit}
       <div class="tags"><i>필라테스</i><i>NASM</i><i>요가</i><i>바레</i><i>인지행동</i></div>
     </div>
   </div>
-  <p class="coach-say">14년 동안 회원님들 보면서 느낀 건 하나예요. 끝까지 가는 사람은 의지가 센 사람이 아니라, 매일 하게 되는 환경에 있던 사람이었어요.</p>
+  <p class="coach-say">끝까지 가는 사람은 의지로 몰아붙이는 사람이 아니라, 매일 할 수밖에 없는 시스템을 만든 사람이었어요.</p>
 </section>
 
 <section class="alt" id="price">
