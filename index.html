@@ -34,6 +34,18 @@ body.nav-open .nav-dim{opacity:1;pointer-events:auto}
 .hero-cta .btn{position:relative;overflow:visible}.hero-cta .nw{position:absolute;top:-12px;right:-4px;transform:rotate(8deg);font-style:normal;font-size:12px;font-weight:700;color:#E07B2E;margin:0;line-height:1;white-space:nowrap;pointer-events:none}@media (max-width:760px){.hero-cta .nw{top:4px;right:5px;transform:none;font-size:10px}}
 summary h3 .nw{display:none}details.card:has(h3 .nw) summary .tag{position:relative;overflow:visible}details.card:has(h3 .nw) summary .tag::before{content:"";position:absolute;top:-11px;right:-10px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 C11 6 14 9 20 10 C14 11 11 14 10 20 C9 14 6 11 0 10 C6 9 9 6 10 0Z' fill='%23E8A33A'/%3E%3C/svg%3E") center/contain no-repeat}details.card:has(h3 .nw) summary .tag::after{content:"NEW";position:absolute;top:-24px;right:-14px;font-size:10px;font-weight:700;letter-spacing:.3px;color:#E07B2E;transform:rotate(-6deg);white-space:nowrap}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) details.card summary .tag::after{color:#F4E890}}:root[data-theme="dark"] details.card summary .tag::after{color:#F4E890}#tipMore{margin-top:4px}
 .kban{margin:0;padding:10px 12px;border:1px dashed #C9C3A8;background:var(--surface);font-size:13px}.kban a{display:inline-block;margin-left:4px;background:#FEE500;color:#191919;font-weight:700;padding:3px 9px;text-decoration:none}
+
+/* 루틴성형 1기 모집 배너 (2026-12-18) */
+.rt-ban{display:grid;grid-template-columns:1fr 1fr;background:var(--olive);color:#F3F1E9;text-decoration:none;max-width:1040px;margin:0 auto}
+.rt-ph{background:url(img/routine/hero.jpg) center 20%/cover no-repeat;min-height:260px}
+.rt-tx{display:grid;gap:8px;padding:28px 24px;align-content:center}
+.rt-badge{justify-self:start;background:var(--butter);color:var(--olive-deep);font-size:12px;font-weight:700;padding:3px 10px}
+.rt-hand{font-family:var(--f-hand);color:var(--butter);font-size:20px}
+.rt-h{font-family:var(--f-display);font-size:30px;line-height:1.3;font-weight:400}
+.rt-sub{font-family:var(--f-display);font-size:18px}.rt-sub em{font-style:normal;color:var(--butter)}
+.rt-meta{font-size:13px;opacity:.92}.rt-meta s{opacity:.7}
+.rt-go{justify-self:start;margin-top:6px;background:var(--butter);color:var(--olive-deep);font-weight:700;font-size:15px;padding:10px 16px}
+@media (max-width:760px){.rt-ban{grid-template-columns:1fr}.rt-ph{min-height:220px;background-position:center 12%}.rt-tx{padding:22px 20px 26px}.rt-go{justify-self:stretch;text-align:center}}
 </style></head><body>
 <title>루아핏 홈</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 38 72 72'%3E%3Ccircle cx='52' cy='74' r='36' fill='%23F4E890'/%3E%3Cpath d='M52 100 L52 72' stroke='%233F4A35' stroke-width='4'/%3E%3Cpath d='M52 73 C52 58 62 48 76 48 C76 63 66 73 52 73 Z' fill='%233F4A35'/%3E%3C/svg%3E">
@@ -501,6 +513,17 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
 <main>
 <!-- HOME -->
 <section class="view" id="v-home" data-view="home">
+  <a class="rt-ban" href="/routine-m3x7/">
+    <div class="rt-ph"></div>
+    <div class="rt-tx">
+      <span class="rt-badge">1기 모집 · 12/20부터 신청 · 20명</span>
+      <span class="rt-hand">루아쌤의 루틴성형 1기</span>
+      <b class="rt-h">매번 실패?<br>또 의지 탓?</b>
+      <span class="rt-sub"><em>힘들지 않게</em> 습관을 만들어 드립니다</span>
+      <span class="rt-meta">1/4(월)~1/29(금) 4주 · <b>39,000원</b> <s>50,000원</s></span>
+      <span class="rt-go">4주 루틴성형 보러 가기 →</span>
+    </div>
+  </a>
   <div class="hero"><div class="wrap hero-in">
     <div class="hero-txt">
       <span class="en">EXERCISE · DIET · HABIT</span>
@@ -1390,7 +1413,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
 </section>
 </main>
 
-<a class="mcta" id="mcta" href="#store">루아쌤 코칭 프로그램 보기 →</a>
+<a class="mcta" id="mcta" href="/routine-m3x7/">루틴성형 1기 모집 중 · 39,000원 →</a>
 <footer><div class="wrap"><span>© 루아핏 LUAFIT · BY 루아쌤</span><span><a href="https://www.instagram.com/luafit_healthylife/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">인스타그램 @luafit_healthylife</a>에서 더 많은 정보를 만나 보세요</span><p class="bizq"><b>비즈니스 문의 · 협찬 · 강의</b><a href="mailto:luamindnbody@gmail.com?subject=%5B%EB%A3%A8%EC%95%84%ED%95%8F%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AC%B8%EC%9D%98%5D">luamindnbody@gmail.com</a></p><p class="flinks"><a href="#tips">논문·칼럼</a><a href="#free">무료 자료</a><a href="#store">프로그램</a><a href="#refund">환불정책</a><a href="#privacy">개인정보처리방침</a><a href="#terms">이용약관</a></p><p class="biz">상호 루아핏 · 대표자 정지혜 · 사업자등록번호 892-10-01713 · 주소 경기도 용인시 수지구 용구대로2790번길 7, 302-가86(죽전동, 프라임조명) · 전화 <a href="tel:05055890505">0505-589-0505</a> · 이메일 <a href="mailto:luamindnbody@gmail.com">luamindnbody@gmail.com</a> · 통신판매업 신고: 간이과세자 신고 면제</p></div></footer>
 
 <script>
