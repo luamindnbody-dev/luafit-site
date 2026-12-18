@@ -1401,7 +1401,7 @@ footer .bizq a{color:var(--accent-ink);font-weight:700;font-size:15px;text-decor
     let h=(location.hash||'#home').slice(1), item=null, toPapers=false;
     if(h==='papers'){h='tips';toPapers=true}
     if(h==='speed') h='calc';
-    if(h==='program') h='guide';
+    if(h==='program') h='routine';
     let freeK=null; const FK={'free-app':'앱','free-sheet':'기록지','free-calc':'계산기'}; if(FK[h]){freeK=FK[h];h='free'}
     const el=h&&document.getElementById(h);
     if(el&&el.tagName==='DETAILS'){item=el;h=el.closest('.view').dataset.view}
