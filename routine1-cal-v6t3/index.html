@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>루틴성형 1기 운동 달력 · 루아핏</title>
+<meta property="og:title" content="루틴성형 1기 운동 달력 · 루아핏">
+<meta property="og:description" content="1/4~1/29 · 날짜를 누르면 그날 운동 영상으로 바로 가요">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 7일방 달력(7days-x4c9)과 같은 모양. 1월 4주(1/4~1/31), 평일 칸을 누르면 그날 영상. 금요일은 유산소·스트레칭 두 칸. 운동을 바꿀 때는 아래 V(영상)와 W(주별 표)만 고치기 */
+:root{color-scheme:light;--bg:#F3F1E9;--paper:#FFFFFF;--ink:#36412B;--muted:#9A9F8E;--line:#E4E0D2;--sage:#6F7F5E;--butter:#F4E890}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",Pretendard,-apple-system,sans-serif;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:28px 14px 48px}
+.kick{font-size:13px;color:var(--sage);font-weight:700;text-align:center}
+h1{font-family:"Gowun Batang",serif;font-size:clamp(26px,7vw,32px);text-align:center;margin:4px 0 4px;line-height:1.25}
+.lead{color:#6E7463;font-size:14px;text-align:center;margin:0 0 18px}
+.calendar{background:var(--paper);box-shadow:0 1px 0 var(--line),0 10px 28px rgba(54,65,43,.08)}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;padding:16px 16px 12px;border-bottom:2px solid var(--ink)}
+.mhead b{font-family:"Gowun Batang",serif;font-size:40px;line-height:1}
+.mhead span{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--sage)}
+.wd,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd div{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:8px 0 6px}
+.wd div:nth-child(6){color:#6F8FA8}.wd div:nth-child(7){color:#C0705A}
+.wk{border-top:1px solid var(--line)}
+.c{min-height:112px;padding:6px 4px 6px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted)}
+.c:first-child{border-left:0}
+.c .n{font-family:"Gowun Batang",serif;font-size:18px;line-height:1;align-self:flex-start;padding-left:3px}
+.c.on{color:var(--ink);background:#FBFAF4}
+.c.on .n{font-size:24px;font-weight:700}
+.c .th{width:100%;aspect-ratio:1;margin-top:8px;overflow:hidden;background:var(--line);position:relative}
+.c .th img{width:100%;height:100%;object-fit:cover;display:block}
+.c .lb{font-size:11.5px;font-weight:700;margin-top:5px;color:var(--sage);text-align:center;line-height:1.2}
+.c.today{background:var(--butter)}
+.c.today .lb{color:var(--ink)}
+.c.past .th{opacity:.45}
+.c.past .n{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--sage)}
+.c.sat .n{color:#6F8FA8}.c.sun .n{color:#C0705A}
+.c.on.sat .n{color:#4E7393}.c.on.sun .n{color:#B05A43}
+.note{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:2px solid var(--ink);font-size:12.5px;color:#6E7463}
+.note i{font-style:normal;background:var(--butter);padding:0 6px;color:var(--ink);font-weight:700}
+.room{display:block;text-align:center;margin-top:18px;background:var(--sage);color:#fff;text-decoration:none;font-weight:700;padding:13px}
+.foot{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+a:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
+.c .two{width:100%;display:block;text-decoration:none;color:inherit}
+.c .two .th{display:block;aspect-ratio:4/3;margin-top:6px}
+.c .two .lb{display:block;margin-top:3px}
+.pre{display:flex;height:100%;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#6E7463;text-align:center}
+.c .off{font-size:11px;margin:auto 0;text-align:center;line-height:1.35}
+.wkh{font-family:"Gowun Batang",serif;font-size:22px;text-align:center;margin:26px 0 2px}
+.s{font-size:13px;color:#6E7463;margin:0 0 12px;text-align:center}
+details{margin-bottom:8px}
+summary{list-style:none;cursor:pointer;background:var(--paper);padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;box-shadow:0 1px 0 var(--line)}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:500;color:#6E7463;font-size:13px}
+summary:after{content:"+";color:var(--sage);margin-left:10px}
+details[open] summary:after{content:"–"}
+summary small{margin-left:auto}
+.it{display:flex;gap:12px;align-items:center;background:var(--paper);margin-top:6px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.it .im{width:118px;aspect-ratio:16/9;flex:none;overflow:hidden;background:var(--line)}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it .tx{padding:7px 10px 7px 0;min-width:0}
+.it .d{font-size:12px;font-weight:700;color:var(--sage)}
+.it .t{font-family:"Gowun Batang",serif;font-weight:700;font-size:16px;line-height:1.3;margin-top:1px}
+.it .m{font-size:12px;color:#6E7463;line-height:1.4}
+.it .m i{font-style:normal;background:var(--butter);color:var(--ink);padding:0 5px}
+.daily{background:var(--paper);margin-top:18px;padding:16px;box-shadow:0 1px 0 var(--line);text-align:center}
+.daily b{font-family:"Gowun Batang",serif;font-size:19px;display:block}
+.daily p{font-size:13px;color:#6E7463;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row a{border:1.5px solid var(--sage);color:var(--sage);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 4px;line-height:1.35}
+.row small{display:block;font-weight:500;font-size:12px}
+</style>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">루틴성형 1기 · 1/4(월) ~ 1/29(금)</div>
+  <h1>한 달 운동 달력</h1>
+  <p class="lead">날짜를 누르면 그날 운동 영상으로 바로 가요</p>
+  <div class="calendar">
+    <div class="mhead"><b>1</b><span>JANUARY 2027</span></div>
+    <div class="wd"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>
+    <div id="weeks"></div>
+    <div class="note"><span><i>노란 칸</i> 오늘</span><span>평일마다 한 칸씩</span></div>
+  </div>
+  <div class="daily"><b>매일 스트레칭 하나</b><p>아침이나 자기 전, 편한 때 하루 한 번</p>
+    <div class="row"><a id="am">아침 스트레칭<small>19분</small></a><a id="pm">꿀잠 스트레칭<small>11분</small></a></div></div>
+  <h2 class="wkh">주별 영상</h2>
+  <p class="s">주를 누르면 그 주 영상이 펼쳐져요</p>
+  <div id="list"></div>
+  <a class="room" href="../routine1-r8k2/">내 루틴 체크하러 가기</a>
+  <p class="foot">luafit · 루아쌤</p>
+</div>
+<script>
+/* 영상: [유튜브 id, 달력에 쓰는 짧은 이름, 제목, 분, 안내, 예약 공개일] */
+const V={
+ hip:["7NQNz7AG0_4","힙","엉덩이 자극 제대로 느끼기","31분"],
+ scap:["2VW8tFggMDk","날개뼈","목·어깨가 편해지는 날개뼈 운동","11분"],
+ abs:["vV8xPmvrZp4","복근","제대로 하는 복근 운동","23분"],
+ leg:["jb7ZhG5rH9g","다리 순환","붓고 피곤한 다리 순환 운동","28분"],
+ walk:["b7XKJP9rSH4","유산소","점프 없는 저중강도 유산소","24분"],
+ sleep:["_zUdgl16-hg","스트레칭","잠이 솔솔 오는 스트레칭","11분"],
+ mat1:["bYU-C4375EE","매트 힙","매트에서 하는 힙 운동","31분","30분 46초(라운드 2)까지만 해요","2026-12-26"],
+ mat2:["bYU-C4375EE","매트 힙","매트에서 하는 힙 운동 전체","44분","이번 주는 라운드 3까지 끝까지 해요","2026-12-26"],
+ sh1:["FAxtR7gbBxE","어깨 1편","어깨 안정화 운동","10분","가벼운 덤벨이나 물병 준비","2026-12-27"],
+ sh2:["7SBxx9TudOI","어깨 2편","어깨 라인 만들기","18분","가벼운 덤벨이나 물병 준비","2026-12-28"],
+ arm:["o8lCdC7Lsik","팔 3편","팔 라인 다듬기","21분","가벼운 덤벨이나 물병 준비","2026-12-29"],
+ squat:["9lRdQQoJlA4","스쿼트","스쿼트 100개 같이하기","13분"],
+ plank:["Dq6nLMG7y_Q","플랭크","플랭크의 정석","24분"],
+ cardio:["imcT3C3i_04","유산소","유산소 + 근력 한 번에","37분","힘들면 점프 없이 걸으면서 해요"],
+ morning:["qo-s-K4E4no","스트레칭","아침 운동 · 스트레칭","19분"],
+ vol:["Fe-37tl91tw","힙 볼륨","힙 볼륨 채우는 필수 기초","33분"],
+ abs100:["DS0P3uIcx88","복근 100","복근 운동 100개 같이하기","12분"],
+ round:["b1a8rK8ivoY","스트레칭","굽은 어깨 펴는 스트레칭","18분"]
+};
+/* 주별 표: 월 화 수 목 금(유산소, 스트레칭) */
+const W=[["hip","scap","abs","leg",["walk","sleep"]],["mat1","sh1","abs","squat",["walk","sleep"]],["mat2","sh2","plank","leg",["cardio","morning"]],["vol","arm","abs100","squat",["cardio","round"]]];
+const WD="월화수목금토일",p=n=>String(n).padStart(2,"0"),f=x=>x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate()),t=f(new Date());
+const url=k=>"https://www.youtube.com/watch?v="+V[k][0],day=k=>+V[k][5].slice(5,7)+"/"+ +V[k][5].slice(8),th=k=>`<img src="https://i.ytimg.com/vi/${V[k][0]}/mqdefault.jpg" alt=""${V[k][5]?` data-k="${k}" onload="wait(this)"`:""}>`;
+/* 예약 영상은 공개 전에 유튜브가 120px 회색 그림을 줌 → 공개일 글씨로 바꿔 보여 줌. 공개되면 사진이 저절로 나옴 */
+window.wait=m=>{if(m.naturalWidth<=120){const e=document.createElement("span");e.className="pre";e.textContent=day(m.dataset.k)+" 공개";m.replaceWith(e)}};
+const link=(k,cl,inner,l)=>`<a class="${cl}" href="${url(k)}"${l?` aria-label="${l}"`:""}>${inner}</a>`;
+const cur=Math.min(3,Math.max(0,Math.floor((new Date(t+"T00:00")-new Date(2027,0,4))/6048e5)));
+let cal="",list="";
+W.forEach((w,i)=>{cal+='<div class="wk">';list+=`<details${i===cur?" open":""}><summary>${i+1}주<small>1/${4+i*7} ~ 1/${8+i*7}</small></summary>`;
+ for(let d=0;d<7;d++){const num=4+i*7+d,ds="2027-01-"+p(num),st=ds===t?" today":ds<t?" past":"",n=`<span class="n">${num}</span>`;
+  if(d>4){cal+=`<div class="c${d===5?" sat":" sun"}${ds===t?" today":""}">${n}<span class="off">자율</span></div>`;continue}
+  const ks=[].concat(w[d]),cell=k=>`<span class="th">${th(k)}</span><span class="lb">${V[k][1]}</span>`,al=k=>`1월 ${num}일 ${V[k][2]} 영상 보기`;
+  cal+=ks.length===1?link(ks[0],"c on"+st,n+cell(ks[0]),al(ks[0])):`<div class="c on${st}">${n}${ks.map(k=>link(k,"two",cell(k),al(k))).join("")}</div>`;
+  ks.forEach(k=>{const v=V[k],soon=v[5]&&t<=v[5];list+=link(k,"it",`<span class="im">${th(k)}</span><span class="tx"><div class="d">1/${num} ${WD[d]}${ks.length>1&&i>0?" · 금토일 중 편한 하루":""}</div><div class="t">${v[2]}</div><div class="m">${v[3]}${v[4]?" · "+v[4]:""}${soon?` <i>${day(k)} 공개</i>`:""}</div></span>`)});
+ }
+ cal+="</div>";list+="</details>"});
+document.getElementById("weeks").innerHTML=cal;document.getElementById("list").innerHTML=list;
+document.getElementById("am").href=url("morning");document.getElementById("pm").href=url("sleep");
+</script>
+</body>
+</html>
