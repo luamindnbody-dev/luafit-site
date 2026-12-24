@@ -104,7 +104,7 @@ const V={
  walk:["b7XKJP9rSH4","유산소","점프 없는 저중강도 유산소","24분"],
  sleep:["_zUdgl16-hg","스트레칭","잠이 솔솔 오는 스트레칭","11분"],
  mat1:["bYU-C4375EE","매트 힙","매트에서 하는 힙 운동","31분","30분 46초(라운드 2)까지만 해요","2026-12-26"],
- mat2:["bYU-C4375EE","매트 힙","매트에서 하는 힙 운동 전체","44분","이번 주는 라운드 3까지 끝까지 해요","2026-12-26"],
+ mat2:["bYU-C4375EE","매트 힙","매트에서 하는 힙 운동","44분","이번엔 라운드 3까지 끝까지 해요","2026-12-26"],
  sh1:["FAxtR7gbBxE","어깨 1편","어깨 안정화 운동","10분","가벼운 덤벨이나 물병 준비","2026-12-27"],
  sh2:["7SBxx9TudOI","어깨 2편","어깨 라인 만들기","18분","가벼운 덤벨이나 물병 준비","2026-12-28"],
  arm:["o8lCdC7Lsik","팔 3편","팔 라인 다듬기","21분","가벼운 덤벨이나 물병 준비","2026-12-29"],
@@ -127,12 +127,14 @@ window.wait=m=>{if(m.naturalWidth<=120){const e=document.createElement("span");e
 const link=(k,cl,inner,l)=>!V[k][0]?`<div class="${cl}">${inner}</div>`:`<a class="${cl}" href="${url(k)}"${l?` aria-label="${l}"`:""}>${inner}</a>`;
 const cur=Math.min(3,Math.max(0,Math.floor((new Date(t+"T00:00")-new Date(2027,0,4))/6048e5)));
 let cal="",list="";
+/* 월~목에 같은 영상이 두 번째로 나오면 "복습"을 붙임 */
+const seen={},re={};W.forEach((w,i)=>w.slice(0,4).forEach((k,d)=>{const v=V[k][0];if(seen[v])re[i+"-"+d]=1;seen[v]=1}));
 W.forEach((w,i)=>{cal+='<div class="wk">';list+=`<details${i===cur?" open":""}><summary>${i+1}주<small>1/${4+i*7} ~ 1/${8+i*7}</small></summary>`;
  for(let d=0;d<7;d++){const num=4+i*7+d,ds="2027-01-"+p(num),st=ds===t?" today":ds<t?" past":"",n=`<span class="n">${num}</span>`;
   if(d>4){cal+=`<div class="c${d===5?" sat":" sun"}${ds===t?" today":""}">${n}<span class="off">자율</span></div>`;continue}
-  const ks=[].concat(w[d]),cell=k=>`<span class="th">${th(k)}</span><span class="lb">${V[k][1]}</span>`,al=k=>`1월 ${num}일 ${V[k][2]} 영상 보기`;
+  const rv=re[i+"-"+d],ks=[].concat(w[d]),cell=k=>`<span class="th">${th(k)}</span><span class="lb">${V[k][1]}${rv?"<br>복습":""}</span>`,al=k=>`1월 ${num}일 ${V[k][2]} 영상 보기`;
   cal+=ks.length===1?link(ks[0],"c on"+st,n+cell(ks[0]),al(ks[0])):`<div class="c on${st}">${n}${ks.map(k=>link(k,"two",cell(k),al(k))).join("")}</div>`;
-  ks.forEach(k=>{const v=V[k],soon=v[5]&&t<=v[5];list+=link(k,"it",`<span class="im">${th(k)}</span><span class="tx"><div class="d">1/${num} ${WD[d]}${ks.length>1&&i>0?" · 금토일 중 편한 하루":""}</div><div class="t">${v[2]}</div><div class="m">${[v[3],v[4]].filter(Boolean).join(" · ")}${soon?` <i>${day(k)} 공개</i>`:""}</div></span>`)});
+  ks.forEach(k=>{const v=V[k],soon=v[5]&&t<=v[5];list+=link(k,"it",`<span class="im">${th(k)}</span><span class="tx"><div class="d">1/${num} ${WD[d]}${ks.length>1&&i>0?" · 금토일 중 편한 하루":""}</div><div class="t">${v[2]}${rv?" (복습)":""}</div><div class="m">${[v[3],v[4]].filter(Boolean).join(" · ")}${soon?` <i>${day(k)} 공개</i>`:""}</div></span>`)});
  }
  cal+="</div>";list+="</details>"});
 document.getElementById("weeks").innerHTML=cal;document.getElementById("list").innerHTML=list;
