@@ -54,6 +54,12 @@ a:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
 .cp.y{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 .cp.ok{background:var(--sage);border-color:var(--sage);color:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid var(--sage);border-radius:0;background:#fff;cursor:pointer}
+.ck input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat}
+.ck input:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.ck b{display:block;font-size:12.5px;color:var(--sage)}
+.ck span{min-width:0;overflow-wrap:anywhere}
 .hr{border-top:1px dashed var(--line);margin:16px 0 4px}
 </style>
 <script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -79,8 +85,14 @@ a:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
     <div class="hr"></div>
     <h2 style="font-size:19px;margin-top:10px">오늘 올릴 말</h2>
     <div class="f"><label>낮 2시 전 · 몇 시에 할까요?</label><input id="when" placeholder="예: 저녁 9시"></div>
-    <button class="cp" data-c="will">"하겠다" 복사</button>
-    <div class="row"><button class="cp" data-c="did">"했다 ✅" 복사</button><button class="cp" data-c="tired">"지친 날 버전으로 했다 🌱" 복사</button></div>
+    <button class="cp" data-c="will">오늘 올릴 말 복사하기</button>
+    <div class="hr"></div>
+    <h2 style="font-size:19px;margin-top:10px">오늘 지킨 것</h2>
+    <p class="s">지킨 것만 체크하고 복사해서 방에 올려 주세요.</p>
+    <label class="ck"><input type="checkbox" data-k="d1"><span><b>나의 선언</b><i id="k1" style="font-style:normal"></i></span></label>
+    <label class="ck"><input type="checkbox" data-k="d2"><span><b>지친 날엔 이것만</b><i id="k2" style="font-style:normal"></i></span></label>
+    <label class="ck"><input type="checkbox" data-k="food"><span>먹은 것 기록</span></label>
+    <button class="cp" data-c="kept">오늘 지킨 것 복사하기</button>
   </div>
   <a class="room" href="https://open.kakao.com/o/gUx0AUZi">7일방 오픈채팅으로 가기</a>
   <p class="foot">luafit · 루아쌤</p>
@@ -106,12 +118,21 @@ let html="";for(let w=0;w<2;w++){html+='<div class="wk">';for(let k=0;k<7;k++){c
  html+="</div>"}
 document.getElementById("weeks").innerHTML=html;
 const K="lf7decl";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-["d1","d2","d3","when"].forEach(k=>{const el=document.getElementById(k);el.value=S[k]||"";el.addEventListener("input",()=>{S[k]=el.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const kept={d1:()=>(S.d1||"").trim()||"오늘 운동",d2:()=>(S.d2||"").trim()||"지친 날 버전으로 조금이라도",food:()=>"먹은 것 기록"};
+const names=()=>{document.getElementById("k1").textContent=kept.d1();document.getElementById("k2").textContent=kept.d2()};names();
+/* 체크는 날짜별로 저장: 다음 날 열면 빈칸으로 시작 */
+if(!S.chk||S.chk.date!==t)S.chk={date:t};
+document.querySelectorAll(".ck input").forEach(el=>{el.checked=!!S.chk[el.dataset.k];el.addEventListener("change",()=>{S.chk[el.dataset.k]=el.checked;save()})});
+["d1","d2","d3","when"].forEach(k=>{const el=document.getElementById(k);el.value=S[k]||"";el.addEventListener("input",()=>{S[k]=el.value;save();names()})});
 const ti=D.findIndex(d=>d[0]===t),dn=ti>=0?ti+1:(t<D[0][0]?1:7),dv=D[dn-1][3];
+const flash=(b,m)=>{b.dataset.o=b.dataset.o||b.textContent;b.textContent=m;clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("ok");b.textContent=b.dataset.o},1500)};
 document.querySelector(".decl").addEventListener("click",async e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c,v=x=>S[x]||"___";
- const txt=c==="decl"?`[7일방 선언]\n나는 ${v("d1")}\n지친 날엔 ${v("d2")}\n7일 뒤 나에게: ${v("d3")}`:c==="will"?`[${dn}일차 하겠다] ${S.when||"저녁 9시"}에 ${dv==="마지막 날 · 고르기"?"고른 영상":dv} 할게요 🙌`:c==="did"?`[${dn}일차] 했다 ✅ 먹은 것 기록 ✅`:`[${dn}일차] 지친 날 버전으로 했다 🌱`;
+ const done=Object.keys(kept).filter(k=>S.chk[k]);
+ if(c==="kept"&&!done.length){flash(b,"지킨 것을 먼저 체크해 주세요");return}
+ const txt=c==="decl"?`[7일방 선언]\n나는 ${v("d1")}\n지친 날엔 ${v("d2")}\n7일 뒤 나에게: ${v("d3")}`:c==="will"?`[${dn}일차 하겠다] ${S.when||"저녁 9시"}에 ${dv==="마지막 날 · 고르기"?"고른 영상":dv} 할게요 🙌`:`[${dn}일차 오늘 지킨 것]\n${done.map(k=>"✅ "+kept[k]()).join("\n")}`;
  try{await navigator.clipboard.writeText(txt)}catch(er){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}
- const o=b.textContent;b.classList.add("ok");b.textContent="복사했어요 · 방에 붙여 넣기";setTimeout(()=>{b.classList.remove("ok");b.textContent=o},1500)});
+ b.classList.add("ok");flash(b,"복사했어요 · 방에 붙여 넣기")});
 </script>
 </body>
 </html>
