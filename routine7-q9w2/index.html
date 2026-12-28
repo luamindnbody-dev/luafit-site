@@ -95,7 +95,6 @@ details.day summary::-webkit-details-marker{display:none}
 .gate .sbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border:1.5px solid var(--sage);background:var(--card);color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
 .gate .bbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;background:var(--butter);color:var(--on-butter);font:700 16px "Noto Sans KR",sans-serif;text-decoration:none}
 .gate ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
-.ochat{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;background:#FEE500;color:rgba(0,0,0,.85);font:700 15px "Noto Sans KR",sans-serif;text-decoration:none}
 .again{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
 </style>
 </head>
@@ -114,17 +113,21 @@ details.day summary::-webkit-details-marker{display:none}
 (function(){
 const W='https://luafit-kakao.jjjjcccx.workers.dev';
 const SELF='/routine7-q9w2/', BODYCHECK='/bodycheck-k7p3/', CH='https://pf.kakao.com/_tTWxeX/friend';
-const TYPES=['eat','move','rest','keep','good'];
+const META=['low','flex']; // 대사 유형: 내용은 meta-types.js, 친구 확인은 Worker가 아는 eat으로 한다
+const TYPES=['eat','move','rest','keep','good',...META];
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const gate=document.getElementById('gate');
 const ev=p=>{const g=window.goatcounter;if(g&&g.count){try{g.count({path:p,title:p,event:true})}catch(e){}}};
 
 let type=new URLSearchParams(location.search).get('type');
+const back=ls.get('luafit_back'); // 대사 유형으로 로그인하고 돌아온 경우
+if(type==='eat'&&META.includes(back)){type=back;history.replaceState(null,'',location.pathname+'?type='+type+location.hash)}
+ls.del('luafit_back');
 if(TYPES.includes(type))ls.set('luafit_type',type);else type=ls.get('luafit_type');
 if(!TYPES.includes(type))type=null;
 
 const KBTN='<button type="button" class="kbtn" id="klogin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58l-.95 3.48c-.08.3.26.54.52.37l4.15-2.75c.53.07 1.07.1 1.62.1 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 로그인하고 열기</button>';
-function login(){ev('7일 루틴 · 카카오 로그인 누름');location.href=W+'/login?ret='+encodeURIComponent(SELF+'?type='+type)}
+function login(){ev('7일 루틴 · 카카오 로그인 누름');const m=META.includes(type);if(m)ls.set('luafit_back',type);location.href=W+'/login?ret='+encodeURIComponent(SELF+'?type='+(m?'eat':type))}
 function show(html){gate.innerHTML='<div class="gate">'+html+'</div>';const k=document.getElementById('klogin');if(k)k.onclick=login}
 
 function needType(){
@@ -140,6 +143,10 @@ function failed(){
   show('<h2>잠시 연결이 안 돼요</h2><p>인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 카톡 채널로 알려 주세요.</p><button type="button" class="sbtn" onclick="location.reload()">다시 시도</button>');
 }
 
+// Worker가 주는 루틴의 다른 채널 운동 영상을 루아쌤 영상으로 바꿈 (수면 명상은 맞는 영상이 없어 그대로)
+const MINE={'21iOcDfoOGg':['스쿼트 100개 같이하기 · 루아쌤 (힘들면 10분만)','9lRdQQoJlA4'],'swRNeYw1JkY':['점프 없는 저중강도 유산소 · 루아쌤 (15분만 해도 돼요)','b7XKJP9rSH4'],'X2s3RZR8lPI':['잠이 솔솔 오는 스트레칭 · 루아쌤 (11분)','_zUdgl16-hg']};
+function myVideos(t){t.d.forEach(d=>{const m=d[9]&&MINE[d[9][1]];if(m){d[9]=m;d[1]=d[1].replace('전신 근력 영상','근력 영상')}})}
+function loadMeta(k){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=SELF+'meta-types.js';s.onload=()=>{const d=window.LUAFIT_META7&&window.LUAFIT_META7[k];d?ok(d):no()};s.onerror=no;document.head.appendChild(s)})}
 async function start(){
   if(!type)return needType();
   document.getElementById('again').hidden=false;
@@ -147,13 +154,14 @@ async function start(){
   const tok=ls.get('luafit_kakao');
   if(!tok)return needLogin();
   let r;
-  try{r=await fetch(W+'/routine?type='+type,{headers:{Authorization:'Bearer '+tok}})}catch(e){return failed()}
+  try{r=await fetch(W+'/routine?type='+(META.includes(type)?'eat':type),{headers:{Authorization:'Bearer '+tok}})}catch(e){return failed()}
   if(r.status===401){ls.del('luafit_kakao');return needLogin()}
   if(!r.ok)return failed();
-  let data;try{data=await r.json()}catch(e){return failed()}
+  let data;try{data=await r.json();if(META.includes(type))data=await loadMeta(type)}catch(e){return failed()}
   gate.innerHTML='';
   document.getElementById('lead').textContent='시작 전 체크부터 해요. 하루에 하나씩 펼쳐서 읽고, 다 했으면 오른쪽 칸을 눌러요. 적은 기록과 체크는 이 폰에 남아요.';
   ev('7일 루틴 · 열림 · '+data.t.name);
+  myVideos(data.t);
   render(data);
 }
 
@@ -189,14 +197,14 @@ const makeCard=async t=>{const s=st(t.id),v=s.decl.map(x=>(x||'').trim()),out=do
  c.fillStyle='#8C9C79';c.fillRect(0,0,W,330);
  c.fillStyle='#F4E890';c.fillRect(80,96,120,10);
  c.fillStyle='#FFFFFF';c.font='700 80px "Gowun Batang", serif';c.textBaseline='alphabetic';c.fillText('나의 7일 선언',80,200);
- c.fillStyle='#F4E890';c.font='700 36px "Noto Sans KR", sans-serif';c.fillText('12.25 – 12.31  ·  '+t.name,80,268);
+ c.fillStyle='#F4E890';c.font='700 36px "Noto Sans KR", sans-serif';c.fillText(t.name,80,268);
  const rows=[['7일 동안 할 것',v[0]+(v[0]?' 하기':'')],['이걸 하는 이유',v[1]||'______'],['힘든 날엔 이것만이라도',v[2]||'______']];
  const nm=((s.decl[3])||'').trim();let y=430;
  if(nm){c.fillStyle='#36412B';c.font='700 56px "Gowun Batang", serif';c.fillText('나, '+nm+'은(는)',80,420);y=520}
  rows.forEach(r=>{c.fillStyle='#F4E890';c.fillRect(80,y-30,12,38);c.fillStyle='#6F7F5E';c.font='700 34px "Noto Sans KR", sans-serif';c.fillText(r[0],108,y);
   c.fillStyle='#36412B';c.font='400 50px "Gowun Batang", serif';y=wrapT(c,r[1],80,y+80,920,64);
   c.fillStyle='#DEDACB';c.fillRect(80,y-30,920,3);y+=70});
- c.fillStyle='#6E7463';c.font='500 30px "Noto Sans KR", sans-serif';c.fillText('2026년 마지막, 루아샘과 함께하는 7일 루틴',80,H-110);
+ c.fillStyle='#6E7463';c.font='500 30px "Noto Sans KR", sans-serif';c.fillText('루아쌤과 함께하는 7일 루틴',80,H-110);
  c.fillStyle='#8C9C79';c.font='700 30px "Noto Sans KR", sans-serif';c.fillText('@luafit_healthylife',80,H-62);
  const url=cv.toDataURL('image/png');
  out.innerHTML=`<img src="${url}" alt="나의 7일 선언 카드"><p class="dm">저장이 안 되면 위 이미지를 길게 눌러 저장하거나, 이 페이지를 사파리·크롬으로 열어 주세요.</p>`;
@@ -208,12 +216,12 @@ const nav=document.getElementById('nav'),list=document.getElementById('list');
 nav.innerHTML=T.map(t=>`<a href="#${t.id}" data-t="${t.id}">${t.name}</a>`).join('');
 list.innerHTML=T.map(t=>`<section class="type" id="${t.id}"><div class="thead"><h2>${t.name}</h2><p>${t.sub}</p><div class="prog"><i id="p-${t.id}"></i></div><div class="pt" id="pt-${t.id}"></div></div>
 <div class="intro"><div class="lbl">왜 자꾸 무너질까</div><p>${t.why}</p><div class="lbl">7일 뒤 기대할 수 있는 것</div><p>${t.exp}</p><div class="lbl">준비물</div><ul>${t.prep.map(x=>`<li>${x}</li>`).join('')}</ul>${chkBox(t,'pre','시작 전 체크','지금의 나를 떠올리며 1~5 중에 골라요. 7일차에 다시 해서 비교해요.')}
-<div class="decl"><h3>나만의 7일 선언</h3><p class="dm">세 줄을 적고 선언 카드를 이미지로 저장해요. 1일차에 오픈채팅방에 올리고 다 같이 시작해요.</p>
+<div class="decl"><h3>나만의 7일 선언</h3><p class="dm">세 줄을 적고 선언 카드를 이미지로 저장해요. 잘 보이는 곳에 두고 1일차를 시작해요.</p>
 <label class="dl">나<input type="text" maxlength="12" data-dt="${t.id}" data-di="3" placeholder="이름이나 닉네임">은(는)</label>
 <label class="dl">7일 동안<input type="text" maxlength="30" data-dt="${t.id}" data-di="0" placeholder="예: 밥 먹고 10분 걷기">을(를) 하겠다</label>
 <label class="dl">이걸 하는 이유는<input type="text" maxlength="30" data-dt="${t.id}" data-di="1" placeholder="예: 올해는 내 몸을 챙기고 싶어서"></label>
 <label class="dl">힘든 날엔<input type="text" maxlength="30" data-dt="${t.id}" data-di="2" placeholder="예: 5분 걷기">만이라도 한다</label>
-<button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div><a class="ochat" href="https://open.kakao.com/o/gUx0AUZi" target="_blank" rel="noopener">12/25 같이 하는 오픈채팅방 들어가기 →</a><p class="dm">12/25(금)부터 7일, 다 같이 해요 (무료). 선언 카드는 1일차에 이 방에 올려요.</p></div></div>
+<button type="button" class="dsave" data-t="${t.id}">선언 카드 이미지로 저장</button><div class="dout" id="dout-${t.id}" aria-live="polite"></div></div></div>
 ${t.d.map((d,k)=>day(t,d,k)).join('')}
 <div class="cta"><b>7일 해냈어요. 혼자 이어가기 어렵다면, 1월 4일부터 루틴성형에서 4주 같이 해요.</b><p>매일 체크받으며 같이 하는 한 달 루틴이에요.</p><a href="/routine-m3x7/" target="_blank" rel="noopener">루틴성형 보러 가기</a></div></section>`).join('');
 const paint=()=>{T.forEach(t=>{const s=st(t.id);let n=0;

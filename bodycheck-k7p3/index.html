@@ -282,12 +282,12 @@ function comboType(a,b){const A=TYPES[a];
   dx:`당신의 다이어트를 무너뜨리는 건 <em>${NOUN[a]}</em>${jong(NOUN[a])?'과':'와'} <em>${NOUN[b]}</em>, 두 가지예요.`,
   quote:A.quote,
   why:`${A.why}<br><br>여기에 <b>${FIX[b]}</b>도 거의 같은 만큼 흔들리고 있어요. ${WHY2[b]} 둘을 한 번에 바꾸려 하면 둘 다 놓치기 쉬워요. <b>${FIX[a]}부터</b> 잡으세요. ${FIX[a]}${jong(FIX[a])?'이':'가'} 잡히면 ${FIX[b]}도 훨씬 쉽게 따라와요.`};}
-// 대사 유형: 첫 30일 액션과, 먼저 드릴 7일 루틴(7일 루틴은 기존 5유형만 있음)
+// 대사 유형: 첫 30일 액션과 함께 보일 문구
 const META={
   low:{label:'대사 저하',acts:['굶는 날 없애기. 하루 세 끼 시간부터 정하기','끼니마다 단백질을 손바닥 하나만큼 챙기기','주 2회 근력운동하고, 다음 날은 푹 쉬기'],
-    sub:'대사 저하 신호도 함께 보여요. 더 줄이기보다 끼니와 단백질부터 채우세요.',gift:'굶지 않고 제때 먹는 게 먼저라서'},
+    sub:'대사 저하 신호도 함께 보여요. 더 줄이기보다 끼니와 단백질부터 채우세요.'},
   flex:{label:'대사 유연성 저하',acts:['단 음료·빵 대신 채소, 단백질, 통곡물로 한 끼 바꾸기','밥 먹고 10분 걷기','주 2회 근력운동에, 숨이 살짝 차는 유산소 더하기'],
-    sub:'대사 유연성이 떨어진 신호도 함께 보여요. 칼로리보다 음식의 질부터 챙기세요.',gift:'먹는 것과 움직임을 같이 바꿔야 해서'}
+    sub:'대사 유연성이 떨어진 신호도 함께 보여요. 칼로리보다 음식의 질부터 챙기세요.'}
 };
 const FORCES={
   meal:{name:'식사 리듬',acts:['매일 비슷한 시간에 첫 끼 먹기','끼니마다 단백질 반찬 하나 먼저 챙기기','저녁 먹은 뒤엔 주방 불 끄기']},
@@ -300,32 +300,32 @@ const FORCES={
 const Y=id=>'https://www.youtube.com/watch?v='+id;
 const BODY=[
  {g:'라인',items:[
-  ['fat','전체 체지방','전신 칼로리 태우는 15분 유산소','Thankyou BUBU','swRNeYw1JkY'],
-  ['belly','뱃살·옆구리','뱃살 빠지는 운동 5가지','Thankyou BUBU','iOSYLKBk894'],
-  ['glute','처진 엉덩이','8분 힙업 운동','힙으뜸','Z_9WKzbQdyw'],
-  ['arm','팔뚝·등 군살','팔뚝살·등살 상체 루틴','Thankyou BUBU','54tTYO-vU2E'],
-  ['trap','솟은 승모근','승모근 줄이고 일자 어깨 만들기','자세요정','Ne2e0TwG5ww'],
-  ['swell','하체 붓기','붓기 빼는 전신 스트레칭','Thankyou BUBU','nOGT4lXlSHw']]},
+  ['fat','전체 체지방','유산소 + 근력 한 번에 (37분)','루아쌤','imcT3C3i_04'],
+  ['belly','뱃살·옆구리','복근 운동 100개 같이하기 (12분)','루아쌤','DS0P3uIcx88'],
+  ['glute','처진 엉덩이','엉덩이 자극 제대로 느끼기 (31분)','루아쌤','7NQNz7AG0_4'],
+  ['arm','팔뚝·등 군살','상체 라인 시리즈 1편 · 어깨 안정화 (10분)','루아쌤','FAxtR7gbBxE'],
+  ['trap','솟은 승모근','목·어깨가 편해지는 날개뼈 운동 (11분)','루아쌤','2VW8tFggMDk'],
+  ['swell','하체 붓기','붓고 피곤한 다리 순환 운동 (28분)','루아쌤','jb7ZhG5rH9g']]},
  {g:'체형',items:[
   ['pelvis','틀어진 골반','골반 균형 잡는 교정 루틴','SomiFit','nQlbDogfCpE'],
   ['tilt','골반 앞쪽 기울어짐','골반 전방경사 10분 루틴','자세요정','I9QDzf8-1Ns'],
-  ['round','말린 어깨','어깨 정렬 리셋 스트레칭','SomiFit','kvE_1FIJusM'],
-  ['kypho','굽은 등','굽은 등 펴는 상체 교정 운동','SomiFit','5kjKYj7Dyh0'],
-  ['neck','거북목·일자목','거북목 10분 교정 운동','자세요정','kgCj8UUEWjU'],
+  ['round','말린 어깨','굽은 어깨 펴는 스트레칭 (18분)','루아쌤','b1a8rK8ivoY'],
+  ['kypho','굽은 등','말린 어깨·굽은 등 풀기 (31분)','루아쌤','sT1W8cij8Ac'],
+  ['neck','거북목·일자목','굽은 어깨 펴는 스트레칭 (18분)','루아쌤','b1a8rK8ivoY'],
   ['uneven','어깨 높이가 다름','어깨·골반 불균형 10분 루틴','자세요정','2vnjQZ19k5I'],
   ['legs','O·X다리','O다리·X다리 원인과 교정 운동','자세요정','vmnGUxQcvvo']]},
  {g:'통증',pain:true,items:[
-  ['pShoulder','목·어깨 통증','목·어깨 통증 10분 스트레칭','하이닥','mUnSpfItRf0'],
+  ['pShoulder','목·어깨 통증','목·어깨가 편해지는 날개뼈 운동 (11분)','루아쌤','2VW8tFggMDk'],
   ['pBack','허리 통증','허리 통증을 줄이는 허리운동','연세사랑병원','f-mgnsrDWHg'],
   ['pKnee','무릎 통증','무릎 편해지는 초보 하체 루틴','관절사용설명서','YIaJWBmGSoc'],
   ['pWrist','손목 통증','손목·손가락 통증 10분 루틴','물리치료사 PT재석','mtg5Z3eZPE8']]},
  {g:'체력',items:[
-  ['breath','금방 지치고 숨이 참','기초체력 기르는 20분 유산소','빵느','OoytN1a8Klc'],
-  ['weak','무거운 걸 못 든다','10분 기본 전신 근력운동','빵느','21iOcDfoOGg']]},
+  ['breath','금방 지치고 숨이 참','점프 없는 저중강도 유산소 (24분)','루아쌤','b7XKJP9rSH4'],
+  ['weak','무거운 걸 못 든다','스쿼트 100개 같이하기 (13분)','루아쌤','9lRdQQoJlA4']]},
  {g:'마음',items:[
   ['anger','짜증이 자주 난다','화를 비워내는 명상','숨쉬는고래','JzPDVLdjLsg'],
-  ['tired','자도 피곤하고 무기력하다','피로를 푸는 데일리 전신 스트레칭','SomiFit','X2s3RZR8lPI'],
-  ['insom','잠들기 어렵다','꿀잠을 위한 수면 명상','에일린 mind yoga','K_LEbhHLCbk']]}
+  ['tired','자도 피곤하고 무기력하다','아침 운동 · 스트레칭 (19분)','루아쌤','qo-s-K4E4no'],
+  ['insom','잠들기 어렵다','잠이 솔솔 오는 스트레칭 (11분)','루아쌤','_zUdgl16-hg']]}
 ];
 const BODYMAP={};BODY.forEach(g=>g.items.forEach(it=>BODYMAP[it[0]]={name:it[1],vt:it[2],ch:it[3],id:it[4],pain:!!g.pain}));
 
@@ -454,7 +454,9 @@ function result(){
   const sel=[...picked].map(k=>BODYMAP[k]);
   const pains=sel.filter(b=>b.pain).map(b=>b.name);
   $('warn').innerHTML=pains.length?`<div class="warn"><b>${pains.join(', ')}</b>이 있다고 하셨어요. 통증이 심하거나, 저림·붓기가 있거나, 2주 넘게 계속되면 운동보다 병원 진료가 먼저예요. 영상은 아프지 않은 범위에서만 가볍게 따라 하세요.</div>`:'';
-  $('vids').innerHTML=sel.map(b=>`<a class="vid" href="${Y(b.id)}" target="_blank" rel="noopener"><div><div class="k">${b.name} · ${b.ch}</div><div class="t">${b.vt}</div></div><span class="go2">보기</span></a>`).join('');
+  // 같은 영상이 여러 고민에 걸리면 한 줄로 합친다
+  const vids=[];sel.forEach(b=>{const v=vids.find(x=>x.id===b.id);v?v.name+=', '+b.name:vids.push({...b})});
+  $('vids').innerHTML=vids.map(b=>`<a class="vid" href="${Y(b.id)}" target="_blank" rel="noopener"><div><div class="k">${b.name} · ${b.ch}</div><div class="t">${b.vt}</div></div><span class="go2">보기</span></a>`).join('');
   window._copy=`[루아핏 바디 리포트]\n유형: ${T.name}\n${T.quote}\n고민 부위: ${names.join(', ')}\n가장 비어 있는 힘: ${wn}\n첫 30일 액션:\n${acts.map((t,k)=>`${k+1}. ${t}`).join('\n')}`;
   const PRODS={
     guide:{n:'루틴 가이드 PDF',d:'설문을 바탕으로 칼로리·식단·운동·습관을 담은 맞춤 가이드. 혼자 해 볼 수 있는 분께 맞아요.',b:'맞춤 가이드 보기',u:'https://luafit.kr/#guide'},
@@ -466,13 +468,12 @@ function result(){
   else if(['keep','rest'].includes(top)||(combo&&['keep','rest'].includes(sec))||sc.cons<=2)rec='program';
   const order=[rec,...['guide','program','coach'].filter(k=>k!==rec)];
   $('prods').innerHTML=order.map(k=>{const P=PRODS[k];return `<div class="prod ${k===rec?'rec':''}">${k===rec?'<span class="badge">나에게 추천</span>':''}<b>${P.n}</b><p>${P.d}</p><a href="${P.u}" target="_blank" rel="noopener">${P.b}</a>${P.u2?`<a href="${P.u2}" target="_blank" rel="noopener">${P.b2}</a>`:''}</div>`}).join('');
-  // 대사 유형은 가장 가까운 기존 7일 루틴으로 연결
-  const gt=meta==='low'?'eat':meta==='flex'?(pct.eat>pct.move?'eat':'move'):top;
-  const G=`<span class="gtag">카톡 친구 선물</span><b>${meta?`${FIX[gt]} 7일 루틴`:`${TYPES[top].name}을 위한 7일 루틴`}</b><p>${meta?`${TYPES[meta].name}은 ${META[meta].gift} ${FIX[gt]} 루틴부터 드려요. `:combo?`복합형은 먼저 잡아야 할 ${TYPES[top].name} 루틴부터 드려요. `:''}하루 하나씩, 계속하기까지 정리된 7일 워크북이에요. 시작 전·후 체크로 내 변화도 비교해요.</p><a href="/routine7-q9w2/?type=${gt}">카톡 친구 확인하고 7일 루틴 보기</a><small>카카오 로그인 한 번이면 열려요 · 채널 친구가 아니면 그 자리에서 추가할 수 있어요</small>`;
+  const gt=meta||top;
+  const G=`<span class="gtag">카톡 친구 선물</span><b>${TYPES[gt].name}을 위한 7일 루틴</b><p>${!meta&&combo?`복합형은 먼저 잡아야 할 ${TYPES[top].name} 루틴부터 드려요. `:''}하루 하나씩, 계속하기까지 정리된 7일 워크북이에요. 시작 전·후 체크로 내 변화도 비교해요.</p><a href="/routine7-q9w2/?type=${gt}">카톡 친구 확인하고 7일 루틴 보기</a><small>카카오 로그인 한 번이면 열려요 · 채널 친구가 아니면 그 자리에서 추가할 수 있어요</small>`;
   $('gift1').innerHTML=G;$('gift2').innerHTML=G;
-  try{localStorage.setItem('luafit_type',gt)}catch(e){}
+  try{localStorage.setItem('luafit_type',gt);localStorage.removeItem('luafit_back')}catch(e){}
   $('gbar').href='/routine7-q9w2/?type='+gt;
-  giftSetup(meta?FIX[gt]:TYPES[top].name);
+  giftSetup(TYPES[gt].name);
   show('result');
 }
 let gio=null;
