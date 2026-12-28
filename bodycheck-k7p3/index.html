@@ -466,7 +466,7 @@ function result(){
   window._copy=`[루아핏 바디 리포트]\n유형: ${T.name}\n${T.quote}\n고민 부위: ${names.join(', ')}\n가장 비어 있는 힘: ${wn}\n첫 30일 액션:\n${acts.map((t,k)=>`${k+1}. ${t}`).join('\n')}`;
   const PRODS={
     guide:{n:'루틴 가이드 PDF',d:'설문을 바탕으로 칼로리·식단·운동·습관을 담은 맞춤 가이드. 혼자 해 볼 수 있는 분께 맞아요.',b:'맞춤 가이드 보기',u:'https://luafit.kr/#guide'},
-    program:{n:'루틴성형 · 2027년 1월 오픈',d:'한 달 동안 매일 체크받으며 함께하는 루틴. 자꾸 처음으로 돌아가는 분께 맞아요.',b:'오픈 알림 받기',u:'https://pf.kakao.com/_tTWxeX/friend'},
+    program:{n:'루틴성형 1기 · 1월 4일 시작',d:'한 달 동안 매일 체크받으며 함께하는 루틴. 자꾸 처음으로 돌아가는 분께 맞아요.',b:'루틴성형 보러 가기',u:'https://luafit.kr/routine-m3x7/'},
     coach:{n:'1:1 온라인 코칭',d:'설문·체형 사진·화상 미팅으로 시작해 운동·식단·습관을 1:1로 설계하고 다시 짜 드려요. 일정과 비용은 문의 주시면 안내해 드려요.',b:'카톡으로 문의하기',u:'https://pf.kakao.com/_tTWxeX/chat',b2:'인스타 DM으로 문의하기',u2:'https://ig.me/m/luafit_healthylife'}};
   const hasPain=[...picked].some(k=>BODYMAP[k].pain);
   let rec='guide';
