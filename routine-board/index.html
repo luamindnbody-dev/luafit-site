@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>루틴성형 후기 · 질문 게시판 · 루아핏</title>
+<meta property="og:title" content="루틴성형 후기 · 질문 게시판">
+<meta property="og:description" content="루틴성형 후기를 남기고, 궁금한 건 루아쌤에게 물어보세요.">
+<meta property="og:image" content="https://luafit.kr/img/routine/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--olive:#6F7F5E;--deep:#36412B;--butter:#F4E890;--ivory:#F3F1E9;--muted:#676c5d;--line:#d6d3c4;--coral:#B24F37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--deep);font-family:"Noto Sans KR",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--olive)}
+.top a{color:var(--butter);text-decoration:none;font-weight:700;font-size:13px}
+.top .logo{letter-spacing:.08em;padding:6px 12px;border:1px solid rgba(244,232,144,.55)}
+.wrap{max-width:560px;margin:0 auto;padding:26px 16px 50px}
+h1{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.4;margin:0 0 6px}
+.lead{margin:0 0 20px;font-size:15px;color:#4a5340}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--olive);margin-bottom:16px}
+.tabs button{border:0;background:#fff;padding:12px;font-weight:700;color:var(--olive)}
+.tabs button[aria-selected=true]{background:var(--olive);color:#fff}
+.gift{background:var(--butter);padding:14px 16px;margin-bottom:14px;font-size:14px}
+.gift b{display:block;font-size:16.5px}
+.btn{display:block;width:100%;border:0;background:var(--olive);color:#fff;font-weight:700;padding:14px;font-size:16px;text-align:center;text-decoration:none}
+.btn.line{background:#fff;color:var(--deep);border:1px solid var(--olive)}
+.btn:disabled{opacity:.55}
+form,.done{background:#fff;border:1px solid var(--line);padding:18px 16px;margin-bottom:18px}
+label.f,fieldset{display:block;margin:0 0 16px;padding:0;border:0;min-width:0}
+label.f>span,legend{display:block;font-size:14px;font-weight:700;margin-bottom:5px;padding:0}
+small{font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=password],textarea{width:100%;border:1px solid #aeb39f;background:#fff;padding:11px 12px;font-size:16px}
+textarea{min-height:130px;resize:vertical;display:block}
+:focus-visible{outline:3px solid #b9a93a;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stages label{position:relative}
+.stages input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.stages span{display:block;border:1px solid #aeb39f;text-align:center;padding:9px 0;font-size:14px}
+.stages input:checked+span{background:var(--olive);border-color:var(--olive);color:#fff;font-weight:700}
+.stages input:focus-visible+span{outline:3px solid #b9a93a}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:0 0 10px;line-height:1.6}
+.ck input{width:19px;height:19px;margin:2px 0 0;flex:none;accent-color:var(--olive)}
+.pics{display:flex;gap:8px;flex-wrap:wrap}
+.pics>*{width:84px;height:84px;position:relative}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pics .x{position:absolute;right:0;top:0;width:30px;height:30px;border:0;background:rgba(54,65,43,.85);color:#fff;font-size:17px;line-height:1}
+.addp{border:1px dashed var(--olive);display:grid;place-items:center;font-size:13px;color:var(--olive);cursor:pointer;text-align:center;line-height:1.4}
+.addp:focus-within{outline:3px solid #b9a93a}
+.addp input{position:absolute;opacity:0;width:1px;height:1px}
+.site{position:absolute;left:-9999px}
+.err{color:var(--coral);font-size:14px;font-weight:700;margin:10px 0 0}
+.err:empty{display:none}
+.done h2{font-family:"Gowun Batang",serif;font-size:20px;margin:0 0 6px}
+.done p{margin:0 0 12px;font-size:15px}
+.done .btn+.btn{margin-top:8px}
+.post{background:#fff;border:1px solid var(--line);padding:16px;margin-top:12px}
+.ad{display:inline-block;background:var(--butter);font-size:12px;font-weight:700;padding:2px 8px;margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.ph b{font-size:15px;color:var(--deep)}
+.tag{border:1px solid var(--olive);color:var(--olive);font-size:12px;padding:0 7px;font-weight:700}
+.tag.on{background:var(--olive);color:#fff}
+.body{white-space:pre-wrap;font-size:15px;margin:8px 0 0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.shots a{display:block;background:var(--ivory)}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.reply{border-left:4px solid var(--olive);background:var(--ivory);padding:11px 14px;margin-top:14px;font-size:15px;white-space:pre-wrap}
+.reply b{display:block;font-size:13px;color:var(--olive)}
+.act{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.act button{border:0;background:none;padding:5px 0;font-size:13px;color:var(--muted);text-decoration:underline}
+.pwbox{display:flex;gap:6px;margin-top:10px}
+.pwbox input{flex:1;min-width:0;padding:8px 10px}
+.pwbox button,.adm button{border:0;background:var(--olive);color:#fff;font-weight:700;padding:8px 14px;font-size:14px}
+.empty{text-align:center;color:var(--muted);font-size:15px;padding:38px 10px}
+.adm{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.adm textarea{min-height:76px;margin-bottom:8px}
+.adm div{display:flex;gap:6px;flex-wrap:wrap}
+.adm button.g{background:#fff;color:var(--deep);border:1px solid var(--olive)}
+.abar{background:var(--deep);color:#fff;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.abar .pwbox{margin-top:8px}
+.abar input{color:var(--deep)}
+.abar .err{color:#ffc9ba}
+.foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:30px}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="https://luafit.kr/">LUAFIT</a><a href="../routine-m3x7/">루틴성형 보기</a></div>
+<main class="wrap">
+  <h1>루틴성형<br>후기 · 질문 게시판</h1>
+  <p class="lead">4주 동안 달라진 점을 남겨 주세요.<br>궁금한 건 루아쌤이 직접 답해 드려요.</p>
+
+  <div class="abar" id="abar" hidden></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-review" data-type="review" aria-controls="list">후기 인증</button>
+    <button role="tab" id="t-question" data-type="question" aria-controls="list">질문</button>
+  </div>
+
+  <div class="gift" id="gift"><b>완주 후기를 남기면 1:1 맞춤 PDF를 드려요</b>4주를 완주하고 여기에 후기를 올린 뒤, 카카오톡 채널로 후기 번호를 보내 주세요.</div>
+
+  <div class="done" id="done" hidden tabindex="-1"></div>
+  <button class="btn" id="write" type="button"></button>
+
+  <form id="form" hidden novalidate>
+    <fieldset data-for="review"><legend>언제 쓰는 후기인가요?</legend>
+      <div class="stages" id="stages"></div></fieldset>
+    <label class="f"><span id="bodyLabel"></span><textarea name="body" maxlength="2000"></textarea></label>
+    <fieldset data-for="review"><legend>사진 <small>선택 · 3장까지 · 운동 인증샷, 루틴 앱 화면 등</small></legend>
+      <div class="pics" id="pics"></div></fieldset>
+    <div class="two">
+      <label class="f"><span>닉네임</span><input type="text" name="nick" maxlength="12" autocomplete="off" placeholder="단체방 닉네임"></label>
+      <label class="f"><span>비밀번호 <small>4자 이상</small></span><input type="password" name="pw" maxlength="30" autocomplete="new-password" placeholder="지울 때 필요해요"></label>
+    </div>
+    <label class="f" data-for="review"><span>참가 코드 <small>단체방 공지에 있어요</small></span><input type="text" name="code" maxlength="40" autocomplete="off" autocapitalize="off"></label>
+    <label class="ck" data-for="question"><input type="checkbox" name="secret"><span>비밀글로 올리기 <small>나와 루아쌤만 볼 수 있어요</small></span></label>
+    <label class="ck"><input type="checkbox" name="agree"><span id="agreeText"></span></label>
+    <label class="ck" data-for="review"><input type="checkbox" name="promo"><span>루아핏 인스타그램·홈페이지 홍보에 후기와 사진을 써도 좋아요 <small>(선택)</small></span></label>
+    <div class="site" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" id="send">올리기</button>
+    <p class="err" id="formErr" role="alert"></p>
+  </form>
+
+  <div id="list" role="tabpanel" aria-live="polite"></div>
+  <button class="btn line" id="more" type="button" hidden style="margin-top:14px">더 보기</button>
+  <p class="foot">아프거나 불편한 곳이 있으면 먼저 의사와 상의해 주세요.<br><a href="https://pf.kakao.com/_tTWxeX/chat" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a> · <a href="https://luafit.kr/#privacy">개인정보처리방침</a></p>
+</main>
+
+<script>
+(()=>{
+const API='https://luafit-board.jjjjcccx.workers.dev';
+const KAKAO='https://pf.kakao.com/_tTWxeX/chat';
+const FULL='4주 완주',STAGES=['1주 차','2주 차','3주 차',FULL],MAX=3;
+const TEXT={
+ review:{write:'후기 쓰기',body:'어떤 점이 달라졌나요?',ph:'예: 처음엔 3일도 못 갈 줄 알았는데 4주 동안 스트레칭은 매일 했어요.',empty:'아직 후기가 없어요. 첫 후기를 남겨 주세요.',
+  agree:'닉네임, 후기 내용, 사진이 이 게시판에 공개되고, 삭제할 때까지 보관되는 데 동의해요.'},
+ question:{write:'질문하기',body:'무엇이 궁금한가요?',ph:'예: 운동을 하루 빠졌는데 다음 날 두 개를 해야 하나요?',empty:'아직 질문이 없어요. 궁금한 걸 편하게 물어보세요.',
+  agree:'닉네임과 질문이 이 게시판에 올라가고(비밀글은 나와 루아쌤만), 삭제할 때까지 보관되는 데 동의해요.'}
+};
+const $=id=>document.getElementById(id),form=$('form');
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const btn=(txt,fn,cls)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
+const ev=p=>{const g=window.goatcounter;if(g&&g.count){try{g.count({path:p,title:p,event:true})}catch(e){}}};
+const params=new URLSearchParams(location.search);
+let type=location.hash==='#question'?'question':'review',photos=[],last=0,seq=0,admin='';
+if(params.has('admin'))try{admin=sessionStorage.getItem('luafitBoardAdmin')||''}catch(e){}
+
+async function api(path,data){
+ const o={headers:{}};
+ if(admin)o.headers.Authorization='Bearer '+encodeURIComponent(admin);
+ if(data){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(data)}
+ let r,j;
+ try{r=await fetch(API+path,o);j=await r.json()}catch(e){throw new Error('연결이 안 됐어요. 잠시 뒤에 다시 해 주세요.')}
+ if(!r.ok){const e=new Error(j.error||'잠시 문제가 생겼어요.');e.status=r.status;throw e}
+ return j;
+}
+
+/* 목록 */
+function day(t){const d=new Date(t);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'}
+function askPw(box,label,fn){
+ const old=box.querySelector('.pwbox');if(old){old.nextSibling&&old.nextSibling.remove();old.remove();return}
+ const f=el('form','pwbox'),i=el('input'),b=el('button','',label),er=el('p','err');
+ f.style.cssText='border:0;padding:0;margin-bottom:0;background:none';
+ i.type='password';i.maxLength=30;i.placeholder='글 비밀번호';i.setAttribute('aria-label','글 비밀번호');i.autocomplete='off';er.setAttribute('role','alert');
+ f.append(i,b);box.append(f,er);i.focus();
+ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;er.textContent='';try{await fn(i.value)}catch(x){er.textContent=x.message}b.disabled=false};
+}
+function card(p){
+ const c=el('article','post');
+ /* 대가가 있는 후기라는 표시는 후기 맨 앞에 보여야 해요 (공정위 추천·보증 심사지침) */
+ if(p.type==='review'&&p.stage===FULL)c.append(el('div','ad','맞춤 PDF를 제공받는 후기예요'));
+ const h=el('div','ph');h.append(el('b','',p.nick));
+ if(p.stage)h.append(el('span','tag'+(p.stage===FULL?' on':''),p.stage));
+ if(p.type==='question')h.append(el('span','tag'+(p.answered?' on':''),p.answered?'답변 완료':'답변 준비 중'));
+ h.append(el('span','',day(p.at)+' · '+p.id+'번'));c.append(h);
+ c.append(el('p','body',p.locked?'🔒 비밀글이에요.':p.body));
+ if(p.photos&&p.photos.length){const s=el('div','shots');p.photos.forEach((k,i)=>{const a=el('a'),m=el('img');a.href=m.src=API+'/photo/'+k;a.target='_blank';a.rel='noopener';m.loading='lazy';m.alt=p.nick+' 님 후기 사진 '+(i+1);a.append(m);s.append(a)});c.append(s)}
+ if(p.reply){const r=el('div','reply');r.append(el('b','','루아쌤 답글'),p.reply);c.append(r)}
+ if(admin)c.append(adminBox(p,c));
+ else{
+  const a=el('div','act'),slot=el('div');
+  if(p.locked)a.append(btn('비밀글 열기',()=>askPw(slot,'열기',async pw=>c.replaceWith(card(await api('/posts/'+p.id+'/open',{pw}))))));
+  a.append(btn('글 지우기',()=>askPw(slot,'지우기',async pw=>{await api('/posts/'+p.id+'/delete',{pw});c.remove()})));
+  c.append(a,slot);
+ }
+ return c;
+}
+async function load(more){
+ const my=++seq,L=$('list');
+ if(!more){last=0;L.replaceChildren(el('p','empty','불러오는 중이에요.'))}
+ $('more').hidden=true;
+ try{
+  const j=await api('/posts?type='+type+(more?'&before='+last:''));
+  if(my!==seq)return;
+  if(!more)L.replaceChildren();
+  j.posts.forEach(p=>{L.append(card(p));last=p.id});
+  if(!L.children.length)L.append(el('p','empty',TEXT[type].empty));
+  $('more').hidden=!j.more;
+  if(admin)adminBar(j.waiting);
+ }catch(e){
+  if(my!==seq)return;
+  if(admin&&(e.status===401||e.status===503||e.status===429)){setAdmin('');adminBar(null,e.message);return load()}
+  if(more)$('more').hidden=false;else L.replaceChildren(el('p','empty',e.message));
+ }
+}
+$('more').onclick=()=>load(true);
+
+/* 탭과 글쓰기 */
+function setType(t){
+ type=t;
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.type===t));
+ document.querySelectorAll('[data-for]').forEach(e=>e.hidden=e.dataset.for!==t);
+ $('gift').hidden=t!=='review';form.hidden=true;$('done').hidden=true;
+ $('write').hidden=!!admin;$('write').textContent=TEXT[t].write;
+ $('bodyLabel').textContent=TEXT[t].body;form.body.placeholder=TEXT[t].ph;$('agreeText').textContent=TEXT[t].agree;$('formErr').textContent='';
+ history.replaceState(null,'',location.pathname+location.search+(t==='question'?'#question':''));
+ load();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
+$('write').onclick=()=>{form.hidden=false;$('write').hidden=true;$('done').hidden=true;ev('게시판 · '+TEXT[type].write)};
+STAGES.forEach(s=>{const l=el('label'),i=el('input');i.type='radio';i.name='stage';i.value=s;l.append(i,el('span','',s));$('stages').append(l)});
+
+/* 사진은 폰에서 줄여서 보내요. 다시 그리면서 위치 정보도 빠져요 */
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  let side=1200,q=.8,out;
+  for(let n=0;n<5;n++){
+   const k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   out=c.toDataURL('image/jpeg',q).split(',')[1];
+   if(out.length<480000)break;
+   side*=.85;q-=.06;
+  }
+  return out;
+ }finally{URL.revokeObjectURL(url)}
+}
+function drawPics(){
+ const P=$('pics');P.replaceChildren();
+ photos.forEach((b,i)=>{const d=el('div'),m=el('img');m.src='data:image/jpeg;base64,'+b;m.alt='고른 사진 '+(i+1);const x=btn('×',()=>{photos.splice(i,1);drawPics()},'x');x.setAttribute('aria-label','사진 '+(i+1)+' 빼기');d.append(m,x);P.append(d)});
+ if(photos.length<MAX){
+  const l=el('label','addp'),i=el('input');i.type='file';i.accept='image/*';i.multiple=true;
+  i.onchange=async()=>{
+   const files=[...i.files],room=MAX-photos.length;$('formErr').textContent=files.length>room?'사진은 3장까지 올릴 수 있어요.':'';
+   $('send').disabled=true;
+   for(const f of files.slice(0,room))try{photos.push(await shrink(f))}catch(e){$('formErr').textContent='이 사진은 열 수 없어요. 다른 사진으로 골라 주세요.'}
+   $('send').disabled=false;drawPics();
+  };
+  l.append('+ 사진',i);P.append(l);
+ }
+}
+drawPics();
+
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const v=n=>form[n].value.trim(),bad=t=>{$('formErr').textContent=t},review=type==='review';
+ if(review&&!form.stage.value)return bad('언제 쓰는 후기인지 골라 주세요.');
+ if(v('body').length<5)return bad('내용을 5자 이상 적어 주세요.');
+ if(!v('nick'))return bad('닉네임을 적어 주세요.');
+ if(form.pw.value.length<4)return bad('비밀번호를 4자 이상 적어 주세요.');
+ if(review&&!v('code'))return bad('참가 코드를 적어 주세요.');
+ if(!form.agree.checked)return bad('안내에 동의해 주세요.');
+ bad('');$('send').disabled=true;$('send').textContent='올리는 중이에요';
+ try{
+  const d={type,nick:v('nick'),body:v('body'),pw:form.pw.value,agree:true,site:form.site.value};
+  if(review)Object.assign(d,{stage:form.stage.value,code:v('code'),promo:form.promo.checked,photos});else d.secret=form.secret.checked;
+  const p=await api('/posts',d);
+  form.reset();photos=[];drawPics();ev('게시판 · '+(review?'후기 올림':'질문 올림'));
+  setType(type);thanks(p);
+ }catch(x){bad(x.message)}
+ $('send').disabled=false;$('send').textContent='올리기';
+};
+function thanks(p){
+ const D=$('done');D.replaceChildren();
+ if(p.type==='review'&&p.stage===FULL){
+  const msg='루틴성형 완주 후기 올렸어요. 후기 '+p.id+'번, 닉네임 '+p.nick+'. 1:1 맞춤 PDF 받고 싶어요.';
+  D.append(el('h2','','후기 고마워요. 이제 PDF를 받으세요'),el('p','','아래 문장을 복사해서 카카오톡 채널로 보내 주세요. 완주를 확인하고 맞춤 PDF에 필요한 질문을 보내 드려요.'),el('p','reply',msg));
+  const c=btn('문장 복사하기',async()=>{try{await navigator.clipboard.writeText(msg);c.textContent='복사했어요'}catch(e){c.textContent='위 문장을 길게 눌러 복사해 주세요'}},'btn line');
+  const a=el('a','btn','카카오톡 채널 열기');a.href=KAKAO;a.target='_blank';a.rel='noopener';D.append(c,a);
+ }else if(p.type==='review')D.append(el('h2','','후기 고마워요'),el('p','','4주를 완주하고 완주 후기까지 남기면 1:1 맞춤 PDF를 드려요.'));
+ else D.append(el('h2','','질문을 올렸어요'),el('p','','루아쌤이 확인하고 이 글 아래에 답을 달아 드려요.'+(p.secret?' 비밀글은 적어 둔 비밀번호로 열어 볼 수 있어요.':'')));
+ D.hidden=false;D.focus({preventScroll:true});D.scrollIntoView({block:'center'});
+}
+
+/* 루아쌤 관리: 주소 끝에 ?admin */
+function setAdmin(v){admin=v;try{v?sessionStorage.setItem('luafitBoardAdmin',v):sessionStorage.removeItem('luafitBoardAdmin')}catch(e){}$('write').hidden=!!v}
+function adminBar(w,err){
+ const B=$('abar');B.hidden=false;B.replaceChildren();
+ if(w){B.append(el('b','','루아쌤 관리 중'),el('div','','답변할 질문 '+w.question+'개 · PDF 드릴 완주 후기 '+w.pdf+'개'));
+  const a=el('div','act'),b=btn('관리 끝내기',()=>{setAdmin('');adminBar();load()});b.style.color='#fff';a.append(b);B.append(a);return}
+ const f=el('div','pwbox'),i=el('input'),b=btn('들어가기',()=>{if(i.value){setAdmin(i.value);form.hidden=true;load()}});
+ i.type='password';i.placeholder='관리 비밀번호';i.setAttribute('aria-label','관리 비밀번호');i.onkeydown=e=>{if(e.key==='Enter')b.click()};
+ f.append(i,b);B.append(el('b','','루아쌤 관리'),f,el('p','err',err||''));
+}
+function adminBox(p,c){
+ const A=el('div','adm'),t=el('textarea'),d=el('div'),er=el('p','err');
+ t.value=p.reply||'';t.maxLength=3000;t.placeholder='답글 쓰기';t.setAttribute('aria-label','답글');
+ const run=(path,data,done)=>async()=>{er.textContent='';try{done(await api('/admin/'+p.id+'/'+path,data()))}catch(e){er.textContent=e.message}};
+ const swap=n=>{c.replaceWith(card(n));api('/posts?type='+type).then(j=>adminBar(j.waiting)).catch(()=>{})};
+ d.append(btn(p.reply?'답글 고치기':'답글 올리기',run('reply',()=>({reply:t.value}),swap)));
+ if(p.stage===FULL)d.append(btn(p.pdf?'PDF 보냄 ✓ (되돌리기)':'PDF 보냈어요',run('pdf',()=>({pdf:!p.pdf}),swap),'g'));
+ let sure=false;const del=btn('글 지우기',()=>{if(!sure){sure=true;del.textContent='정말 지울까요? 한 번 더 누르기';return}run('delete',()=>({}),()=>c.remove())()},'g');
+ d.append(del);A.append(t,d);
+ if(p.type==='review')A.append(el('small','',p.promo?'홍보에 써도 된다고 했어요.':'홍보 사용 동의는 없어요.'));
+ A.append(er);return A;
+}
+if(params.has('admin')&&!admin)adminBar();
+setType(type);
+})();
+</script>
+<script data-goatcounter="https://luafit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
